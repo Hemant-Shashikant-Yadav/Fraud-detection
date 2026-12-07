@@ -1103,7 +1103,8 @@ def run_drift_evaluation(source: str = "auto", profile: str = "fast", n_windows:
                          manifest_path: Optional[Path] = DEFAULT_MANIFEST_PATH,
                          seed: int = SEED, verbose: bool = True,
                          sample_rows: Optional[int] = None,
-                         service_path: Optional[Path] = None
+                         service_path: Optional[Path] = None,
+                         sample_seed: Optional[int] = None
                          ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
     """End-to-end Phase-7 drift evaluation; writes the CSV / JSON outputs."""
     set_global_seed(seed)
@@ -1118,7 +1119,8 @@ def run_drift_evaluation(source: str = "auto", profile: str = "fast", n_windows:
         raise ValueError(f"unknown models {unknown}; choose from {MODEL_ORDER}")
     t0 = time.perf_counter()
     splits = prepare_splits(source, n_windows, project_config, max_rows, synthetic_kwargs,
-                            sample_rows=sample_rows, sample_seed=seed)
+                            sample_rows=sample_rows,
+                            sample_seed=seed if sample_seed is None else sample_seed)
     if verbose:
         s = splits.summary()
         print(f"[data] {s['source']}: train={s['train']['transactions']} cal={s['calibration']['transactions']} "
@@ -1201,7 +1203,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--n-steps", type=int, default=400, help="synthetic stream length (steps)")
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--output", type=Path, default=DEFAULT_RESULTS_PATH)
+    ap.add_argument("--sample-seed", type=int, default=None,
+                    help="seed of the --sample-rows draw (default: --seed); fix it to vary only the model seed")
+    ap.add_argument("--intervention-budget", type=float, default=None,
+                    help="override the router's intervention budget rho (default: configs/hyperparams.json)")
     args = ap.parse_args(argv)
+    hp_override = None
+    if args.intervention_budget is not None:
+        if not 0.0 < args.intervention_budget < 1.0:
+            raise SystemExit("--intervention-budget must lie in (0, 1)")
+        hp_override, _ = profile_settings(args.profile, load_configs()[0])
+        hp_override["conformal_crc"]["budgeted_bayes"]["intervention_budget"] = args.intervention_budget
     run_drift_evaluation(source=args.source, profile=args.profile, n_windows=args.n_windows,
                          models=args.models, poison_rate=args.poison_rate,
                          label_delay_windows=args.label_delay_windows, max_rows=args.max_rows,
@@ -1211,7 +1223,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                          predictions_path=args.output.with_name("drift_evaluation_predictions.csv"),
                          manifest_path=args.output.with_name("drift_evaluation_manifest.json"),
                          seed=args.seed, sample_rows=args.sample_rows,
-                         service_path=args.save_service)
+                         service_path=args.save_service, hyperparams_override=hp_override,
+                         sample_seed=args.sample_seed)
     return 0
 
 

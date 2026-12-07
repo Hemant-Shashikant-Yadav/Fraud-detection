@@ -52,7 +52,9 @@ def main() -> int:
     ap.add_argument("--model", type=Path, default=ROOT / "models" / "paysim_fast_service.pkl")
     ap.add_argument("--n", type=int, default=2000)
     ap.add_argument("--warmup", type=int, default=50)
+    ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
+    args.model = (ROOT / args.model).resolve()
 
     service = MGECFMService.load(args.model)
     raw = pd.read_csv(ROOT / "data/raw/paysim/PS_20174392719_1491204439457_log.csv",
@@ -81,7 +83,7 @@ def main() -> int:
            "hardware": {"cpu": cpu_name(), "logical_cores": os.cpu_count(),
                         "python": platform.python_version(), "os": platform.platform(),
                         "torch_threads": __import__("torch").get_num_threads()}}
-    OUT.write_text(json.dumps(res, indent=2), encoding="utf-8")
+    args.out.write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=2))
     return 0
 
