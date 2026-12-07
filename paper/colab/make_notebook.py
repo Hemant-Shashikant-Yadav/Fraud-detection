@@ -26,8 +26,9 @@ md("""
 
 * Code: cloned from GitHub, branch `paper-v2-runs`.
 * Data: read from Google Drive, `MyDrive/fraud_data/data/raw/` (`paysim/`, `ieee_cis/`).
-* Results: written to `MyDrive/fraud_data/runs/`. Every job is skipped if its result already
-  exists, so after a disconnect just do **Runtime → Run all** again.
+* Results: every job writes to the Colab disk (`/content/runs`) and, once it finishes, is copied to
+  `MyDrive/fraud_data/runs/`. If Google Drive disconnects, the notebook remounts it and keeps going.
+  Finished jobs are skipped, so after a runtime reset just do **Runtime → Run all** again.
 
 Run the cells in order (or Run all). Cell 5 is a 5-minute GPU test on a small slice of IEEE-CIS;
 if it fails, stop and send the error shown there.
@@ -47,7 +48,8 @@ drive.mount('/content/drive')
 
 from pathlib import Path
 DATA = Path('/content/drive/MyDrive/fraud_data/data')
-OUT = Path('/content/drive/MyDrive/fraud_data/runs')
+OUT = Path('/content/drive/MyDrive/fraud_data/runs')   # finished results are copied here
+LOCAL = Path('/content/runs')                          # jobs write here (the Colab disk)
 OUT.mkdir(parents=True, exist_ok=True)
 
 NEEDED = {
@@ -122,33 +124,93 @@ MODELS = ['mg_ecfm', 'bp1', 'bp2', 'bp3', 'bp4']
 # sequential CPU store. The four baselines, which are the slow part, run on the GPU.
 DEVICE = {'mg_ecfm': 'cpu', 'bp1': 'cuda', 'bp2': 'cuda', 'bp3': 'cuda', 'bp4': 'cuda'}
 
+LOCAL.mkdir(parents=True, exist_ok=True)
+try:   # stop jobs left running by an interrupted cell, so two copies never share the CPU/GPU
+    subprocess.run(['pkill', '-f', 'experiments/run_'], check=False)
+except FileNotFoundError:
+    pass
+
+def drive_ok():
+    try:
+        OUT.mkdir(parents=True, exist_ok=True); next(OUT.iterdir(), None); return True
+    except OSError:
+        return False
+
+def ensure_drive():
+    \"\"\"Remount Google Drive if it dropped (OSError 107: Transport endpoint is not connected).\"\"\"
+    if drive_ok():
+        return True
+    print('Google Drive is disconnected - remounting ...', flush=True)
+    try:
+        drive.flush_and_unmount()
+    except Exception:
+        pass
+    try:
+        drive.mount('/content/drive', force_remount=True)
+    except Exception as e:
+        print('remount failed:', e)
+    return drive_ok()
+
+def save_to_drive(folder, mark=True):
+    \"\"\"Copy a folder under LOCAL to the same place under OUT; '.saved' marks a complete copy.\"\"\"
+    rel = Path(folder).relative_to(LOCAL)
+    for attempt in range(3):
+        try:
+            if ensure_drive():
+                shutil.copytree(LOCAL / rel, OUT / rel, dirs_exist_ok=True)
+                if mark:
+                    (OUT / rel / '.saved').touch()
+                return True
+        except OSError as e:
+            print('copy to Drive failed:', e)
+        time.sleep(15)
+    print(f'WARNING: {rel} is only on the Colab disk for now; cell 8 copies everything again.')
+    return False
+
+# Jobs finished in an earlier session come back from Drive and are skipped. A folder counts as
+# finished if it has '.saved' or, from the older notebook, the manifest (always written last).
+if ensure_drive():
+    done_dirs = {m.parent for m in OUT.rglob('.saved')}
+    done_dirs |= {m.parent for m in OUT.rglob('drift_evaluation_manifest.json')}
+    for d in sorted(done_dirs):
+        shutil.copytree(d, LOCAL / d.relative_to(OUT), dirs_exist_ok=True)
+        print('restored from Drive:', d.relative_to(OUT))
+
 def job(name, args, done_file, show_every=60, device='cuda'):
-    \"\"\"Run one script as its own process; skip if done_file exists; log to Drive.\"\"\"
+    \"\"\"Run one script as its own process; skip if done_file exists; save the result to Drive.\"\"\"
     ENV = dict(os.environ, MG_ECFM_DEVICE=device, PYTHONIOENCODING='utf-8', PYTHONUNBUFFERED='1',
                PYTHONPATH=str(CODE))
     done = Path(done_file)
     if done.exists():
         print(f'[skip] {name}  ({done.name} exists)'); return
-    log = OUT / 'logs' / f'{name}.log'
+    log = LOCAL / 'logs' / f'{name}.log'
     log.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time(); print(f'[run ] {name}  (device: {device})', flush=True)
-    with open(log, 'w') as fh:
-        p = subprocess.Popen([sys.executable] + args, stdout=fh, stderr=subprocess.STDOUT,
-                             env=ENV, cwd=CODE)
-        last = 0
-        while p.poll() is None:
-            time.sleep(5)
-            if time.time() - last > show_every:
-                last = time.time()
-                tail = log.read_text(errors='ignore').strip().splitlines()[-1:] or ['']
-                print(f'   {(time.time() - t0) / 60:5.1f} min | {tail[0][:150]}', flush=True)
+    p = None
+    try:
+        with open(log, 'w') as fh:
+            p = subprocess.Popen([sys.executable] + args, stdout=fh, stderr=subprocess.STDOUT,
+                                 env=ENV, cwd=CODE)
+            last = 0
+            while p.poll() is None:
+                time.sleep(5)
+                if time.time() - last > show_every:
+                    last = time.time()
+                    tail = log.read_text(errors='ignore').strip().splitlines()[-1:] or ['']
+                    print(f'   {(time.time() - t0) / 60:5.1f} min | {tail[0][:150]}', flush=True)
+    finally:
+        if p is not None and p.poll() is None:   # cell stopped by hand or by an error
+            p.kill(); print(f'[stop] {name}', flush=True)
     ok = p.returncode == 0 and done.exists()
+    save_to_drive(log.parent, mark=False)
+    if ok:
+        save_to_drive(done.parent)
     print(f'[{"ok" if ok else "FAIL"}] {name} in {(time.time() - t0) / 60:.1f} min   log: {log}', flush=True)
     if not ok:
         print(log.read_text(errors='ignore')[-4000:])
         raise RuntimeError(f'{name} failed - see the log above')
 
-SMOKE = OUT / 'smoke_ieee_40k_v2'
+SMOKE = LOCAL / 'smoke_ieee_40k_v2'
 small = ['experiments/run_drift_eval.py', '--source', 'ieee_cis', '--max-rows', '40000', '--n-windows', '10']
 job('smoke_mg_ecfm', small + ['--models', 'mg_ecfm', '--output', str(SMOKE / 'mg' / 'drift_evaluation_results.csv')],
     SMOKE / 'mg' / 'drift_evaluation_manifest.json', show_every=30, device='cpu')
@@ -169,15 +231,15 @@ Locally on a laptop CPU this took about 75 minutes (BP4 alone about 35).
 """)
 code("""
 for m in MODELS:
-    d = OUT / 'ieee_cis_parts' / m
+    d = LOCAL / 'ieee_cis_parts' / m
     job(f'ieee_{m}', ['experiments/run_drift_eval.py', '--source', 'ieee_cis', '--models', m,
                       '--output', str(d / 'drift_evaluation_results.csv')],
         d / 'drift_evaluation_manifest.json', device=DEVICE[m])
-parts = [str(OUT / 'ieee_cis_parts' / m) for m in MODELS]
-job('ieee_merge', ['paper/experiments/merge_runs.py', str(OUT / 'ieee_cis_full')] + parts,
-    OUT / 'ieee_cis_full' / 'drift_evaluation_manifest.json')
-job('ieee_analysis', ['paper/experiments/analyze_run.py', str(OUT / 'ieee_cis_full')],
-    OUT / 'ieee_cis_full' / 'paper_analysis.json')
+parts = [str(LOCAL / 'ieee_cis_parts' / m) for m in MODELS]
+job('ieee_merge', ['paper/experiments/merge_runs.py', str(LOCAL / 'ieee_cis_full')] + parts,
+    LOCAL / 'ieee_cis_full' / 'drift_evaluation_manifest.json')
+job('ieee_analysis', ['paper/experiments/analyze_run.py', str(LOCAL / 'ieee_cis_full')],
+    LOCAL / 'ieee_cis_full' / 'paper_analysis.json')
 """)
 
 md("""
@@ -191,27 +253,36 @@ code("""
 RERUN_PAYSIM_BASELINES = False
 ps_models = MODELS if RERUN_PAYSIM_BASELINES else ['mg_ecfm']
 for m in ps_models:
-    d = OUT / 'paysim_parts' / m
+    d = LOCAL / 'paysim_parts' / m
     job(f'paysim_{m}', ['experiments/run_drift_eval.py', '--source', 'paysim', '--sample-rows', '2000000',
                         '--models', m, '--output', str(d / 'drift_evaluation_results.csv')],
         d / 'drift_evaluation_manifest.json', device=DEVICE[m])
 job('paysim_ablation', ['experiments/run_ablation_study.py', '--source', 'paysim', '--sample-rows', '2000000',
-                        '--output', str(OUT / 'paysim_fast_ablation' / 'ablation_study_results.csv')],
-    OUT / 'paysim_fast_ablation' / 'ablation_study_results.csv', device='cpu')
+                        '--output', str(LOCAL / 'paysim_fast_ablation' / 'ablation_study_results.csv')],
+    LOCAL / 'paysim_fast_ablation' / 'ablation_study_results.csv', device='cpu')
 if RERUN_PAYSIM_BASELINES:
-    parts = [str(OUT / 'paysim_parts' / m) for m in MODELS]
-    job('paysim_merge', ['paper/experiments/merge_runs.py', str(OUT / 'paysim_fast')] + parts,
-        OUT / 'paysim_fast' / 'drift_evaluation_manifest.json')
-    job('paysim_analysis', ['paper/experiments/analyze_run.py', str(OUT / 'paysim_fast')],
-        OUT / 'paysim_fast' / 'paper_analysis.json')
-    job('paysim_recovery', ['paper/experiments/recovery_diagnosis.py', str(OUT / 'paysim_fast')],
-        OUT / 'paysim_fast' / 'recovery_diagnosis.json')
+    parts = [str(LOCAL / 'paysim_parts' / m) for m in MODELS]
+    job('paysim_merge', ['paper/experiments/merge_runs.py', str(LOCAL / 'paysim_fast')] + parts,
+        LOCAL / 'paysim_fast' / 'drift_evaluation_manifest.json')
+    job('paysim_analysis', ['paper/experiments/analyze_run.py', str(LOCAL / 'paysim_fast')],
+        LOCAL / 'paysim_fast' / 'paper_analysis.json')
+    job('paysim_recovery', ['paper/experiments/recovery_diagnosis.py', str(LOCAL / 'paysim_fast')],
+        LOCAL / 'paysim_fast' / 'recovery_diagnosis.json')
 """)
 
 md("## 8. Pack the results into `MyDrive/fraud_data/runs.zip`")
 code("""
-archive = shutil.make_archive(str(OUT.parent / 'runs'), 'zip', root_dir=OUT.parent, base_dir=OUT.name)
+archive = shutil.make_archive('/content/runs', 'zip', root_dir=LOCAL.parent, base_dir=LOCAL.name)
 print(archive, f'{Path(archive).stat().st_size / 1e6:.1f} MB')
+for attempt in range(3):
+    try:
+        if ensure_drive():
+            shutil.copyfile(archive, OUT.parent / 'runs.zip'); print('saved', OUT.parent / 'runs.zip'); break
+    except OSError as e:
+        print('copy to Drive failed:', e); time.sleep(15)
+else:
+    from google.colab import files
+    files.download(archive)   # Drive is unreachable: download the zip in the browser instead
 """)
 
 nb = {"cells": cells,
