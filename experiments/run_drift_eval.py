@@ -305,7 +305,43 @@ def build_real_stream(dataset: str, project_config: Mapping[str, Any],
     # buffers under copy-on-write) instead of a second copy of every chunk.
     canon = frame[[c for c in ("tx_id", "step", "event_time", "src", "dst", "amount", "tx_type", "label")
                    if c in frame.columns]]
-    return frame, list(engineer.feature_names), canon
+    names = list(engineer.feature_names)
+    raw_feats = project_config.get("datasets", {}).get(dataset, {}).get("raw_feature_columns") or []
+    if raw_feats:
+        frame, extra = encode_raw_features(frame, raw_feats)
+        names += extra
+    return frame, names, canon
+
+
+def encode_raw_features(frame: pd.DataFrame, columns: Sequence[str]) -> Tuple[pd.DataFrame, List[str]]:
+    """Turn configured ``raw_<col>`` passthrough columns into model features.
+
+    Row-wise and label-free (no statistic is fitted on any split): numeric
+    columns get a signed ``log1p``; text columns (e.g. M1-M9, card4,
+    DeviceType) get ordinal codes over their sorted values; missing values
+    become -1, and ``raw_n_missing`` counts them per row.
+    """
+    out: Dict[str, np.ndarray] = {}
+    miss = np.zeros(len(frame), dtype=np.float32)
+    for col in columns:
+        key = "raw_" + col
+        if key not in frame.columns:
+            raise KeyError(f"raw feature column {col!r} was not loaded (add it to passthrough/identity columns)")
+        x = frame[key]
+        isna = x.isna().to_numpy()
+        miss += isna
+        if x.dtype == object or str(x.dtype).startswith(("string", "category")):
+            vals = sorted(set(x.dropna().astype(str)))
+            codes = x.astype(str).map({v: i for i, v in enumerate(vals)}).to_numpy(dtype=np.float64)
+            v = np.where(isna, -1.0, codes)
+        else:
+            num = pd.to_numeric(x, errors="coerce").to_numpy(dtype=np.float64)
+            v = np.where(np.isnan(num), -1.0, np.sign(num) * np.log1p(np.abs(num)))
+        out[key + "_f"] = v.astype(np.float32)
+    out["raw_n_missing"] = miss
+    extra = list(out)
+    frame = pd.concat([frame, pd.DataFrame(out, index=frame.index)], axis=1)
+    return frame, extra
 
 
 def raw_dataset_available(dataset: str, project_config: Mapping[str, Any]) -> bool:
@@ -575,6 +611,41 @@ class PlattCalibrator:
         return 1.0 / (1.0 + np.exp(-np.clip(z, -500.0, 500.0)))
 
 
+def select_budget_step(controller, p: np.ndarray, amounts: np.ndarray,
+                       grid: Optional[Sequence[float]] = None) -> Dict[str, Any]:
+    """Pick the budget step size ``gamma_b`` on label-free operating scores.
+
+    For each candidate the price is warm-started on the first half of the
+    operating scores and then run with decision-time updates over the second
+    half; the candidate whose intervention rate there is closest to ``rho``
+    wins (ties: the smaller step). No label is read. The controller is left
+    with the selected step and a price warm-started on all operating scores.
+    """
+    grid = [float(g) for g in (grid or [controller.gamma_b])]
+    half = len(p) // 2
+    state = controller.state_dict()
+    old_update = controller.budget_update
+    rows = []
+    for g in grid:
+        controller.load_state_dict(state)
+        controller.gamma_b = g
+        controller.budget_update = "decision"
+        controller.warm_start(p[:half], amounts[:half])
+        acts = np.fromiter((controller.decide_and_observe(float(pi), float(ai))
+                            for pi, ai in zip(p[half:], amounts[half:])),
+                           dtype=np.int64, count=len(p) - half)
+        rate = float((acts >= 1).mean()) if acts.size else float("nan")
+        rows.append({"gamma_b": g, "op_second_half_intervention_rate": rate,
+                     "abs_deviation": abs(rate - controller.rho)})
+    best = min(rows, key=lambda r: (r["abs_deviation"], r["gamma_b"]))
+    controller.load_state_dict(state)
+    controller.budget_update = old_update
+    controller.gamma_b = best["gamma_b"]
+    rate_all = controller.warm_start(p, amounts)
+    return {"grid": rows, "selected_gamma_b": best["gamma_b"],
+            "warm_start_rate_operating": rate_all, "nu_test_start": controller.nu}
+
+
 class MGECFMSystem:
     """MG-ECFM online pipeline (also parameterised for the Phase-7 ablations).
 
@@ -746,12 +817,23 @@ class MGECFMSystem:
             p_all.append(p)
         p_op = np.concatenate(p_all) if p_all else np.zeros(0)
         self.threshold_ = select_operating_threshold(op["label"].to_numpy(), p_op)
+        self.router_selection_ = None
+        if (self.routing == "crc" and hasattr(self.router.controller, "warm_start")
+                and str(bayes_cfg.get("warm_start_split", "calibration")) == "operating"
+                and p_op.size):
+            # Label-free re-start at the end of the operating period: choose the
+            # price step size on the operating scores (actions only, no labels),
+            # then set the price that meets the budget on all operating scores.
+            self.router_selection_ = select_budget_step(
+                self.router.controller, p_op, op["amount"].to_numpy(dtype=np.float64),
+                bayes_cfg.get("gamma_budget_grid"))
         self.is_fitted_ = True
         self.fit_report = {"fit_seconds": time.perf_counter() - t0,
                            "n_fusion_features": report.get("n_fusion_features"),
                            "threshold": self.threshold_,
                            "n_active_rules_after_fit": len(self.active_rules()),
-                           "crc_thresholds_after_operating": list(self.router.controller.thresholds)}
+                           "crc_thresholds_after_operating": list(self.router.controller.thresholds),
+                           "router_selection": self.router_selection_}
         return self
 
     # --------------------------------------------------------------- routing

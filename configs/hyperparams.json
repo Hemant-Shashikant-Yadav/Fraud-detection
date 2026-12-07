@@ -90,7 +90,10 @@
       "theta_max": 4.0,
       "calibration_shift": true,
       "reference_amount": 100000.0,
-      "warm_start_on_calibration": true
+      "warm_start_on_calibration": true,
+      "budget_update": "decision",
+      "warm_start_split": "operating",
+      "gamma_budget_grid": [0.001, 0.003, 0.01, 0.03]
     },
     "target_risk_alpha": 0.02,
     "gamma_step_size": 0.005,

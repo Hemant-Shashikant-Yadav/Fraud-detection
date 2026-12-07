@@ -102,6 +102,26 @@ class TestGuarantees(unittest.TestCase):
         self.assertLess(g["budget_identity_residual"], 1e-8)
         self.assertLess(abs((acts >= 1).mean() - 0.03), 0.01)
 
+    def test_decision_time_budget_updates(self) -> None:
+        """Price updated at decision time; labels arrive in delayed batches."""
+        y, p, a = drift_stream(20000)
+        c = BudgetedBayesCRC(intervention_budget=0.03, gamma_budget=0.01, loss=LOSS,
+                             budget_update="decision")
+        c.warm_start(p[:2000], a[:2000])
+        acts = np.empty(len(y), dtype=np.int64)
+        for lo in range(0, len(y), 1000):                   # decide a block, then release its labels
+            hi = min(lo + 1000, len(y))
+            for i in range(lo, hi):
+                acts[i] = c.decide_and_observe(float(p[i]), float(a[i]))
+            eta = c._eta
+            c.update_batch(acts[lo:hi], y[lo:hi], a[lo:hi], p[lo:hi])
+            self.assertEqual(c._eta, eta)                     # labels never move the price
+        g = c.guarantee()
+        self.assertEqual(g["T_adaptive"], len(y))
+        self.assertTrue(g["within_budget_bound"], g)
+        self.assertLess(g["budget_identity_residual"], 1e-8)
+        self.assertLess(abs((acts >= 1).mean() - 0.03), 0.01)
+
     def test_calibration_bound_under_drift(self) -> None:
         y, p, a = drift_stream(20000, rates=(0.002, 0.03))
         c = BudgetedBayesCRC(intervention_budget=0.05, gamma_calibration=0.02, loss=LOSS)

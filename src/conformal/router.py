@@ -194,6 +194,9 @@ class PreTransactionRouter:
         if a == 3 and d > self.block_max_uncertainty:
             a, reason = 2, REASON_UNCERTAIN_BLOCK
 
+        if self._bayes:
+            # Decision-time budget price update (no-op unless budget_update="decision").
+            self.controller.observe_decision(a)
         self.action_counts[a] += 1
         self.n_routed += 1
         action = Action(a)

@@ -19,10 +19,25 @@
       "transaction_path": "data/raw/paysim/PS_20174392719_1491204439457_log.csv",
       "step_seconds": 3600,
       "chunksize": 500000,
-      "leakage_columns": ["oldbalanceOrg", "newbalanceOrig", "oldbalanceDest", "newbalanceDest"],
-      "rule_artifact_columns": ["isFlaggedFraud"],
-      "tx_types": ["CASH_IN", "CASH_OUT", "DEBIT", "PAYMENT", "TRANSFER"],
-      "inflow_types": ["CASH_IN"],
+      "leakage_columns": [
+        "oldbalanceOrg",
+        "newbalanceOrig",
+        "oldbalanceDest",
+        "newbalanceDest"
+      ],
+      "rule_artifact_columns": [
+        "isFlaggedFraud"
+      ],
+      "tx_types": [
+        "CASH_IN",
+        "CASH_OUT",
+        "DEBIT",
+        "PAYMENT",
+        "TRANSFER"
+      ],
+      "inflow_types": [
+        "CASH_IN"
+      ],
       "include_destination": true,
       "expected_rows": 6362620,
       "expected_frauds": 8213
@@ -32,45 +47,270 @@
       "identity_path": "data/raw/ieee_cis/train_identity.csv",
       "step_seconds": 3600,
       "chunksize": 100000,
-      "entity_columns": ["card1", "addr1", "P_emaildomain"],
+      "entity_columns": [
+        "card1",
+        "addr1",
+        "P_emaildomain"
+      ],
       "destination_columns": [],
-      "identity_columns": ["DeviceType", "DeviceInfo"],
-      "passthrough_columns": ["C1", "C2", "C13", "C14", "D1", "D15", "dist1"],
-      "tx_types": ["W", "H", "C", "S", "R"],
+      "identity_columns": [
+        "DeviceType",
+        "id_01",
+        "id_02",
+        "id_03",
+        "id_04",
+        "id_05",
+        "id_06",
+        "id_07",
+        "id_08",
+        "id_09",
+        "id_10",
+        "id_11",
+        "id_12",
+        "id_13",
+        "id_14",
+        "id_15",
+        "id_16",
+        "id_17",
+        "id_18",
+        "id_19",
+        "id_20",
+        "id_21",
+        "id_22",
+        "id_23",
+        "id_24",
+        "id_25",
+        "id_26",
+        "id_27",
+        "id_28",
+        "id_29",
+        "id_30",
+        "id_31",
+        "id_32",
+        "id_33",
+        "id_34",
+        "id_35",
+        "id_36",
+        "id_37",
+        "id_38"
+      ],
+      "passthrough_columns": [
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "addr2",
+        "dist1",
+        "dist2",
+        "R_emaildomain",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9"
+      ],
+      "tx_types": [
+        "W",
+        "H",
+        "C",
+        "S",
+        "R"
+      ],
       "inflow_types": [],
       "include_destination": false,
-      "subset_rows": 250000,
       "n_rolling_windows": 50,
-      "window_size": 3000
+      "window_size": 3000,
+      "raw_feature_columns": [
+        "card2",
+        "card3",
+        "card4",
+        "card5",
+        "card6",
+        "addr2",
+        "dist1",
+        "dist2",
+        "R_emaildomain",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "DeviceType",
+        "id_01",
+        "id_02",
+        "id_03",
+        "id_04",
+        "id_05",
+        "id_06",
+        "id_07",
+        "id_08",
+        "id_09",
+        "id_10",
+        "id_11",
+        "id_12",
+        "id_13",
+        "id_14",
+        "id_15",
+        "id_16",
+        "id_17",
+        "id_18",
+        "id_19",
+        "id_20",
+        "id_21",
+        "id_22",
+        "id_23",
+        "id_24",
+        "id_25",
+        "id_26",
+        "id_27",
+        "id_28",
+        "id_29",
+        "id_30",
+        "id_31",
+        "id_32",
+        "id_33",
+        "id_34",
+        "id_35",
+        "id_36",
+        "id_37",
+        "id_38"
+      ],
+      "note_feature_set": "standard: card/address/distance/e-mail, C1-C14, D1-D15, M1-M9 and identity id_01-id_38 + DeviceType; V1-V339 excluded (memory). Full 590,540-row file."
     },
     "amlsim": {
       "transaction_path": "data/raw/amlsim/tx.csv",
       "accounts_path": "data/raw/amlsim/accounts.csv",
       "step_seconds": 86400,
       "chunksize": 250000,
-      "tx_types": ["TRANSFER", "CASH_IN", "CASH_OUT", "DEBIT", "PAYMENT", "CREDIT", "DEPOSIT", "WIRE", "CHECK"],
-      "inflow_types": ["CASH_IN", "DEPOSIT"],
+      "tx_types": [
+        "TRANSFER",
+        "CASH_IN",
+        "CASH_OUT",
+        "DEBIT",
+        "PAYMENT",
+        "CREDIT",
+        "DEPOSIT",
+        "WIRE",
+        "CHECK"
+      ],
+      "inflow_types": [
+        "CASH_IN",
+        "DEPOSIT"
+      ],
       "include_destination": true
     }
   },
   "temporal_splits": {
     "paysim": {
-      "train": {"start_step": 1, "end_step": 520},
-      "calibration": {"start_step": 521, "end_step": 575},
-      "operating": {"start_step": 576, "end_step": 631},
-      "test": {"start_step": 632, "end_step": 743}
+      "train": {
+        "start_step": 1,
+        "end_step": 520
+      },
+      "calibration": {
+        "start_step": 521,
+        "end_step": 575
+      },
+      "operating": {
+        "start_step": 576,
+        "end_step": 631
+      },
+      "test": {
+        "start_step": 632,
+        "end_step": 743
+      }
     }
   },
   "expected_split_sizes": {
     "paysim": {
-      "train": {"transactions": 6082007},
-      "calibration": {"transactions": 118310, "frauds": 578},
-      "operating": {"transactions": 72837, "frauds": 602},
-      "test": {"transactions": 89466}
+      "train": {
+        "transactions": 6082007
+      },
+      "calibration": {
+        "transactions": 118310,
+        "frauds": 578
+      },
+      "operating": {
+        "transactions": 72837,
+        "frauds": 602
+      },
+      "test": {
+        "transactions": 89466
+      }
     }
   },
   "causal_features": {
-    "velocity_windows": [1, 5, 20],
+    "velocity_windows": [
+      1,
+      5,
+      20
+    ],
     "ratio_smoothing": 1.0,
     "hours_per_day": 24,
     "strict_step_causality": true
@@ -80,7 +320,7 @@
     "c_step": 5.0,
     "c_hold": 25.0,
     "c_block_churn": 150.0,
-    "beta_bypass": 0.10,
+    "beta_bypass": 0.1,
     "undetected_fraud_multiplier": 1.0,
     "loss_normalizer": 10000.0
   },
@@ -93,20 +333,41 @@
   },
   "perturbation": {
     "n_candidates": 200,
-    "poison_rates": [0.05, 0.10, 0.15, 0.20, 0.25],
+    "poison_rates": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ],
     "min_poison_rate": 0.05,
     "max_poison_rate": 0.25,
-    "stale_rate": 0.10,
-    "conflict_rate": 0.10,
+    "stale_rate": 0.1,
+    "conflict_rate": 0.1,
     "sybil_share_of_poison": 0.5,
-    "sybil_cluster_size": [3, 8],
+    "sybil_cluster_size": [
+      3,
+      8
+    ],
     "sybil_rules_per_cluster": 3,
     "staleness_horizon_steps": 168,
     "current_step": 632,
-    "honest_reliability": [0.60, 0.95],
-    "adversarial_reliability": [0.10, 0.35],
-    "honest_observation_range": [20, 200],
-    "fabricated_observation_range": [100, 400],
+    "honest_reliability": [
+      0.6,
+      0.95
+    ],
+    "adversarial_reliability": [
+      0.1,
+      0.35
+    ],
+    "honest_observation_range": [
+      20,
+      200
+    ],
+    "fabricated_observation_range": [
+      100,
+      400
+    ],
     "max_conditions": 3
   },
   "evaluation": {

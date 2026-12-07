@@ -50,6 +50,15 @@ Online updates (from released feedback only)
 
 Both guarantees hold under bounded label delay because the identities do not
 depend on when each outcome is observed.
+
+Decision-time budget updates
+----------------------------
+The intervention indicator ``I_t`` is known as soon as the action is chosen;
+it does not need the fraud label. With ``budget_update="decision"`` the price
+``eta`` is therefore updated at decision time (:meth:`observe_decision`),
+while ``theta`` still waits for released labels. The budget identity above is
+unchanged, but the price no longer lags one label-release window behind the
+traffic it prices.
 """
 from __future__ import annotations
 
@@ -126,7 +135,7 @@ class BudgetedBayesCRC:
                  calibration_shift: bool = True, mode: str = "adaptive",
                  reference_amount: float = 100_000.0, eta_init: float = 0.0,
                  loss: Optional[AsymmetricLoss] = None, rolling_window: int = 1000,
-                 record_history: bool = False) -> None:
+                 record_history: bool = False, budget_update: str = "feedback") -> None:
         if not (0.0 < intervention_budget <= 1.0):
             raise ValueError("intervention_budget must lie in (0, 1]")
         if gamma_budget <= 0.0 or gamma_calibration <= 0.0:
@@ -135,6 +144,9 @@ class BudgetedBayesCRC:
             raise ValueError("eta_max and theta_max must be > 0")
         if mode not in ("adaptive", "static"):
             raise ValueError("mode must be 'adaptive' or 'static'")
+        if budget_update not in ("feedback", "decision"):
+            raise ValueError("budget_update must be 'feedback' or 'decision'")
+        self.budget_update = budget_update
         if reference_amount <= 0.0:
             raise ValueError("reference_amount must be > 0")
         self.rho = float(intervention_budget)
@@ -178,6 +190,7 @@ class BudgetedBayesCRC:
             reference_amount=float(cfg.get("reference_amount", 100_000.0)),
             loss=AsymmetricLoss(CostParameters.from_config(project_config)),
             rolling_window=int(crc.get("rolling_window", 1000)),
+            budget_update=str(cfg.get("budget_update", "feedback")),
         )
         kwargs.update(overrides)
         return cls(**kwargs)
@@ -256,9 +269,12 @@ class BudgetedBayesCRC:
 
         Reported for logging and figures only; the decision uses each
         transaction's own amount. Unused actions get the next float above the
-        previous cut point so that the triple is strictly increasing.
+        previous cut point so that the triple is strictly increasing. Cached
+        on (eta, theta) rounded to 0.01.
         """
-        key = (self._eta, self._theta)
+        # Logging only: with decision-time updates eta moves on every transaction,
+        # so the cut points are refreshed when eta or theta move by >= 0.01.
+        key = (round(self._eta, 2), round(self._theta, 2))
         if getattr(self, "_thr_key", None) == key:
             return self._thr_val
         grid = np.linspace(0.0, 1.0, 4001)
@@ -302,6 +318,32 @@ class BudgetedBayesCRC:
         return float((self.decide_batch(p, a) >= 1).mean())
 
     # -- online update ------------------------------------------------------ #
+    def _step_eta(self, intervened: bool) -> None:
+        self.n_adaptive += 1
+        self._sum_int_ad += intervened
+        raw = self._eta + self.gamma_b * (float(intervened) - self.rho)
+        new = min(max(raw, 0.0), self.eta_max)
+        d = new - raw
+        self._clip_eta += d
+        if d < 0.0:
+            self._clip_eta_up += -d
+        self._eta = new
+
+    def observe_decision(self, action: Union[Action, int, str]) -> None:
+        """Decision-time price update (``budget_update="decision"`` only; no label needed)."""
+        if self.mode == "adaptive" and self.budget_update == "decision":
+            self._step_eta(int(Action.parse(action)) >= int(Action.STEP_UP))
+
+    def observe_decisions(self, actions: Sequence) -> None:
+        for a in actions:
+            self.observe_decision(a)
+
+    def decide_and_observe(self, p: float, amount: float) -> int:
+        """Decide one transaction, then update the price from that decision."""
+        a = self.decide(p, amount)
+        self.observe_decision(a)
+        return a
+
     def update(self, action: Union[Action, int, str], y: int, amount: float,
                p: Optional[float] = None) -> BudgetStep:
         """Observe one released outcome and adapt ``nu`` and ``theta``."""
@@ -326,15 +368,8 @@ class BudgetedBayesCRC:
             self._win_int -= o_int
             self._win_fraud -= o_y
         if self.mode == "adaptive":
-            self.n_adaptive += 1
-            self._sum_int_ad += intervened
-            raw = self._eta + self.gamma_b * (float(intervened) - self.rho)
-            new = min(max(raw, 0.0), self.eta_max)
-            d = new - raw
-            self._clip_eta += d
-            if d < 0.0:
-                self._clip_eta_up += -d
-            self._eta = new
+            if self.budget_update == "feedback":
+                self._step_eta(intervened)
             if self.calibration_shift and p is not None:
                 q = self.adjusted_probability(float(p))
                 self._sum_resid += y - q
