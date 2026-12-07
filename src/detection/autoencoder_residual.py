@@ -125,7 +125,8 @@ class DenoisingAutoencoder(nn.Module):
     def corrupt(self, x: torch.Tensor, generator: Optional[torch.Generator] = None) -> torch.Tensor:
         if self.config.input_noise_std <= 0:
             return x
-        noise = torch.randn(x.shape, generator=generator, dtype=x.dtype)
+        # Drawn on the CPU generator (same stream as CPU runs), then moved to x's device.
+        noise = torch.randn(x.shape, generator=generator, dtype=x.dtype).to(x.device)
         return x + self.config.input_noise_std * noise
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:

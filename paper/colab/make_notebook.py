@@ -117,18 +117,21 @@ assert torch.cuda.is_available(), 'No GPU: Runtime > Change runtime type > T4 GP
 md("## 5. Job runner and a short GPU test (about 5 minutes)")
 code("""
 import time
-ENV = dict(os.environ, MG_ECFM_DEVICE='cuda', PYTHONIOENCODING='utf-8', PYTHONUNBUFFERED='1',
-           PYTHONPATH=str(CODE))
 MODELS = ['mg_ecfm', 'bp1', 'bp2', 'bp3', 'bp4']
+# MG-ECFM (and its ablation) runs on the CPU: it is fast, and its temporal graph memory is a
+# sequential CPU store. The four baselines, which are the slow part, run on the GPU.
+DEVICE = {'mg_ecfm': 'cpu', 'bp1': 'cuda', 'bp2': 'cuda', 'bp3': 'cuda', 'bp4': 'cuda'}
 
-def job(name, args, done_file, show_every=60):
+def job(name, args, done_file, show_every=60, device='cuda'):
     \"\"\"Run one script as its own process; skip if done_file exists; log to Drive.\"\"\"
+    ENV = dict(os.environ, MG_ECFM_DEVICE=device, PYTHONIOENCODING='utf-8', PYTHONUNBUFFERED='1',
+               PYTHONPATH=str(CODE))
     done = Path(done_file)
     if done.exists():
         print(f'[skip] {name}  ({done.name} exists)'); return
     log = OUT / 'logs' / f'{name}.log'
     log.parent.mkdir(parents=True, exist_ok=True)
-    t0 = time.time(); print(f'[run ] {name}', flush=True)
+    t0 = time.time(); print(f'[run ] {name}  (device: {device})', flush=True)
     with open(log, 'w') as fh:
         p = subprocess.Popen([sys.executable] + args, stdout=fh, stderr=subprocess.STDOUT,
                              env=ENV, cwd=CODE)
@@ -145,12 +148,18 @@ def job(name, args, done_file, show_every=60):
         print(log.read_text(errors='ignore')[-4000:])
         raise RuntimeError(f'{name} failed - see the log above')
 
-SMOKE = OUT / 'smoke_ieee_40k'
-job('smoke_ieee_40k', ['experiments/run_drift_eval.py', '--source', 'ieee_cis', '--max-rows', '40000',
-                       '--n-windows', '10', '--output', str(SMOKE / 'drift_evaluation_results.csv')],
-    SMOKE / 'drift_evaluation_manifest.json', show_every=30)
-job('smoke_analysis', ['paper/experiments/analyze_run.py', str(SMOKE)], SMOKE / 'paper_analysis.json')
-print(open(OUT / 'logs' / 'smoke_ieee_40k.log', errors='ignore').read()[-1500:])
+SMOKE = OUT / 'smoke_ieee_40k_v2'
+small = ['experiments/run_drift_eval.py', '--source', 'ieee_cis', '--max-rows', '40000', '--n-windows', '10']
+job('smoke_mg_ecfm', small + ['--models', 'mg_ecfm', '--output', str(SMOKE / 'mg' / 'drift_evaluation_results.csv')],
+    SMOKE / 'mg' / 'drift_evaluation_manifest.json', show_every=30, device='cpu')
+job('smoke_baselines', small + ['--models', 'bp1', 'bp2', 'bp3', 'bp4',
+                                '--output', str(SMOKE / 'bp' / 'drift_evaluation_results.csv')],
+    SMOKE / 'bp' / 'drift_evaluation_manifest.json', show_every=30, device='cuda')
+job('smoke_merge', ['paper/experiments/merge_runs.py', str(SMOKE / 'all'), str(SMOKE / 'mg'), str(SMOKE / 'bp')],
+    SMOKE / 'all' / 'drift_evaluation_manifest.json', device='cpu')
+job('smoke_analysis', ['paper/experiments/analyze_run.py', str(SMOKE / 'all')], SMOKE / 'all' / 'paper_analysis.json',
+    device='cpu')
+print('GPU test passed.')
 """)
 
 md("""
@@ -163,7 +172,7 @@ for m in MODELS:
     d = OUT / 'ieee_cis_parts' / m
     job(f'ieee_{m}', ['experiments/run_drift_eval.py', '--source', 'ieee_cis', '--models', m,
                       '--output', str(d / 'drift_evaluation_results.csv')],
-        d / 'drift_evaluation_manifest.json')
+        d / 'drift_evaluation_manifest.json', device=DEVICE[m])
 parts = [str(OUT / 'ieee_cis_parts' / m) for m in MODELS]
 job('ieee_merge', ['paper/experiments/merge_runs.py', str(OUT / 'ieee_cis_full')] + parts,
     OUT / 'ieee_cis_full' / 'drift_evaluation_manifest.json')
@@ -185,10 +194,10 @@ for m in ps_models:
     d = OUT / 'paysim_parts' / m
     job(f'paysim_{m}', ['experiments/run_drift_eval.py', '--source', 'paysim', '--sample-rows', '2000000',
                         '--models', m, '--output', str(d / 'drift_evaluation_results.csv')],
-        d / 'drift_evaluation_manifest.json')
+        d / 'drift_evaluation_manifest.json', device=DEVICE[m])
 job('paysim_ablation', ['experiments/run_ablation_study.py', '--source', 'paysim', '--sample-rows', '2000000',
                         '--output', str(OUT / 'paysim_fast_ablation' / 'ablation_study_results.csv')],
-    OUT / 'paysim_fast_ablation' / 'ablation_study_results.csv')
+    OUT / 'paysim_fast_ablation' / 'ablation_study_results.csv', device='cpu')
 if RERUN_PAYSIM_BASELINES:
     parts = [str(OUT / 'paysim_parts' / m) for m in MODELS]
     job('paysim_merge', ['paper/experiments/merge_runs.py', str(OUT / 'paysim_fast')] + parts,

@@ -139,7 +139,7 @@ class DiagonalSSMKernel(nn.Module):
         A = -torch.exp(self.A_log)                            # (C, N), strictly stable
         A_bar = torch.exp(dt * A)                             # in (0, 1)
         B_bar = dt * self.B
-        t = torch.arange(length, dtype=A.dtype)
+        t = torch.arange(length, dtype=A.dtype, device=A.device)
         powers = A_bar[None] ** t[:, None, None]              # (L, C, N)
         return (powers * (self.C * B_bar)[None]).sum(-1)      # (L, C)
 
@@ -147,7 +147,7 @@ class DiagonalSSMKernel(nn.Module):
 def causal_toeplitz_conv(u: torch.Tensor, kernel: torch.Tensor) -> torch.Tensor:
     """``y_i = sum_{j <= i} K_{i-j} * u_j`` per channel; u: (B, L, C), K: (L, C)."""
     L = u.shape[1]
-    idx = torch.arange(L)
+    idx = torch.arange(L, device=u.device)
     lag = idx[:, None] - idx[None, :]                         # (L, L)
     T = kernel[lag.clamp(min=0)] * (lag >= 0).to(kernel.dtype)[:, :, None]  # (L, L, C)
     return torch.einsum("ijc,bjc->bic", T, u)
