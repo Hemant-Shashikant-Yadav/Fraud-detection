@@ -176,8 +176,10 @@ class TestDriftWindowsAndMetrics(unittest.TestCase):
         self.assertLess(sizes.max() / sizes.min(), 3.0)              # approximately equal size
 
     def test_partition_rejects_invalid_inputs(self) -> None:
-        with self.assertRaises(ValueError):
-            partition_windows(np.repeat(np.arange(10), 5), 50)       # fewer steps than windows
+        # fewer steps than windows: capped at one window per step (windows never split a step)
+        capped = partition_windows(np.repeat(np.arange(10), 5), 50)
+        self.assertEqual(len(capped), 10)
+        self.assertTrue(all(w.start_step == w.end_step for w in capped))
         with self.assertRaises(ValueError):
             partition_windows(np.array([3, 2, 1]), 2)                # not chronological
         with self.assertRaises(ValueError):
