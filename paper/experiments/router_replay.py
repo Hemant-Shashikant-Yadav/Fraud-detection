@@ -55,6 +55,8 @@ DELAY = 1
 HP = json.loads((ROOT / "configs/hyperparams.json").read_text())
 PC = json.loads((ROOT / "configs/project_config.json").read_text())
 GRID = HP["conformal_crc"]["budgeted_bayes"]["gamma_budget_grid"]
+RULE = HP["conformal_crc"]["budgeted_bayes"].get("gamma_budget_rule", "closest")
+EPS = float(HP["conformal_crc"]["budgeted_bayes"].get("budget_epsilon", 1.0))
 
 
 def make_router(rho: float):
@@ -98,7 +100,10 @@ def replay(d: pd.DataFrame, rho: float, grid=None) -> dict:
     wins = np.unique(w)
     burn = w == wins[0]
     ctrl, router = make_router(rho)
-    sel = select_budget_step(ctrl, p[burn], a[burn], grid or GRID)   # label-free, window 1 only
+    # label-free, window 1 only; the budget is accounted over the evaluated windows.
+    # A given grid (step_size_check.py) holds the step fixed.
+    sel = select_budget_step(ctrl, p[burn], a[burn], grid or GRID, rule="closest" if grid else RULE,
+                             horizon=int((~burn).sum()), epsilon=EPS)
     act = np.zeros(len(d), np.int64)
     act[burn] = ctrl.decide_batch(p[burn], a[burn])              # burn-in actions (for label bookkeeping)
     eta_burn = ctrl._eta

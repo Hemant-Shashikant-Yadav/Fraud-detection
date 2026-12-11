@@ -93,7 +93,10 @@
       "warm_start_on_calibration": true,
       "budget_update": "decision",
       "warm_start_split": "operating",
-      "gamma_budget_grid": [0.001, 0.003, 0.01, 0.03]
+      "gamma_budget_grid": [0.001, 0.003, 0.01, 0.03],
+      "gamma_budget_rule": "horizon",
+      "budget_horizon": "test",
+      "budget_epsilon": 1.0
     },
     "target_risk_alpha": 0.02,
     "gamma_step_size": 0.005,

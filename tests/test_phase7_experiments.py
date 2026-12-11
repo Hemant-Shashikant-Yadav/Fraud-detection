@@ -780,3 +780,54 @@ class TestStatisticalSignificance(unittest.TestCase):
 if __name__ == "__main__":
     set_global_seed(SEED)
     unittest.main(verbosity=2)
+
+
+class TestBudgetStepSelection(unittest.TestCase):
+    """Label-free choice of the router's budget step size gamma_b."""
+
+    def _controller(self):
+        from src.conformal.budgeted_crc import build_controller
+        return build_controller(copy.deepcopy(HYPERPARAMS), PROJECT_CONFIG, mode="adaptive", record_history=False)
+
+    def _scores(self, n=4000, seed=0):
+        rng = np.random.default_rng(seed)
+        return rng.beta(0.3, 8.0, n), rng.lognormal(7.0, 1.5, n)
+
+    def test_horizon_rule_matches_proposition_1(self) -> None:
+        from experiments.run_drift_eval import select_budget_step
+        ctrl = self._controller()
+        p, a = self._scores()
+        grid = [0.001, 0.003, 0.01, 0.03]
+        sel = select_budget_step(ctrl, p, a, grid, rule="horizon", horizon=50_000, epsilon=1.0)
+        raw = (ctrl.eta_max - sel["eta_1"]) / (ctrl.rho * 50_000)
+        self.assertAlmostEqual(sel["gamma_b_unclipped"], raw)
+        self.assertAlmostEqual(sel["selected_gamma_b"], min(max(raw, 0.001), 0.03))
+        self.assertAlmostEqual(ctrl.gamma_b, sel["selected_gamma_b"])
+        self.assertAlmostEqual(sel["guaranteed_rate_bound"],
+                               ctrl.rho + (ctrl.eta_max - sel["eta_1"]) / (sel["selected_gamma_b"] * 50_000))
+        # a shorter horizon needs a larger step; the result is clipped to the grid
+        short = select_budget_step(self._controller(), p, a, grid, rule="horizon", horizon=10, epsilon=1.0)
+        self.assertEqual(short["selected_gamma_b"], 0.03)
+
+    def test_horizon_bound_holds_on_a_risky_stream(self) -> None:
+        from experiments.run_drift_eval import select_budget_step
+        ctrl = self._controller()
+        p, a = self._scores()
+        T = 20_000
+        sel = select_budget_step(ctrl, p, a, [1e-4, 0.03], rule="horizon", horizon=T, epsilon=1.0)
+        ctrl.budget_update = "decision"
+        acts = [ctrl.decide_and_observe(0.9, 1e6) for _ in range(T)]   # every payment looks risky
+        rate = float(np.mean(np.asarray(acts) >= 1))
+        self.assertLessEqual(rate, sel["guaranteed_rate_bound"] + 1e-9)
+        self.assertLessEqual(rate, ctrl.rho * 2 + 1e-9)
+
+    def test_closest_rule_and_validation(self) -> None:
+        from experiments.run_drift_eval import select_budget_step
+        p, a = self._scores()
+        sel = select_budget_step(self._controller(), p, a, [0.001, 0.03], rule="closest")
+        self.assertIn(sel["selected_gamma_b"], (0.001, 0.03))
+        self.assertEqual(len(sel["grid"]), 2)
+        with self.assertRaises(ValueError):
+            select_budget_step(self._controller(), p, a, [0.001], rule="horizon", horizon=None)
+        with self.assertRaises(ValueError):
+            select_budget_step(self._controller(), p, a, [0.001], rule="other")

@@ -612,19 +612,51 @@ class PlattCalibrator:
 
 
 def select_budget_step(controller, p: np.ndarray, amounts: np.ndarray,
-                       grid: Optional[Sequence[float]] = None) -> Dict[str, Any]:
-    """Pick the budget step size ``gamma_b`` on label-free operating scores.
+                       grid: Optional[Sequence[float]] = None, rule: str = "closest",
+                       horizon: Optional[int] = None, epsilon: float = 1.0) -> Dict[str, Any]:
+    """Pick the budget step size ``gamma_b`` without labels.
 
-    For each candidate the price is warm-started on the first half of the
-    operating scores and then run with decision-time updates over the second
-    half; the candidate whose intervention rate there is closest to ``rho``
-    wins (ties: the smaller step). No label is read. The controller is left
-    with the selected step and a price warm-started on all operating scores.
+    ``rule="horizon"`` (the method's rule): warm-start the price on all operating
+    scores, giving ``eta_1``, and take the smallest step for which the
+    budget bound of Proposition 1 guarantees an average intervention rate of at
+    most ``rho (1 + epsilon)`` after ``horizon`` transactions:
+
+        gamma_b = (eta_max - eta_1) / (epsilon * rho * horizon),
+
+    clipped to the range of ``grid``. A small step lets the price stay low
+    through a burst of risky traffic and recover the budget later; a large step
+    holds the rate near ``rho`` in every short stretch. Only scores and amounts
+    are read.
+
+    ``rule="closest"`` (earlier rule, kept to reproduce earlier runs): for each
+    grid value warm-start on the first half of the scores, run the second half
+    with decision-time updates and keep the step whose rate is closest to
+    ``rho`` (ties: the smaller step).
+
+    Either way the controller is left with the selected step and a price
+    warm-started on all operating scores.
     """
     grid = [float(g) for g in (grid or [controller.gamma_b])]
+    old_update = controller.budget_update
+    if rule == "horizon":
+        if not horizon or horizon < 1:
+            raise ValueError("rule='horizon' needs the planned number of transactions")
+        if epsilon <= 0:
+            raise ValueError("epsilon must be > 0")
+        rate_all = controller.warm_start(p, amounts)
+        eta1 = float(controller._eta)
+        raw = (controller.eta_max - eta1) / (epsilon * controller.rho * horizon)
+        g = float(min(max(raw, min(grid)), max(grid)))
+        controller.gamma_b = g
+        return {"rule": "horizon", "grid_range": [min(grid), max(grid)], "horizon": int(horizon),
+                "epsilon": float(epsilon), "eta_1": eta1, "gamma_b_unclipped": float(raw),
+                "selected_gamma_b": g, "guaranteed_rate_bound": controller.rho
+                + (controller.eta_max - eta1) / (g * horizon),
+                "warm_start_rate_operating": rate_all, "nu_test_start": controller.nu}
+    if rule != "closest":
+        raise ValueError("rule must be 'horizon' or 'closest'")
     half = len(p) // 2
     state = controller.state_dict()
-    old_update = controller.budget_update
     rows = []
     for g in grid:
         controller.load_state_dict(state)
@@ -642,7 +674,7 @@ def select_budget_step(controller, p: np.ndarray, amounts: np.ndarray,
     controller.budget_update = old_update
     controller.gamma_b = best["gamma_b"]
     rate_all = controller.warm_start(p, amounts)
-    return {"grid": rows, "selected_gamma_b": best["gamma_b"],
+    return {"rule": "closest", "grid": rows, "selected_gamma_b": best["gamma_b"],
             "warm_start_rate_operating": rate_all, "nu_test_start": controller.nu}
 
 
@@ -824,9 +856,15 @@ class MGECFMSystem:
             # Label-free re-start at the end of the operating period: choose the
             # price step size on the operating scores (actions only, no labels),
             # then set the price that meets the budget on all operating scores.
+            rule = str(bayes_cfg.get("gamma_budget_rule", "closest"))
+            hz = bayes_cfg.get("budget_horizon", "test")
+            # planned number of transactions the budget is accounted over; in the
+            # stream protocol this is the length of the test stream (a count only)
+            horizon = len(splits.test) if hz == "test" else int(hz)
             self.router_selection_ = select_budget_step(
                 self.router.controller, p_op, op["amount"].to_numpy(dtype=np.float64),
-                bayes_cfg.get("gamma_budget_grid"))
+                bayes_cfg.get("gamma_budget_grid"), rule=rule, horizon=horizon,
+                epsilon=float(bayes_cfg.get("budget_epsilon", 1.0)))
         self.is_fitted_ = True
         self.fit_report = {"fit_seconds": time.perf_counter() - t0,
                            "n_fusion_features": report.get("n_fusion_features"),

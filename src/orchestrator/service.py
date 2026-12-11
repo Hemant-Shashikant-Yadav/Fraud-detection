@@ -384,6 +384,9 @@ class MGECFMService:
         clf = self.system.classifier
         router = copy.copy(self.system.router)            # shallow: shares the live thresholds,
         router.action_counts = list(router.action_counts)  # but does not alter the live counters
+        # Routing moves the budget price at decision time; a what-if call must not move the
+        # live price, so it routes with a private copy of the controller's scalar state.
+        router.controller = copy.copy(router.controller)
         t0 = time.perf_counter()
         score = clf.score_event(event, commit=False)
         fired = self._fired_rules(event) if clf.use_kb else []

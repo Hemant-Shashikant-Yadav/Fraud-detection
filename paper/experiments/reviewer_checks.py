@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / "paper" / "experiments"))
 from analyze_run import hindsight_fixed_price  # noqa: E402
 from experiments.compare_with_prior_work import cost_curve, realised_loss  # noqa: E402
 from experiments.run_drift_eval import select_budget_step  # noqa: E402
-from router_replay import DELAY, GRID, MODELS, RUNS, make_router, stream  # noqa: E402
+from router_replay import DELAY, EPS, GRID, MODELS, RULE, RUNS, make_router, stream  # noqa: E402
 
 BUDGETS = [0.01, 0.03, 0.05]
 POOL_MIN = 500
@@ -51,7 +51,7 @@ def router_actions(d: pd.DataFrame, rho: float, shift: bool = True) -> np.ndarra
     y, p, a, w = d.y.to_numpy(int), np.clip(d.p.to_numpy(float), 0, 1), d.amount.to_numpy(float), d.window.to_numpy()
     burn = w == np.unique(w)[0]
     ctrl, router = make_router(rho)
-    select_budget_step(ctrl, p[burn], a[burn], GRID)
+    select_budget_step(ctrl, p[burn], a[burn], GRID, rule=RULE, horizon=int((~burn).sum()), epsilon=EPS)
     if not shift:
         ctrl.calibration_shift = False
     act = np.zeros(len(d), np.int64)
