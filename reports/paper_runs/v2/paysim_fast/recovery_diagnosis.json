@@ -1,0 +1,46 @@
+{
+ "n_frauds": 404,
+ "n_eligible": 149,
+ "n_approved": 149,
+ "n_stepped_up": 0,
+ "as_run": {
+  "n_untraceable": 87,
+  "untraceable_by_type": {
+   "CASH_OUT": 87
+  },
+  "n_traceable": 62,
+  "traceable_by_type": {
+   "TRANSFER": 62
+  },
+  "traceable_within_window": 0,
+  "traceable_delay_h_median": 89.86700806929346,
+  "traced_with_onward_hop": 0,
+  "max_hop_distribution": {
+   "0": 62
+  },
+  "liquid_value": 0.0,
+  "exited_value": 0.0,
+  "recovered_value": 0.0,
+  "n_recovered_cases": 0
+ },
+ "immediate_1h": {
+  "n_untraceable": 87,
+  "untraceable_by_type": {
+   "CASH_OUT": 87
+  },
+  "n_traceable": 62,
+  "traceable_by_type": {
+   "TRANSFER": 62
+  },
+  "traceable_within_window": 62,
+  "traceable_delay_h_median": 1.0,
+  "traced_with_onward_hop": 0,
+  "max_hop_distribution": {
+   "0": 62
+  },
+  "liquid_value": 6847563.94,
+  "exited_value": 0.0,
+  "recovered_value": 6847563.9399999995,
+  "n_recovered_cases": 62
+ }
+}

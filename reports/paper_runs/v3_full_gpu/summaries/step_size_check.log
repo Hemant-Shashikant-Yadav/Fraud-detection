@@ -1,0 +1,147 @@
+paysim mg_ecfm 42 selected 0.03 selected: 3.17% gain -81.3% | fixed_0.001: 3.06% gain +5.2% | fixed_0.003: 3.09% gain +4.5% | fixed_0.01: 3.24% gain -18.4% | fixed_0.03: 3.17% gain -81.3%
+paysim mg_ecfm 1 selected 0.03 selected: 3.18% gain -74.7% | fixed_0.001: 3.05% gain +8.5% | fixed_0.003: 3.11% gain +8.5% | fixed_0.01: 3.24% gain -10.8% | fixed_0.03: 3.18% gain -74.7%
+paysim mg_ecfm 2 selected 0.03 selected: 3.17% gain -84.8% | fixed_0.001: 3.06% gain +3.1% | fixed_0.003: 3.05% gain +1.5% | fixed_0.01: 3.24% gain -21.5% | fixed_0.03: 3.17% gain -84.8%
+paysim mg_ecfm 3 selected 0.03 selected: 3.17% gain -72.5% | fixed_0.001: 2.97% gain -0.8% | fixed_0.003: 3.01% gain +0.8% | fixed_0.01: 3.23% gain -18.3% | fixed_0.03: 3.17% gain -72.5%
+paysim mg_ecfm 4 selected 0.03 selected: 3.17% gain -79.0% | fixed_0.001: 3.05% gain +1.4% | fixed_0.003: 3.09% gain +2.9% | fixed_0.01: 3.23% gain -17.7% | fixed_0.03: 3.17% gain -79.0%
+paysim bp1 42 selected 0.03 selected: 3.04% gain -59.8% | fixed_0.001: 1.31% gain +19.8% | fixed_0.003: 2.37% gain +1.0% | fixed_0.01: 2.94% gain -7.1% | fixed_0.03: 3.04% gain -59.8%
+paysim bp1 1 selected 0.03 selected: 3.06% gain -50.9% | fixed_0.001: 1.51% gain +26.2% | fixed_0.003: 2.39% gain +13.9% | fixed_0.01: 2.97% gain +8.5% | fixed_0.03: 3.06% gain -50.9%
+paysim bp1 2 selected 0.03 selected: 3.05% gain -40.5% | fixed_0.001: 1.40% gain +18.5% | fixed_0.003: 2.31% gain +10.4% | fixed_0.01: 2.95% gain -1.0% | fixed_0.03: 3.05% gain -40.5%
+paysim bp2 42 selected 0.03 selected: 3.06% gain -38.5% | fixed_0.001: 1.42% gain +14.9% | fixed_0.003: 2.30% gain +5.5% | fixed_0.01: 2.94% gain -8.8% | fixed_0.03: 3.06% gain -38.5%
+paysim bp2 1 selected 0.03 selected: 3.05% gain -25.6% | fixed_0.001: 1.40% gain +11.6% | fixed_0.003: 2.26% gain +16.9% | fixed_0.01: 2.93% gain -3.9% | fixed_0.03: 3.05% gain -25.6%
+paysim bp2 2 selected 0.03 selected: 3.05% gain -46.6% | fixed_0.001: 1.42% gain +12.5% | fixed_0.003: 2.26% gain +21.1% | fixed_0.01: 2.94% gain +5.5% | fixed_0.03: 3.05% gain -46.6%
+paysim bp3 42 selected 0.03 selected: 3.03% gain -36.6% | fixed_0.001: 1.31% gain +16.5% | fixed_0.003: 2.26% gain +15.2% | fixed_0.01: 2.92% gain +8.2% | fixed_0.03: 3.03% gain -36.6%
+paysim bp4 42 selected 0.03 selected: 3.14% gain -72.7% | fixed_0.001: 2.31% gain +5.6% | fixed_0.003: 2.65% gain +6.5% | fixed_0.01: 3.09% gain -9.0% | fixed_0.03: 3.14% gain -72.7%
+paysim bp4 1 selected 0.03 selected: 3.15% gain -70.2% | fixed_0.001: 2.61% gain -0.1% | fixed_0.003: 2.79% gain +1.3% | fixed_0.01: 3.13% gain -13.3% | fixed_0.03: 3.15% gain -70.2%
+paysim bp4 2 selected 0.03 selected: 3.14% gain -76.1% | fixed_0.001: 2.53% gain +1.0% | fixed_0.003: 2.68% gain +4.9% | fixed_0.01: 3.10% gain -10.0% | fixed_0.03: 3.14% gain -76.1%
+paysim {
+ "selected": {
+  "gain_mean": -60.651403402763826,
+  "gain_min": -84.799738661885,
+  "gain_max": -25.579031423668546,
+  "cases_beating_hindsight": 0,
+  "cases": 15,
+  "rate_min": 3.034107553881565,
+  "rate_max": 3.1782567250238314,
+  "mg_gain_mean": -78.44937697422847,
+  "mg_gain_min": -84.799738661885
+ },
+ "fixed_0.001": {
+  "gain_mean": 9.600808669476972,
+  "gain_min": -0.807215373033121,
+  "gain_max": 26.234851392826045,
+  "cases_beating_hindsight": 13,
+  "cases": 15,
+  "rate_min": 1.3054799934900374,
+  "rate_max": 3.057357420194834,
+  "mg_gain_mean": 3.478023963590995,
+  "mg_gain_min": -0.807215373033121
+ },
+ "fixed_0.003": {
+  "gain_mean": 7.662851514731175,
+  "gain_min": 0.8088413059073787,
+  "gain_max": 21.102940291134125,
+  "cases_beating_hindsight": 15,
+  "cases": 15,
+  "rate_min": 2.255237032387064,
+  "rate_max": 3.1073446327683616,
+  "mg_gain_mean": 3.6441800745565347,
+  "mg_gain_min": 0.8088413059073787
+ },
+ "fixed_0.01": {
+  "gain_mean": -7.83231997464302,
+  "gain_min": -21.463582714743886,
+  "gain_max": 8.54706009998664,
+  "cases_beating_hindsight": 3,
+  "cases": 15,
+  "rate_min": 2.915533235683895,
+  "rate_max": 3.2433563507009837,
+  "mg_gain_mean": -17.338420749887213,
+  "mg_gain_min": -21.463582714743886
+ },
+ "fixed_0.03": {
+  "gain_mean": -60.651403402763826,
+  "gain_min": -84.799738661885,
+  "gain_max": -25.579031423668546,
+  "cases_beating_hindsight": 0,
+  "cases": 15,
+  "rate_min": 3.034107553881565,
+  "rate_max": 3.1782567250238314,
+  "mg_gain_mean": -78.44937697422847,
+  "mg_gain_min": -84.799738661885
+ }
+} {'0.001': 0, '0.003': 0, '0.01': 0, '0.03': 15}
+ieee_cis mg_ecfm 42 selected 0.03 selected: 3.01% gain +2.4% | fixed_0.001: 3.05% gain -0.7% | fixed_0.003: 3.04% gain -0.8% | fixed_0.01: 3.02% gain +2.8% | fixed_0.03: 3.01% gain +2.4%
+ieee_cis mg_ecfm 1 selected 0.03 selected: 3.01% gain +0.6% | fixed_0.001: 3.02% gain +0.5% | fixed_0.003: 3.03% gain +0.5% | fixed_0.01: 3.01% gain +0.7% | fixed_0.03: 3.01% gain +0.6%
+ieee_cis mg_ecfm 2 selected 0.03 selected: 3.01% gain +0.4% | fixed_0.001: 3.03% gain -0.2% | fixed_0.003: 3.03% gain +0.4% | fixed_0.01: 3.02% gain +0.3% | fixed_0.03: 3.01% gain +0.4%
+ieee_cis mg_ecfm 3 selected 0.03 selected: 3.01% gain +0.8% | fixed_0.001: 3.07% gain +2.6% | fixed_0.003: 3.05% gain +2.4% | fixed_0.01: 3.02% gain +1.0% | fixed_0.03: 3.01% gain +0.8%
+ieee_cis mg_ecfm 4 selected 0.03 selected: 3.01% gain -0.7% | fixed_0.001: 3.02% gain -0.2% | fixed_0.003: 3.03% gain -0.9% | fixed_0.01: 3.02% gain -0.3% | fixed_0.03: 3.01% gain -0.7%
+ieee_cis bp1 42 selected 0.03 selected: 2.96% gain +24.6% | fixed_0.001: 1.78% gain +9.3% | fixed_0.003: 2.61% gain +19.1% | fixed_0.01: 2.88% gain +23.1% | fixed_0.03: 2.96% gain +24.6%
+ieee_cis bp1 1 selected 0.03 selected: 2.96% gain +22.8% | fixed_0.001: 1.77% gain +9.3% | fixed_0.003: 2.60% gain +17.3% | fixed_0.01: 2.88% gain +20.8% | fixed_0.03: 2.96% gain +22.8%
+ieee_cis bp1 2 selected 0.03 selected: 2.96% gain +21.0% | fixed_0.001: 1.68% gain +6.3% | fixed_0.003: 2.57% gain +17.1% | fixed_0.01: 2.87% gain +19.9% | fixed_0.03: 2.96% gain +21.0%
+ieee_cis bp2 42 selected 0.03 selected: 2.97% gain +14.7% | fixed_0.001: 1.91% gain +2.1% | fixed_0.003: 2.66% gain +9.7% | fixed_0.01: 2.90% gain +13.9% | fixed_0.03: 2.97% gain +14.7%
+ieee_cis bp2 1 selected 0.03 selected: 2.97% gain +14.1% | fixed_0.001: 1.89% gain +5.1% | fixed_0.003: 2.65% gain +8.3% | fixed_0.01: 2.90% gain +13.1% | fixed_0.03: 2.97% gain +14.1%
+ieee_cis bp2 2 selected 0.03 selected: 2.97% gain +15.7% | fixed_0.001: 1.89% gain +5.3% | fixed_0.003: 2.65% gain +11.1% | fixed_0.01: 2.90% gain +14.8% | fixed_0.03: 2.97% gain +15.7%
+ieee_cis bp3 42 selected 0.03 selected: 2.97% gain +14.7% | fixed_0.001: 1.94% gain +5.0% | fixed_0.003: 2.67% gain +10.2% | fixed_0.01: 2.90% gain +13.5% | fixed_0.03: 2.97% gain +14.7%
+ieee_cis bp3 1 selected 0.03 selected: 2.97% gain +23.7% | fixed_0.001: 1.94% gain +12.7% | fixed_0.003: 2.66% gain +19.3% | fixed_0.01: 2.90% gain +22.8% | fixed_0.03: 2.97% gain +23.7%
+ieee_cis bp3 2 selected 0.03 selected: 2.97% gain +16.4% | fixed_0.001: 1.82% gain +5.1% | fixed_0.003: 2.63% gain +10.5% | fixed_0.01: 2.89% gain +15.3% | fixed_0.03: 2.97% gain +16.4%
+ieee_cis bp4 42 selected 0.03 selected: 2.99% gain +31.8% | fixed_0.001: 2.43% gain +27.3% | fixed_0.003: 2.82% gain +29.8% | fixed_0.01: 2.95% gain +31.1% | fixed_0.03: 2.99% gain +31.8%
+ieee_cis bp4 1 selected 0.03 selected: 2.99% gain +29.9% | fixed_0.001: 2.44% gain +27.3% | fixed_0.003: 2.83% gain +28.6% | fixed_0.01: 2.95% gain +29.7% | fixed_0.03: 2.99% gain +29.9%
+ieee_cis bp4 2 selected 0.03 selected: 2.99% gain +34.6% | fixed_0.001: 2.46% gain +31.6% | fixed_0.003: 2.83% gain +32.7% | fixed_0.01: 2.95% gain +33.5% | fixed_0.03: 2.99% gain +34.6%
+ieee_cis {
+ "selected": {
+  "gain_mean": 15.732300434461107,
+  "gain_min": -0.684619680378274,
+  "gain_max": 34.57770156975504,
+  "cases_beating_hindsight": 16,
+  "cases": 17,
+  "rate_min": 2.9567251923845816,
+  "rate_max": 3.0105287059020975,
+  "mg_gain_mean": 0.6812738403244676,
+  "mg_gain_min": -0.684619680378274
+ },
+ "fixed_0.001": {
+  "gain_mean": 8.737162159129994,
+  "gain_min": -0.6762260035275433,
+  "gain_max": 31.644676233415954,
+  "cases_beating_hindsight": 14,
+  "cases": 17,
+  "rate_min": 1.6812363948684281,
+  "rate_max": 3.0717363726559683,
+  "mg_gain_mean": 0.40431616912085816,
+  "mg_gain_min": -0.6762260035275433
+ },
+ "fixed_0.003": {
+  "gain_mean": 12.658835204883252,
+  "gain_min": -0.8501485480256985,
+  "gain_max": 32.71210237729536,
+  "cases_beating_hindsight": 15,
+  "cases": 17,
+  "rate_min": 2.5662795117207744,
+  "rate_max": 3.0519919640256874,
+  "mg_gain_mean": 0.341979288926159,
+  "mg_gain_min": -0.8501485480256985
+ },
+ "fixed_0.01": {
+  "gain_mean": 15.05401062314791,
+  "gain_min": -0.34523087396167673,
+  "gain_max": 33.5112344489806,
+  "cases_beating_hindsight": 16,
+  "cases": 17,
+  "rate_min": 2.869849794411345,
+  "rate_max": 3.024843402159051,
+  "mg_gain_mean": 0.9043330262278779,
+  "mg_gain_min": -0.34523087396167673
+ },
+ "fixed_0.03": {
+  "gain_mean": 15.732300434461107,
+  "gain_min": -0.684619680378274,
+  "gain_max": 34.57770156975504,
+  "cases_beating_hindsight": 16,
+  "cases": 17,
+  "rate_min": 2.9567251923845816,
+  "rate_max": 3.0105287059020975,
+  "mg_gain_mean": 0.6812738403244676,
+  "mg_gain_min": -0.684619680378274
+ }
+} {'0.001': 0, '0.003': 0, '0.01': 0, '0.03': 17}
+wrote D:\Coding\Project\Fraud detection new\reports\paper_runs\v3_full_gpu\summaries\step_size_check.json

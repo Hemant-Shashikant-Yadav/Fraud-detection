@@ -1,0 +1,127 @@
+{
+  "protocol": "Menezes & Filho (2025) chronological drift evaluation",
+  "n_windows": 50,
+  "profile": "fast",
+  "seed": 2,
+  "models": [
+    "mg_ecfm"
+  ],
+  "label_delay_windows": 1,
+  "candidate_poison_rate": 0.1,
+  "threshold_selection": "F1-optimal on the operating split (no test data)",
+  "baselines": "frozen after training; MG-ECFM online components updated from released labels only",
+  "splits": {
+    "source": "ieee_cis",
+    "n_features": 107,
+    "train": {
+      "transactions": 265673,
+      "frauds": 8839,
+      "start_step": 24,
+      "end_step": 1788
+    },
+    "calibration": {
+      "transactions": 58826,
+      "frauds": 2162,
+      "start_step": 1789,
+      "end_step": 2227
+    },
+    "operating": {
+      "transactions": 59336,
+      "frauds": 2125,
+      "start_step": 2228,
+      "end_step": 2669
+    },
+    "test": {
+      "transactions": 206705,
+      "frauds": 7537,
+      "start_step": 2670,
+      "end_step": 4391
+    },
+    "n_windows": 50,
+    "window_rows_min": 3985,
+    "window_rows_max": 4319,
+    "window_rows_mean": 4134.1,
+    "max_rows": null,
+    "sample_rows": null,
+    "sample_seed": null
+  },
+  "fit_reports": {
+    "mg_ecfm": {
+      "fit_seconds": 48.035710399999516,
+      "n_fusion_features": 145,
+      "threshold": 0.14471310924122707,
+      "n_active_rules_after_fit": 0,
+      "crc_thresholds_after_operating": [
+        0.00075,
+        0.002,
+        0.8175
+      ],
+      "router_selection": {
+        "grid": [
+          {
+            "gamma_b": 0.001,
+            "op_second_half_intervention_rate": 0.0314480248078738,
+            "abs_deviation": 0.0014480248078738017
+          },
+          {
+            "gamma_b": 0.003,
+            "op_second_half_intervention_rate": 0.030672778751516784,
+            "abs_deviation": 0.0006727787515167852
+          },
+          {
+            "gamma_b": 0.01,
+            "op_second_half_intervention_rate": 0.030032358096265338,
+            "abs_deviation": 3.235809626533914e-05
+          },
+          {
+            "gamma_b": 0.03,
+            "op_second_half_intervention_rate": 0.029830119994606982,
+            "abs_deviation": 0.00016988000539301662
+          }
+        ],
+        "selected_gamma_b": 0.01,
+        "warm_start_rate_operating": 0.029998651745988945,
+        "nu_test_start": 61.38958072702586
+      }
+    }
+  },
+  "summary": [
+    {
+      "model": "mg_ecfm",
+      "pr_auc_mean": 0.35986248279892746,
+      "pr_auc_std": 0.09829342701528261,
+      "pr_auc_median": 0.349486436550958,
+      "roc_auc_mean": 0.8387122259319704,
+      "roc_auc_std": 0.029370478325131674,
+      "roc_auc_median": 0.8423790647804216,
+      "precision_mean": 0.40867276202995534,
+      "precision_std": 0.10403849952122349,
+      "precision_median": 0.40493222891566266,
+      "recall_mean": 0.35485144878622626,
+      "recall_std": 0.08782731035391934,
+      "recall_median": 0.347443162422339,
+      "f1_mean": 0.37632623268034593,
+      "f1_std": 0.08632936707067806,
+      "f1_median": 0.37091946232915396,
+      "f2_mean": 0.3624372831237634,
+      "f2_std": 0.08559378089306777,
+      "f2_median": 0.3583185199815656,
+      "brier_mean": 0.02821015533682204,
+      "brier_std": 0.005056008424820735,
+      "brier_median": 0.027177881746416013,
+      "ece_mean": 0.008781123957946464,
+      "ece_std": 0.0035674221191575608,
+      "ece_median": 0.008502841165155818,
+      "expected_monetary_loss_mean": 3.1930767897260197,
+      "expected_monetary_loss_std": 0.7316202523963029,
+      "expected_monetary_loss_median": 2.9830142199221505,
+      "eml_binary_policy_mean": 5.582448050428492,
+      "eml_binary_policy_std": 1.0570356063442907,
+      "eml_binary_policy_median": 5.5291881231181,
+      "total_monetary_loss_mean": 13202.502866,
+      "total_monetary_loss_std": 3035.4891651973467,
+      "total_monetary_loss_median": 12377.3646
+    }
+  ],
+  "runtime_seconds": 90.00755560000107
+}

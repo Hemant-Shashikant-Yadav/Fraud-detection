@@ -1,0 +1,84 @@
+{
+  "paysim": {
+    "0.01": {
+      "run_dir": "reports/paper_runs/v2/budget_sweep/paysim_rho0.01",
+      "selected_gamma_b": 0.001,
+      "router_rate_pct": 1.4190169503521002,
+      "router_loss": 42097216.09,
+      "best_fixed_at_router_rate": {
+        "eta": 10.8,
+        "nu": 49019.80113638175,
+        "intervention_rate": 0.013694752114370642,
+        "net_loss": 41571398.989999995
+      },
+      "router_gain_vs_hindsight_pct": -1.26485303062929
+    },
+    "0.03": {
+      "run_dir": "reports/paper_runs/v2/paysim_parts/mg_ecfm",
+      "selected_gamma_b": 0.001,
+      "router_rate_pct": 3.4148412895006897,
+      "router_loss": 19103533.53,
+      "best_fixed_at_router_rate": {
+        "eta": 8.9,
+        "nu": 7330.973539155995,
+        "intervention_rate": 0.03276832159665947,
+        "net_loss": 21650181.049999997
+      },
+      "router_gain_vs_hindsight_pct": 11.762707730335567
+    },
+    "0.05": {
+      "run_dir": "reports/paper_runs/v2/budget_sweep/paysim_rho0.05",
+      "selected_gamma_b": 0.03,
+      "router_rate_pct": 5.2089599773523485,
+      "router_loss": 15008476.770000001,
+      "best_fixed_at_router_rate": {
+        "eta": 8.1,
+        "nu": 3293.4680752838403,
+        "intervention_rate": 0.0518418910789483,
+        "net_loss": 11878753.8
+      },
+      "router_gain_vs_hindsight_pct": -26.34723324259823
+    }
+  },
+  "ieee_cis": {
+    "0.01": {
+      "run_dir": "reports/paper_runs/v2/budget_sweep/ieee_cis_rho0.01",
+      "selected_gamma_b": 0.03,
+      "router_rate_pct": 1.004813623279553,
+      "router_loss": 859258.5033,
+      "best_fixed_at_router_rate": {
+        "eta": 5.0,
+        "nu": 147.4131591025766,
+        "intervention_rate": 0.009187005636051378,
+        "net_loss": 862717.5167
+      },
+      "router_gain_vs_hindsight_pct": 0.40094391652451933
+    },
+    "0.03": {
+      "run_dir": "reports/paper_runs/v2/ieee_cis_parts/mg_ecfm",
+      "selected_gamma_b": 0.01,
+      "router_rate_pct": 3.015892213541037,
+      "router_loss": 667241.8483,
+      "best_fixed_at_router_rate": {
+        "eta": 4.1000000000000005,
+        "nu": 59.340287597362,
+        "intervention_rate": 0.026724075373116277,
+        "net_loss": 684306.9228999999
+      },
+      "router_gain_vs_hindsight_pct": 2.4937749464349217
+    },
+    "0.05": {
+      "run_dir": "reports/paper_runs/v2/budget_sweep/ieee_cis_rho0.05",
+      "selected_gamma_b": 0.01,
+      "router_rate_pct": 5.014392491715246,
+      "router_loss": 578699.2590999999,
+      "best_fixed_at_router_rate": {
+        "eta": 3.4000000000000004,
+        "nu": 28.964100047397025,
+        "intervention_rate": 0.04947630681405868,
+        "net_loss": 575394.9780000001
+      },
+      "router_gain_vs_hindsight_pct": -0.5742631107913125
+    }
+  }
+}

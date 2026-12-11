@@ -1,0 +1,11 @@
+[07:16] 1 PaySim MG-ECFM (new router)
+[07:24] 2 merge with v1 baselines + analysis + recovery
+merged ['mg_ecfm', 'bp1', 'bp2', 'bp3', 'bp4'] -> reports\paper_runs\v2\paysim_fast
+[07:25] 3 IEEE-CIS full file, all models
+[07:27]   ieee mg_ecfm done
+[07:31]   ieee bp1 done
+[07:39]   ieee bp2 done
+[07:52]   ieee bp3 done
+[08:27]   ieee bp4 done
+merged ['mg_ecfm', 'bp1', 'bp2', 'bp3', 'bp4'] -> reports\paper_runs\v2\ieee_cis_full
+[08:42] 4 PaySim ablation

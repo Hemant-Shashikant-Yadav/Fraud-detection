@@ -1,0 +1,19 @@
+C:\Users\heman\AppData\Roaming\Python\Python313\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[fit] B1_xgboost_only       26.5s  tau=0.1459 active_rules=0
+[fit] B2_graph_gate_off    372.1s  tau=0.2177 active_rules=200
+[fit] B4_full_mg_ecfm      360.7s  tau=0.2195 active_rules=0
+[window  10/50] 
+[window  20/50] B1_xgboost_only=0.078  B2_graph_gate_off=0.069  B3_static_crc=0.071  B4_full_mg_ecfm=0.071  B5_assist_on=0.071
+[window  30/50] 
+[window  40/50] 
+[window  50/50] B1_xgboost_only=0.855  B2_graph_gate_off=0.868  B3_static_crc=0.873  B4_full_mg_ecfm=0.873  B5_assist_on=0.873
+              arm   pr_auc       f1       f2    brier  expected_monetary_loss  net_monetary_loss  prevented_loss_ratio_pct  kb_rules_active_end  decision_agreement_with_assist_off
+  B1_xgboost_only 0.588710 0.562225 0.506596 0.009000             2090.318054       59070297.900                 90.948996                  NaN                                 NaN
+B2_graph_gate_off 0.590184 0.526667 0.435982 0.009030             2313.975862       65390643.882                 90.000000                200.0                                 NaN
+    B3_static_crc 0.588894 0.503401 0.411111 0.009054              401.425461       11343882.100                 98.267094                  0.0                                 NaN
+  B3_adaptive_crc 0.588894 0.503401 0.411111 0.009054              456.841069       12909871.770                 98.026277                  0.0                                 NaN
+  B4_full_mg_ecfm 0.588894 0.503401 0.411111 0.009054              456.841069       12909871.770                 98.026277                  0.0                                 NaN
+    B5_assist_off 0.588894 0.503401 0.411111 0.009054              456.841069       12909871.770                 98.026277                  0.0                                 NaN
+     B5_assist_on 0.588894 0.503401 0.411111 0.009054              456.841069       12909871.770                 98.026277                  0.0                                 1.0
+[saved] reports\paper_runs\paysim_fast_ablation\ablation_study_results.csv

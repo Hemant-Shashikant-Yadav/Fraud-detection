@@ -1,0 +1,107 @@
+{
+  "protocol": "Menezes & Filho (2025) chronological drift evaluation",
+  "n_windows": 50,
+  "profile": "fast",
+  "seed": 1,
+  "models": [
+    "bp2"
+  ],
+  "label_delay_windows": 1,
+  "candidate_poison_rate": 0.1,
+  "threshold_selection": "F1-optimal on the operating split (no test data)",
+  "baselines": "frozen after training; MG-ECFM online components updated from released labels only",
+  "splits": {
+    "source": "ieee_cis",
+    "n_features": 107,
+    "train": {
+      "transactions": 265673,
+      "frauds": 8839,
+      "start_step": 24,
+      "end_step": 1788
+    },
+    "calibration": {
+      "transactions": 58826,
+      "frauds": 2162,
+      "start_step": 1789,
+      "end_step": 2227
+    },
+    "operating": {
+      "transactions": 59336,
+      "frauds": 2125,
+      "start_step": 2228,
+      "end_step": 2669
+    },
+    "test": {
+      "transactions": 206705,
+      "frauds": 7537,
+      "start_step": 2670,
+      "end_step": 4391
+    },
+    "n_windows": 50,
+    "window_rows_min": 3985,
+    "window_rows_max": 4319,
+    "window_rows_mean": 4134.1,
+    "max_rows": null,
+    "sample_rows": null,
+    "sample_seed": null
+  },
+  "fit_reports": {
+    "bp2": {
+      "fit_seconds": 306.94193950000044,
+      "threshold": 0.862483083010151,
+      "gnn_last_train_loss": 1.6462123394012451,
+      "gnn_best_val_loss": 0.12103395909070969,
+      "gnn_best_epoch": 17,
+      "ae_last_train_loss": 0.12617066502571106,
+      "ae_median_legit_error": 0.08140913397073746,
+      "graph_nodes": 259599,
+      "graph_edges": 1297995,
+      "k_effective": 5,
+      "combiner_fit_on": "holdout_tail",
+      "combiner_coef_gnn": 0.7769518945567926,
+      "combiner_coef_ae": 0.23615091221427967,
+      "n_train": 324499,
+      "n_features": 107,
+      "fraud_rate": 0.033901491221852764
+    }
+  },
+  "summary": [
+    {
+      "model": "bp2",
+      "pr_auc_mean": 0.3920301260045666,
+      "pr_auc_std": 0.0925452327201292,
+      "pr_auc_median": 0.3920131920677472,
+      "roc_auc_mean": 0.8509053110043086,
+      "roc_auc_std": 0.025568998934518253,
+      "roc_auc_median": 0.848300071734912,
+      "precision_mean": 0.4550727984579689,
+      "precision_std": 0.10191958632715634,
+      "precision_median": 0.4487762237762238,
+      "recall_mean": 0.3692063803031961,
+      "recall_std": 0.07501040163158573,
+      "recall_median": 0.37306701030927836,
+      "f1_mean": 0.4018374187274002,
+      "f1_std": 0.0772937376659026,
+      "f1_median": 0.4063310069790628,
+      "f2_mean": 0.37991217444750797,
+      "f2_std": 0.07294268069426203,
+      "f2_median": 0.3838118705806728,
+      "brier_mean": 0.14221360841192726,
+      "brier_std": 0.01602726963775729,
+      "brier_median": 0.14182714336011842,
+      "ece_mean": 0.2928214979356359,
+      "ece_std": 0.018460506768244917,
+      "ece_median": 0.2925266099858475,
+      "expected_monetary_loss_mean": 6.860868743055541,
+      "expected_monetary_loss_std": 1.9097469485905978,
+      "expected_monetary_loss_median": 6.705524509266365,
+      "eml_binary_policy_mean": 6.860868743055541,
+      "eml_binary_policy_std": 1.9097469485905978,
+      "eml_binary_policy_median": 6.705524509266365,
+      "total_monetary_loss_mean": 28340.33618,
+      "total_monetary_loss_std": 7827.030734110269,
+      "total_monetary_loss_median": 27560.7625
+    }
+  ],
+  "runtime_seconds": 474.64575400000103
+}

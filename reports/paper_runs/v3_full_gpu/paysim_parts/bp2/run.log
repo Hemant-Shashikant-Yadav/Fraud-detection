@@ -1,0 +1,11 @@
+[data] paysim: train=6082007 cal=118310 op=72837 test=89466 (1252 frauds) in 50 windows
+[knn] n=4960254 d=32: cpu 9.64 ms/row, gpu 0.84 ms/row -> gpu
+[fit] bp2                 7893.8s  tau=0.9798
+[window  10/50] 
+[window  20/50] bp2=0.277
+[window  30/50] 
+[window  40/50] 
+[window  50/50] bp2=0.897
+model  pr_auc_mean  roc_auc_mean  f1_mean  f2_mean  brier_mean  expected_monetary_loss_mean
+  bp2     0.549784      0.954718 0.532286 0.490588       0.074                 77555.530838
+[saved] reports\paper_runs\v3_full_gpu\paysim_parts\bp2\drift_evaluation_results.csv

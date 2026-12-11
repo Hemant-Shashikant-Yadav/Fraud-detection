@@ -1,0 +1,38 @@
+C:\Users\heman\AppData\Roaming\Python\Python313\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+{
+  "model": "models\\paysim_fast_service_v2.pkl",
+  "n_scored": 2000,
+  "warmup": 50,
+  "authorisation_ms": {
+    "n": 2000,
+    "mean": 2.815729349985304,
+    "p50": 2.6487999994060374,
+    "p95": 4.126884998822788,
+    "p99": 5.497229999637056,
+    "max": 33.96869999960472
+  },
+  "featurisation_ms": {
+    "n": 2000,
+    "mean": 6.085719500000778,
+    "p50": 5.111099999339785,
+    "p95": 8.182354999735251,
+    "p99": 10.441360999593599,
+    "max": 693.5801999989053
+  },
+  "end_to_end_ms": {
+    "n": 2000,
+    "mean": 8.901448849986082,
+    "p50": 7.844050001040159,
+    "p95": 11.892270000134886,
+    "p99": 14.921396001245737,
+    "max": 698.5743999994156
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "logical_cores": 12,
+    "python": "3.13.7",
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch_threads": 6
+  }
+}

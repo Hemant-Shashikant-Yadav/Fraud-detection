@@ -1,0 +1,21 @@
+[data] paysim: train=1911261 cal=37312 op=23168 test=28259 (404 frauds) in 50 windows
+C:\Users\heman\AppData\Roaming\Python\Python313\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[fit] mg_ecfm              360.9s  tau=0.2195
+[fit] bp1                  945.8s  tau=0.9224
+[fit] bp2                 3928.5s  tau=0.9634
+[fit] bp3                36403.4s  tau=0.9583
+[fit] bp4                 5399.7s  tau=0.8435
+[window  10/50] 
+[window  20/50] mg_ecfm=0.071  bp1=0.126  bp2=0.116  bp3=0.057  bp4=0.077
+[window  30/50] 
+[window  40/50] 
+[window  50/50] mg_ecfm=0.873  bp1=0.852  bp2=0.904  bp3=0.884  bp4=0.858
+[saved] models\paysim_fast_service.pkl
+  model  pr_auc_mean  roc_auc_mean  f1_mean  f2_mean  brier_mean  expected_monetary_loss_mean
+mg_ecfm     0.531731      0.953861 0.458361 0.403819    0.212845                  8528.342967
+    bp1     0.507055      0.933010 0.434462 0.389463    0.121078                144985.010843
+    bp2     0.504016      0.943375 0.446993 0.417268    0.079130                110628.558242
+    bp3     0.445342      0.942081 0.413562 0.370120    0.074160                246627.631721
+    bp4     0.505696      0.934827 0.354318 0.301047    0.162631                172473.206726
+[saved] reports\paper_runs\paysim_fast\drift_evaluation_results.csv

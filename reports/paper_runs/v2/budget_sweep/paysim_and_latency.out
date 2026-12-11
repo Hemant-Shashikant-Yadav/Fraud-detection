@@ -1,0 +1,6 @@
+start 0.01 12:56:33
+end 0.01 exit 0 13:03:09
+start 0.05 13:03:09
+end 0.05 exit 0 13:09:36
+latency start 13:09:36
+latency exit 1 13:10:24

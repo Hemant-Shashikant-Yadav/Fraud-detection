@@ -1,0 +1,65 @@
+paysim   mg_ecfm rho=0.01  router 1.83% 32,267,593 | router_no_shift 1.49% 35,909,519 | rolling_price 1.41% 42,891,743 | rolling_top_score 1.63% 62,165,676 | hindsight_fixed_price 1.76% 31,680,557
+      router saving vs: router_no_shift +10.1% [+2.4, +23.7]; rolling_price +24.8% [+1.3, +50.5]; rolling_top_score +48.1% [+9.8, +73.4]; hindsight_fixed_price -1.9% [-7.2, +1.4]
+paysim   mg_ecfm rho=0.03  router 4.10% 13,814,556 | router_no_shift 3.29% 19,158,206 | rolling_price 3.26% 21,131,433 | rolling_top_score 3.52% 25,762,634 | hindsight_fixed_price 3.90% 14,189,016
+      router saving vs: router_no_shift +27.9% [+14.8, +40.6]; rolling_price +34.6% [+12.8, +58.2]; rolling_top_score +46.4% [+12.1, +71.8]; hindsight_fixed_price +2.6% [-16.8, +13.0]
+paysim   mg_ecfm rho=0.05  router 5.98% 10,064,644 | router_no_shift 5.46% 10,865,502 | rolling_price 5.18% 11,986,063 | rolling_top_score 6.25% 14,144,342 | hindsight_fixed_price 5.89% 10,284,042
+      router saving vs: router_no_shift +7.4% [+2.6, +11.1]; rolling_price +16.0% [-10.8, +44.1]; rolling_top_score +28.8% [-14.7, +60.5]; hindsight_fixed_price +2.1% [+0.3, +5.8]
+paysim   bp1     rho=0.01  router 0.47% 128,583,626 | router_no_shift 1.20% 51,911,401 | rolling_price 1.32% 52,427,855 | rolling_top_score 1.90% 92,959,229 | hindsight_fixed_price 0.46% 144,908,027
+      router saving vs: router_no_shift -147.7% [-214.1, -100.6]; rolling_price -145.3% [-212.5, -89.2]; rolling_top_score -38.3% [-124.9, +15.3]; hindsight_fixed_price +11.3% [-5.0, +22.0]
+paysim   bp1     rho=0.03  router 2.88% 32,910,881 | router_no_shift 3.08% 30,517,570 | rolling_price 3.00% 25,372,818 | rolling_top_score 3.62% 43,795,527 | hindsight_fixed_price 2.63% 30,055,412
+      router saving vs: router_no_shift -7.8% [-35.2, +5.8]; rolling_price -29.7% [-52.5, -0.7]; rolling_top_score +24.9% [-22.0, +58.5]; hindsight_fixed_price -9.5% [-30.9, +10.2]
+paysim   bp1     rho=0.05  router 4.34% 23,952,531 | router_no_shift 5.08% 20,943,067 | rolling_price 4.94% 20,699,393 | rolling_top_score 5.88% 21,696,362 | hindsight_fixed_price 3.68% 23,730,668
+      router saving vs: router_no_shift -14.4% [-49.5, +4.9]; rolling_price -15.7% [-39.3, +10.2]; rolling_top_score -10.4% [-51.4, +33.5]; hindsight_fixed_price -0.9% [-25.0, +22.0]
+paysim   bp2     rho=0.01  router 0.90% 57,564,988 | router_no_shift 1.10% 52,913,587 | rolling_price 1.29% 47,912,957 | rolling_top_score 1.48% 114,607,504 | hindsight_fixed_price 0.80% 78,816,674
+      router saving vs: router_no_shift -8.8% [-26.7, +3.4]; rolling_price -20.1% [-51.1, +11.8]; rolling_top_score +49.8% [+12.6, +72.7]; hindsight_fixed_price +27.0% [+17.1, +40.1]
+paysim   bp2     rho=0.03  router 0.86% 57,052,246 | router_no_shift 2.69% 27,587,261 | rolling_price 2.93% 24,350,204 | rolling_top_score 3.04% 45,665,510 | hindsight_fixed_price 0.80% 78,816,674
+      router saving vs: router_no_shift -106.8% [-165.5, -70.4]; rolling_price -134.3% [-195.1, -77.9]; rolling_top_score -24.9% [-83.5, +27.9]; hindsight_fixed_price +27.6% [+16.9, +41.6]
+paysim   bp2     rho=0.05  router 4.80% 17,963,146 | router_no_shift 5.05% 20,124,309 | rolling_price 4.86% 16,163,574 | rolling_top_score 4.69% 18,632,831 | hindsight_fixed_price 4.62% 17,632,054
+      router saving vs: router_no_shift +10.7% [-11.8, +23.7]; rolling_price -11.1% [-36.6, +21.2]; rolling_top_score +3.6% [-27.3, +39.4]; hindsight_fixed_price -1.9% [-29.3, +20.3]
+paysim   bp3     rho=0.01  router 0.70% 66,406,370 | router_no_shift 1.10% 55,139,491 | rolling_price 1.34% 50,794,818 | rolling_top_score 0.98% 330,980,023 | hindsight_fixed_price 0.68% 95,580,327
+      router saving vs: router_no_shift -20.4% [-46.0, -5.8]; rolling_price -30.7% [-61.4, -0.5]; rolling_top_score +79.9% [+72.3, +85.4]; hindsight_fixed_price +30.5% [+17.3, +40.9]
+paysim   bp3     rho=0.03  router 1.09% 50,491,422 | router_no_shift 3.04% 24,431,806 | rolling_price 2.89% 24,556,451 | rolling_top_score 3.08% 136,121,497 | hindsight_fixed_price 1.01% 67,059,956
+      router saving vs: router_no_shift -106.7% [-175.4, -67.0]; rolling_price -105.6% [-160.7, -58.7]; rolling_top_score +62.9% [+22.8, +80.2]; hindsight_fixed_price +24.7% [+13.7, +36.8]
+paysim   bp3     rho=0.05  router 4.12% 17,465,191 | router_no_shift 5.08% 17,854,031 | rolling_price 4.71% 16,749,402 | rolling_top_score 4.94% 22,953,621 | hindsight_fixed_price 3.73% 21,634,047
+      router saving vs: router_no_shift +2.2% [-34.5, +24.1]; rolling_price -4.3% [-34.7, +14.6]; rolling_top_score +23.9% [-42.0, +64.9]; hindsight_fixed_price +19.3% [-7.5, +35.1]
+paysim   bp4     rho=0.01  router 1.46% 41,050,147 | router_no_shift 1.58% 39,583,273 | rolling_price 1.27% 49,556,177 | rolling_top_score 1.70% 79,294,289 | hindsight_fixed_price 1.45% 43,347,562
+      router saving vs: router_no_shift -3.7% [-14.4, +9.8]; rolling_price +17.2% [+4.0, +35.2]; rolling_top_score +48.2% [+25.9, +67.9]; hindsight_fixed_price +5.3% [-6.9, +20.5]
+paysim   bp4     rho=0.03  router 2.85% 22,016,039 | router_no_shift 3.07% 19,415,704 | rolling_price 3.21% 21,665,426 | rolling_top_score 3.44% 37,126,295 | hindsight_fixed_price 2.78% 23,969,691
+      router saving vs: router_no_shift -13.4% [-31.1, -2.0]; rolling_price -1.6% [-23.2, +21.8]; rolling_top_score +40.7% [+4.8, +67.4]; hindsight_fixed_price +8.2% [+1.7, +17.5]
+paysim   bp4     rho=0.05  router 4.28% 12,944,053 | router_no_shift 4.42% 12,833,844 | rolling_price 5.10% 11,748,941 | rolling_top_score 5.16% 15,857,204 | hindsight_fixed_price 4.16% 13,430,579
+      router saving vs: router_no_shift -0.9% [-8.4, +11.4]; rolling_price -10.2% [-31.6, +16.9]; rolling_top_score +18.4% [-7.5, +45.1]; hindsight_fixed_price +3.6% [-0.6, +13.2]
+paysim cross-detector (MG-ECFM+router vs BP+router, rho=3%): {'bp1': 58.0, 'bp2': 75.8, 'bp3': 72.6, 'bp4': 37.3}
+paysim calibration fairness: {'mg_ecfm': {'raw': {'0.01': 43177006.74, '0.02': 23807777.49, '0.03': 16991883.61, '0.05': 9383319.04}, 'recalibrated': {'0.01': 46170659.550000004, '0.02': 24963182.39, '0.03': 14854173.07, '0.05': 9725545.16}, 'brier_raw': 0.008052358051603863, 'brier_recalibrated': 0.00935913405016488, 'n_cal_rows': 2768, 'n_cal_frauds': 82, 'n_eval': 24860}, 'mg_lowest_raw': {'0.01': True, '0.02': True, '0.03': False, '0.05': True}, 'mg_lowest_recalibrated': {'0.01': False, '0.02': False, '0.03': True, '0.05': True}, 'gap_to_best_recalibrated_bp_pct': {'0.01': -10.608623668633717, '0.02': -1.4058126360421672, '0.03': 12.65134375706478, '0.05': 5.861444255990863}, 'best_recalibrated_bp': {'0.01': 'bp2', '0.02': 'bp4', '0.03': 'bp4', '0.05': 'bp4'}}
+ieee_cis mg_ecfm rho=0.01  router 1.02% 829,974 | router_no_shift 1.01% 824,928 | rolling_price 1.06% 824,144 | rolling_top_score 1.06% 935,964 | hindsight_fixed_price 0.92% 840,116
+      router saving vs: router_no_shift -0.6% [-2.4, +1.2]; rolling_price -0.7% [-3.3, +1.8]; rolling_top_score +11.3% [+7.1, +15.5]; hindsight_fixed_price +1.2% [-0.6, +3.0]
+ieee_cis mg_ecfm rho=0.03  router 3.01% 652,774 | router_no_shift 3.01% 649,955 | rolling_price 3.12% 643,204 | rolling_top_score 3.12% 755,734 | hindsight_fixed_price 2.67% 668,589
+      router saving vs: router_no_shift -0.4% [-1.1, +0.2]; rolling_price -1.5% [-3.6, +0.6]; rolling_top_score +13.6% [+10.2, +17.0]; hindsight_fixed_price +2.4% [+0.8, +4.0]
+ieee_cis mg_ecfm rho=0.05  router 5.01% 564,978 | router_no_shift 5.01% 560,341 | rolling_price 5.11% 563,073 | rolling_top_score 5.19% 730,770 | hindsight_fixed_price 4.95% 562,248
+      router saving vs: router_no_shift -0.8% [-1.7, -0.1]; rolling_price -0.3% [-2.4, +1.7]; rolling_top_score +22.7% [+19.4, +25.9]; hindsight_fixed_price -0.5% [-2.7, +1.6]
+ieee_cis bp1     rho=0.01  router 0.09% 1,098,629 | router_no_shift 1.00% 933,032 | rolling_price 1.08% 943,229 | rolling_top_score 1.11% 1,099,241 | hindsight_fixed_price 0.08% 1,141,304
+      router saving vs: router_no_shift -17.7% [-24.7, -11.6]; rolling_price -16.5% [-22.8, -10.5]; rolling_top_score +0.1% [-2.6, +3.3]; hindsight_fixed_price +3.7% [+1.6, +6.2]
+ieee_cis bp1     rho=0.03  router 2.96% 673,351 | router_no_shift 3.01% 896,054 | rolling_price 3.17% 910,121 | rolling_top_score 3.13% 1,072,222 | hindsight_fixed_price 2.37% 892,933
+      router saving vs: router_no_shift +24.9% [+19.4, +29.6]; rolling_price +26.0% [+20.7, +30.9]; rolling_top_score +37.2% [+33.4, +40.9]; hindsight_fixed_price +24.6% [+19.5, +28.7]
+ieee_cis bp1     rho=0.05  router 4.96% 594,378 | router_no_shift 5.01% 983,623 | rolling_price 5.18% 1,002,357 | rolling_top_score 5.11% 1,070,122 | hindsight_fixed_price 2.37% 892,933
+      router saving vs: router_no_shift +39.6% [+34.6, +43.7]; rolling_price +40.7% [+35.6, +44.8]; rolling_top_score +44.5% [+41.2, +47.3]; hindsight_fixed_price +33.4% [+28.9, +36.9]
+ieee_cis bp2     rho=0.01  router 0.97% 900,325 | router_no_shift 1.01% 952,170 | rolling_price 1.09% 953,726 | rolling_top_score 1.11% 1,091,888 | hindsight_fixed_price 0.87% 974,875
+      router saving vs: router_no_shift +5.4% [+1.0, +9.7]; rolling_price +5.6% [+0.9, +10.1]; rolling_top_score +17.5% [+13.7, +21.5]; hindsight_fixed_price +7.6% [+3.8, +11.9]
+ieee_cis bp2     rho=0.03  router 2.97% 694,370 | router_no_shift 3.01% 808,996 | rolling_price 3.15% 810,506 | rolling_top_score 3.11% 1,035,626 | hindsight_fixed_price 2.43% 814,150
+      router saving vs: router_no_shift +14.2% [+8.8, +18.5]; rolling_price +14.3% [+9.4, +18.7]; rolling_top_score +33.0% [+29.4, +36.3]; hindsight_fixed_price +14.7% [+9.8, +19.0]
+ieee_cis bp2     rho=0.05  router 4.97% 596,549 | router_no_shift 5.01% 805,491 | rolling_price 5.17% 814,804 | rolling_top_score 5.12% 1,044,372 | hindsight_fixed_price 2.43% 814,150
+      router saving vs: router_no_shift +25.9% [+21.0, +30.1]; rolling_price +26.8% [+22.2, +30.9]; rolling_top_score +42.9% [+39.9, +45.8]; hindsight_fixed_price +26.7% [+22.4, +30.2]
+ieee_cis bp3     rho=0.01  router 0.18% 1,046,557 | router_no_shift 0.98% 897,705 | rolling_price 1.08% 895,922 | rolling_top_score 1.14% 1,087,473 | hindsight_fixed_price 0.15% 1,105,137
+      router saving vs: router_no_shift -16.6% [-22.5, -11.4]; rolling_price -16.8% [-22.6, -11.5]; rolling_top_score +3.8% [+0.9, +6.9]; hindsight_fixed_price +5.3% [+2.5, +8.3]
+ieee_cis bp3     rho=0.03  router 2.97% 664,892 | router_no_shift 3.01% 775,829 | rolling_price 3.15% 779,505 | rolling_top_score 3.06% 1,031,515 | hindsight_fixed_price 2.63% 779,114
+      router saving vs: router_no_shift +14.3% [+9.9, +18.6]; rolling_price +14.7% [+10.3, +18.8]; rolling_top_score +35.5% [+32.3, +38.8]; hindsight_fixed_price +14.7% [+10.1, +19.1]
+ieee_cis bp3     rho=0.05  router 4.96% 574,587 | router_no_shift 5.01% 752,904 | rolling_price 5.13% 758,268 | rolling_top_score 5.10% 988,763 | hindsight_fixed_price 4.56% 759,384
+      router saving vs: router_no_shift +23.7% [+19.7, +27.4]; rolling_price +24.2% [+20.1, +27.6]; rolling_top_score +41.9% [+39.1, +44.9]; hindsight_fixed_price +24.3% [+20.2, +27.9]
+ieee_cis bp4     rho=0.01  router 0.99% 924,605 | router_no_shift 1.01% 1,177,950 | rolling_price 1.10% 1,200,613 | rolling_top_score 1.09% 1,122,682 | hindsight_fixed_price 0.00% 1,157,113
+      router saving vs: router_no_shift +21.5% [+17.9, +24.8]; rolling_price +23.0% [+19.5, +26.2]; rolling_top_score +17.6% [+13.7, +21.5]; hindsight_fixed_price +20.1% [+16.0, +23.9]
+ieee_cis bp4     rho=0.03  router 2.99% 759,041 | router_no_shift 3.01% 1,341,506 | rolling_price 3.19% 1,379,002 | rolling_top_score 3.31% 1,105,128 | hindsight_fixed_price 1.53% 1,113,031
+      router saving vs: router_no_shift +43.4% [+40.0, +46.3]; rolling_price +45.0% [+41.2, +48.5]; rolling_top_score +31.3% [+26.9, +35.7]; hindsight_fixed_price +31.8% [+27.8, +35.6]
+ieee_cis bp4     rho=0.05  router 4.99% 692,168 | router_no_shift 5.01% 1,673,009 | rolling_price 5.26% 1,700,761 | rolling_top_score 5.34% 1,114,080 | hindsight_fixed_price 1.53% 1,113,031
+      router saving vs: router_no_shift +58.6% [+55.2, +61.5]; rolling_price +59.3% [+55.3, +62.5]; rolling_top_score +37.9% [+33.1, +42.2]; hindsight_fixed_price +37.8% [+32.8, +41.9]
+ieee_cis cross-detector (MG-ECFM+router vs BP+router, rho=3%): {'bp1': 3.1, 'bp2': 6.0, 'bp3': 1.8, 'bp4': 14.0}
+ieee_cis calibration fairness: {'mg_ecfm': {'raw': {'0.01': 718388.6033000001, '0.02': 623513.1771000001, '0.03': 568634.0928999999, '0.05': 492203.7432}, 'recalibrated': {'0.01': 743300.204, '0.02': 642519.4082, '0.03': 589246.6214, '0.05': 516275.3095}, 'brier_raw': 0.02744368142458459, 'brier_recalibrated': 0.028109118858067956, 'n_cal_rows': 20655, 'n_cal_frauds': 1046, 'n_eval': 181881}, 'mg_lowest_raw': {'0.01': True, '0.02': True, '0.03': True, '0.05': True}, 'mg_lowest_recalibrated': {'0.01': False, '0.02': False, '0.03': False, '0.05': False}, 'gap_to_best_recalibrated_bp_pct': {'0.01': -3.2025683083234884, '0.02': -1.7194311031012617, '0.03': -4.414135834496275, '0.05': -6.633138520921267}, 'best_recalibrated_bp': {'0.01': 'bp3', '0.02': 'bp1', '0.03': 'bp1', '0.05': 'bp2'}}
+wrote D:\Coding\Project\Fraud detection new\reports\paper_runs\v2\reviewer_checks.json

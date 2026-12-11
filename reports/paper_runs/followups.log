@@ -1,0 +1,10 @@
+[02:34] PaySim run ended
+[1] analysis of the PaySim run
+[2] IEEE-CIS drift evaluation
+[3] analysis of the IEEE-CIS run
+[4] router sensitivity
+[5] recovery diagnosis
+[6] latency profile
+[7] PaySim ablation (same code state)
+[done]
+[03:18] follow-ups finished

@@ -1,0 +1,43 @@
+{
+  "n_rows": 6362620,
+  "n_frauds": 8213,
+  "model": "XGBoost 120 trees, depth 4, lr 0.05",
+  "setups": {
+    "random_split_without_balances": {
+      "pr_auc": 0.30614077518975197,
+      "roc_auc": 0.9397894813607487,
+      "f1_at_0.5": 0.3074656188605108,
+      "n_train": 5090096,
+      "n_test": 1272524,
+      "test_frauds": 1643,
+      "seconds": 12.908569097518921
+    },
+    "random_split_with_balances": {
+      "pr_auc": 0.8947554107728432,
+      "roc_auc": 0.9989841488956748,
+      "f1_at_0.5": 0.8571428571428571,
+      "n_train": 5090096,
+      "n_test": 1272524,
+      "test_frauds": 1643,
+      "seconds": 15.143433094024658
+    },
+    "time_split_without_balances": {
+      "pr_auc": 0.4810850797836662,
+      "roc_auc": 0.9437441911700207,
+      "f1_at_0.5": 0.340118187787262,
+      "n_train": 6273154,
+      "n_test": 89466,
+      "test_frauds": 1252,
+      "seconds": 13.285399675369263
+    },
+    "time_split_with_balances": {
+      "pr_auc": 0.9767658378198171,
+      "roc_auc": 0.9996120972807124,
+      "f1_at_0.5": 0.8697611536728256,
+      "n_train": 6273154,
+      "n_test": 89466,
+      "test_frauds": 1252,
+      "seconds": 16.81483030319214
+    }
+  }
+}

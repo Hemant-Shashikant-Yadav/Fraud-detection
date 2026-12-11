@@ -1,0 +1,10 @@
+[data] paysim: train=6082007 cal=118310 op=72837 test=89466 (1252 frauds) in 50 windows
+[fit] bp4                16094.5s  tau=0.6818
+[window  10/50] 
+[window  20/50] bp4=0.412
+[window  30/50] 
+[window  40/50] 
+[window  50/50] bp4=0.888
+model  pr_auc_mean  roc_auc_mean  f1_mean  f2_mean  brier_mean  expected_monetary_loss_mean
+  bp4     0.550699      0.953468  0.46032 0.418902    0.125449                152200.724162
+[saved] reports\paper_runs\v3_full_gpu\paysim_parts\bp4_seed2\drift_evaluation_results.csv

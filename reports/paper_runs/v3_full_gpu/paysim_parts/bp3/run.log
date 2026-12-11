@@ -1,0 +1,13 @@
+[data] paysim: train=6082007 cal=118310 op=72837 test=89466 (1252 frauds) in 50 windows
+[knn] n=6200317 d=11: cpu 0.30 ms/row, gpu 1.02 ms/row -> cpu
+[knn] n=6200317 d=11: cpu 15.30 ms/row, gpu 0.96 ms/row -> gpu
+[knn] n=6200317 d=10: cpu 0.19 ms/row, gpu 0.93 ms/row -> cpu
+[fit] bp3                 7829.1s  tau=0.9368
+[window  10/50] 
+[window  20/50] bp3=0.277
+[window  30/50] 
+[window  40/50] 
+[window  50/50] bp3=0.907
+model  pr_auc_mean  roc_auc_mean  f1_mean  f2_mean  brier_mean  expected_monetary_loss_mean
+  bp3     0.495495      0.945646 0.451045 0.401406    0.085487                159436.297667
+[saved] reports\paper_runs\v3_full_gpu\paysim_parts\bp3\drift_evaluation_results.csv

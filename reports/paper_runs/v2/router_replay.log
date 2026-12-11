@@ -1,0 +1,33 @@
+paysim exact replay check: {'n': 28259, 'agreement': 1.0, 'n_different': 0}
+  paysim   mg_ecfm rho=0.01  router 1.83% loss 32,267,593 | hindsight-same-rate 31,680,557 gain -1.9% | static 1.60% 32,852,301 | own 3.4% 18,040,570
+  paysim   mg_ecfm rho=0.03  router 4.10% loss 13,814,556 | hindsight-same-rate 14,189,016 gain 2.6% | static 3.42% 18,258,155 | own 3.4% 18,040,570
+  paysim   mg_ecfm rho=0.05  router 5.98% loss 10,064,644 | hindsight-same-rate 10,284,042 gain 2.1% | static 5.64% 10,530,252 | own 3.4% 18,040,570
+  paysim   bp1     rho=0.01  router 0.47% loss 128,583,626 | hindsight-same-rate 144,908,027 gain 11.3% | static 1.34% 49,197,884 | own 0.8% 104,469,194
+  paysim   bp1     rho=0.03  router 2.88% loss 32,910,881 | hindsight-same-rate 30,055,412 gain -9.5% | static 2.87% 27,701,506 | own 0.8% 104,469,194
+  paysim   bp1     rho=0.05  router 4.34% loss 23,952,531 | hindsight-same-rate 23,730,668 gain -0.9% | static 4.89% 20,700,684 | own 0.8% 104,469,194
+  paysim   bp2     rho=0.01  router 0.90% loss 57,564,988 | hindsight-same-rate 78,816,674 gain 27.0% | static 1.39% 43,562,045 | own 1.0% 81,447,636
+  paysim   bp2     rho=0.03  router 0.86% loss 57,052,246 | hindsight-same-rate 78,816,674 gain 27.6% | static 2.57% 29,806,205 | own 1.0% 81,447,636
+  paysim   bp2     rho=0.05  router 4.80% loss 17,963,146 | hindsight-same-rate 17,632,054 gain -1.9% | static 4.22% 19,515,298 | own 1.0% 81,447,636
+  paysim   bp3     rho=0.01  router 0.70% loss 66,406,370 | hindsight-same-rate 95,580,327 gain 30.5% | static 1.41% 48,577,748 | own 0.6% 325,504,490
+  paysim   bp3     rho=0.03  router 1.09% loss 50,491,422 | hindsight-same-rate 67,059,956 gain 24.7% | static 3.13% 23,951,843 | own 0.6% 325,504,490
+  paysim   bp3     rho=0.05  router 4.12% loss 17,465,191 | hindsight-same-rate 21,634,047 gain 19.3% | static 4.63% 18,941,462 | own 0.6% 325,504,490
+  paysim   bp4     rho=0.01  router 1.46% loss 41,050,147 | hindsight-same-rate 43,347,562 gain 5.3% | static 1.63% 38,801,795 | own 0.4% 261,932,267
+  paysim   bp4     rho=0.03  router 2.85% loss 22,016,039 | hindsight-same-rate 23,969,691 gain 8.2% | static 3.06% 19,416,483 | own 0.4% 261,932,267
+  paysim   bp4     rho=0.05  router 4.28% loss 12,944,053 | hindsight-same-rate 13,430,579 gain 3.6% | static 4.27% 13,358,017 | own 0.4% 261,932,267
+ieee_cis exact replay check: {'n': 206705, 'agreement': 1.0, 'n_different': 0}
+  ieee_cis mg_ecfm rho=0.01  router 1.02% loss 829,974 | hindsight-same-rate 840,116 gain 1.2% | static 1.04% 822,536 | own 3.0% 651,883
+  ieee_cis mg_ecfm rho=0.03  router 3.01% loss 652,774 | hindsight-same-rate 668,589 gain 2.4% | static 3.08% 643,270 | own 3.0% 651,883
+  ieee_cis mg_ecfm rho=0.05  router 5.01% loss 564,978 | hindsight-same-rate 562,248 gain -0.5% | static 5.12% 557,377 | own 3.0% 651,883
+  ieee_cis bp1     rho=0.01  router 0.09% loss 1,098,629 | hindsight-same-rate 1,141,304 gain 3.7% | static 0.95% 938,186 | own 2.8% 1,350,262
+  ieee_cis bp1     rho=0.03  router 2.96% loss 673,351 | hindsight-same-rate 892,933 gain 24.6% | static 2.66% 895,847 | own 2.8% 1,350,262
+  ieee_cis bp1     rho=0.05  router 4.96% loss 594,378 | hindsight-same-rate 892,933 gain 33.4% | static 4.54% 961,831 | own 2.8% 1,350,262
+  ieee_cis bp2     rho=0.01  router 0.97% loss 900,325 | hindsight-same-rate 974,875 gain 7.6% | static 0.94% 961,573 | own 2.6% 1,287,682
+  ieee_cis bp2     rho=0.03  router 2.97% loss 694,370 | hindsight-same-rate 814,150 gain 14.7% | static 2.76% 814,432 | own 2.6% 1,287,682
+  ieee_cis bp2     rho=0.05  router 4.97% loss 596,549 | hindsight-same-rate 814,150 gain 26.7% | static 4.72% 817,748 | own 2.6% 1,287,682
+  ieee_cis bp3     rho=0.01  router 0.18% loss 1,046,557 | hindsight-same-rate 1,105,137 gain 5.3% | static 0.81% 915,580 | own 2.8% 1,336,550
+  ieee_cis bp3     rho=0.03  router 2.97% loss 664,892 | hindsight-same-rate 779,114 gain 14.7% | static 2.79% 779,360 | own 2.8% 1,336,550
+  ieee_cis bp3     rho=0.05  router 4.96% loss 574,587 | hindsight-same-rate 759,384 gain 24.3% | static 4.87% 751,300 | own 2.8% 1,336,550
+  ieee_cis bp4     rho=0.01  router 0.99% loss 924,605 | hindsight-same-rate 1,157,113 gain 20.1% | static 1.08% 1,212,268 | own 4.7% 1,852,323
+  ieee_cis bp4     rho=0.03  router 2.99% loss 759,041 | hindsight-same-rate 1,113,031 gain 31.8% | static 2.60% 1,271,033 | own 4.7% 1,852,323
+  ieee_cis bp4     rho=0.05  router 4.99% loss 692,168 | hindsight-same-rate 1,113,031 gain 37.8% | static 4.73% 1,606,419 | own 4.7% 1,852,323
+wrote D:\Coding\Project\Fraud detection new\reports\paper_runs\v2\router_replay.json

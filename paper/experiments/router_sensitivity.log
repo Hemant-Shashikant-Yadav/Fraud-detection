@@ -1,0 +1,94 @@
+C:\Users\heman\AppData\Roaming\Python\Python313\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[variant] gb0.001_warm-calibration 402s {"op_intervention_rate": 0.027926450276243093, "op_mean_abs_block_deviation": 0.14882991680631064, "op_blocks": 10, "gamma_b": 0.001, "warm_start": "calibration", "tau": 0.21951260083946433, "nu_test_start": 5790.422926791228, "test_intervention_rate": 0.047100038925652, "test_net_loss": 12909871.77, "test_fraud_value_stopped_pct": 98.02627702869523, "test_genuine_friction_pct": 3.7515706336384853}
+[variant] gb0.003_warm-calibration 362s {"op_intervention_rate": 0.028142265193370167, "op_mean_abs_block_deviation": 0.15062332434269324, "op_blocks": 10, "gamma_b": 0.003, "warm_start": "calibration", "tau": 0.21951260083946433, "nu_test_start": 5339.386439627112, "test_intervention_rate": 0.039987260695707565, "test_net_loss": 14969811.41, "test_fraud_value_stopped_pct": 97.70980438804963, "test_genuine_friction_pct": 3.065876862322743}
+[variant] gb0.01_warm-calibration 362s {"op_intervention_rate": 0.03047306629834254, "op_mean_abs_block_deviation": 0.15624651129787825, "op_blocks": 10, "gamma_b": 0.01, "warm_start": "calibration", "tau": 0.21951260083946433, "nu_test_start": 6779.27741198473, "test_intervention_rate": 0.03344067376764925, "test_net_loss": 20377302.86, "test_fraud_value_stopped_pct": 96.88035348548446, "test_genuine_friction_pct": 2.4591635253993895}
+[variant] gb0.03_warm-calibration 363s {"op_intervention_rate": 0.08131906077348067, "op_mean_abs_block_deviation": 0.04708643193369657, "op_blocks": 10, "gamma_b": 0.03, "warm_start": "calibration", "tau": 0.21951260083946433, "nu_test_start": 8876340.173003674, "test_intervention_rate": 0.023744647722849357, "test_net_loss": 78732649.02000001, "test_fraud_value_stopped_pct": 87.93589865456724, "test_genuine_friction_pct": 1.7124394184168013}
+[variant] gb0.001_warm-operating 365s {"op_intervention_rate": 0.027926450276243093, "op_mean_abs_block_deviation": 0.14882991680631064, "op_blocks": 10, "gamma_b": 0.001, "warm_start": "operating", "tau": 0.21951260083946433, "nu_test_start": 12908.334414709485, "test_intervention_rate": 0.0343607346332142, "test_net_loss": 19103683.53, "test_fraud_value_stopped_pct": 97.07564563332426, "test_genuine_friction_pct": 2.5704541374977565}
+[variant] gb0.01_warm-operating 363s {"op_intervention_rate": 0.03047306629834254, "op_mean_abs_block_deviation": 0.15624651129787825, "op_blocks": 10, "gamma_b": 0.01, "warm_start": "operating", "tau": 0.21951260083946433, "nu_test_start": 12908.334414709485, "test_intervention_rate": 0.031140521603736863, "test_net_loss": 21680179.150000002, "test_fraud_value_stopped_pct": 96.68042804367549, "test_genuine_friction_pct": 2.250942380183091}
+{
+  "rho": 0.03,
+  "selection_rule": "min mean |block intervention rate - rho| on the operating split",
+  "selected": "gb0.03_warm-calibration",
+  "variants": {
+    "gb0.001_warm-calibration": {
+      "op_intervention_rate": 0.027926450276243093,
+      "op_mean_abs_block_deviation": 0.14882991680631064,
+      "op_blocks": 10,
+      "gamma_b": 0.001,
+      "warm_start": "calibration",
+      "tau": 0.21951260083946433,
+      "nu_test_start": 5790.422926791228,
+      "test_intervention_rate": 0.047100038925652,
+      "test_net_loss": 12909871.77,
+      "test_fraud_value_stopped_pct": 98.02627702869523,
+      "test_genuine_friction_pct": 3.7515706336384853
+    },
+    "gb0.003_warm-calibration": {
+      "op_intervention_rate": 0.028142265193370167,
+      "op_mean_abs_block_deviation": 0.15062332434269324,
+      "op_blocks": 10,
+      "gamma_b": 0.003,
+      "warm_start": "calibration",
+      "tau": 0.21951260083946433,
+      "nu_test_start": 5339.386439627112,
+      "test_intervention_rate": 0.039987260695707565,
+      "test_net_loss": 14969811.41,
+      "test_fraud_value_stopped_pct": 97.70980438804963,
+      "test_genuine_friction_pct": 3.065876862322743
+    },
+    "gb0.01_warm-calibration": {
+      "op_intervention_rate": 0.03047306629834254,
+      "op_mean_abs_block_deviation": 0.15624651129787825,
+      "op_blocks": 10,
+      "gamma_b": 0.01,
+      "warm_start": "calibration",
+      "tau": 0.21951260083946433,
+      "nu_test_start": 6779.27741198473,
+      "test_intervention_rate": 0.03344067376764925,
+      "test_net_loss": 20377302.86,
+      "test_fraud_value_stopped_pct": 96.88035348548446,
+      "test_genuine_friction_pct": 2.4591635253993895
+    },
+    "gb0.03_warm-calibration": {
+      "op_intervention_rate": 0.08131906077348067,
+      "op_mean_abs_block_deviation": 0.04708643193369657,
+      "op_blocks": 10,
+      "gamma_b": 0.03,
+      "warm_start": "calibration",
+      "tau": 0.21951260083946433,
+      "nu_test_start": 8876340.173003674,
+      "test_intervention_rate": 0.023744647722849357,
+      "test_net_loss": 78732649.02000001,
+      "test_fraud_value_stopped_pct": 87.93589865456724,
+      "test_genuine_friction_pct": 1.7124394184168013
+    },
+    "gb0.001_warm-operating": {
+      "op_intervention_rate": 0.027926450276243093,
+      "op_mean_abs_block_deviation": 0.14882991680631064,
+      "op_blocks": 10,
+      "gamma_b": 0.001,
+      "warm_start": "operating",
+      "tau": 0.21951260083946433,
+      "nu_test_start": 12908.334414709485,
+      "test_intervention_rate": 0.0343607346332142,
+      "test_net_loss": 19103683.53,
+      "test_fraud_value_stopped_pct": 97.07564563332426,
+      "test_genuine_friction_pct": 2.5704541374977565
+    },
+    "gb0.01_warm-operating": {
+      "op_intervention_rate": 0.03047306629834254,
+      "op_mean_abs_block_deviation": 0.15624651129787825,
+      "op_blocks": 10,
+      "gamma_b": 0.01,
+      "warm_start": "operating",
+      "tau": 0.21951260083946433,
+      "nu_test_start": 12908.334414709485,
+      "test_intervention_rate": 0.031140521603736863,
+      "test_net_loss": 21680179.150000002,
+      "test_fraud_value_stopped_pct": 96.68042804367549,
+      "test_genuine_friction_pct": 2.250942380183091
+    }
+  },
+  "runtime_seconds": 2253.9337162999436
+}

@@ -1,0 +1,15 @@
+[2026-12-09 16:11:28] ===== run_full_paysim.sh started (OUT=reports/paper_runs/v3_full, SAMPLE_ROWS=all) =====
+[2026-12-09 16:11:28] --- 1  seed 42: MG-ECFM, BP1, BP2, BP4
+[2026-12-09 16:11:28] START mg_ecfm -> reports/paper_runs/v3_full/paysim_parts/mg_ecfm
+[2026-12-09 16:30:32] OK    mg_ecfm in 19 min
+        [fit] mg_ecfm             1083.0s  tau=0.1679
+        mg_ecfm     0.577966      0.953449 0.540395 0.487368    0.209854                  14191.04412
+[2026-12-09 16:30:32] START bp1 -> reports/paper_runs/v3_full/paysim_parts/bp1
+[2026-12-09 17:08:10] OK    bp1 in 37 min
+        [fit] bp1                 2212.7s  tau=0.9579
+          bp1     0.526746      0.950053 0.495948 0.457026    0.079695                113041.885594
+[2026-12-09 17:08:10] START bp2 -> reports/paper_runs/v3_full/paysim_parts/bp2
+[2026-12-10 01:58:27] OK    bp2 in 530 min
+        [fit] bp2                31360.1s  tau=0.9762
+          bp2     0.534356      0.952417 0.517672 0.470414    0.080829                110006.564726
+[2026-12-10 01:58:27] START bp4 -> reports/paper_runs/v3_full/paysim_parts/bp4

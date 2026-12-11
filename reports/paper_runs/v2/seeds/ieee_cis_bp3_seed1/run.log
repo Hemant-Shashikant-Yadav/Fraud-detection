@@ -1,0 +1,10 @@
+[data] ieee_cis: train=265673 cal=58826 op=59336 test=206705 (7537 frauds) in 50 windows
+[fit] bp3                  434.3s  tau=0.8846
+[window  10/50] bp3=0.575
+[window  20/50] bp3=0.328
+[window  30/50] bp3=0.369
+[window  40/50] bp3=0.297
+[window  50/50] bp3=0.472
+model  pr_auc_mean  roc_auc_mean  f1_mean  f2_mean  brier_mean  expected_monetary_loss_mean
+  bp3     0.404601       0.85903  0.41323 0.392496    0.153151                     6.508306
+[saved] reports\paper_runs\v2\seeds\ieee_cis_bp3_seed1\drift_evaluation_results.csv

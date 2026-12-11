@@ -1,0 +1,20 @@
+[data] ieee_cis: train=112428 cal=25049 op=24807 test=87716 (3666 frauds) in 50 windows
+C:\Users\heman\AppData\Roaming\Python\Python313\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[fit] mg_ecfm               15.4s  tau=0.0485
+[fit] bp1                   85.0s  tau=0.7145
+[fit] bp2                   57.5s  tau=0.7219
+[fit] bp3                   50.1s  tau=0.6749
+[fit] bp4                  230.5s  tau=0.9719
+[window  10/50] mg_ecfm=0.092  bp1=0.055  bp2=0.093  bp3=0.076  bp4=0.088
+[window  20/50] mg_ecfm=0.134  bp1=0.241  bp2=0.185  bp3=0.211  bp4=0.131
+[window  30/50] mg_ecfm=0.062  bp1=0.070  bp2=0.081  bp3=0.102  bp4=0.062
+[window  40/50] mg_ecfm=0.079  bp1=0.102  bp2=0.118  bp3=0.125  bp4=0.121
+[window  50/50] mg_ecfm=0.133  bp1=0.068  bp2=0.090  bp3=0.114  bp4=0.118
+  model  pr_auc_mean  roc_auc_mean  f1_mean  f2_mean  brier_mean  expected_monetary_loss_mean
+mg_ecfm     0.096228      0.672659 0.131999 0.226468    0.039514                     4.630477
+    bp1     0.099386      0.613009 0.144912 0.182476    0.293381                    15.324083
+    bp2     0.126005      0.681864 0.194431 0.248953    0.213111                    16.052951
+    bp3     0.127038      0.672463 0.207638 0.257940    0.210628                    14.712594
+    bp4     0.113164      0.672734 0.199204 0.253377    0.761843                    16.150007
+[saved] reports\paper_runs\ieee_cis_fast\drift_evaluation_results.csv

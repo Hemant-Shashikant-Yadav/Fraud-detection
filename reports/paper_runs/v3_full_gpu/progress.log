@@ -1,0 +1,162 @@
+[2026-12-10 09:27:33] ===== run_full_paysim.sh started (OUT=reports/paper_runs/v3_full_gpu, SAMPLE_ROWS=all) =====
+[2026-12-10 09:27:33] --- 1  seed 42: MG-ECFM, BP1, BP2, BP4
+[2026-12-10 09:27:34] START mg_ecfm -> reports/paper_runs/v3_full_gpu/paysim_parts/mg_ecfm
+[2026-12-10 09:46:59] OK    mg_ecfm in 19 min
+        [fit] mg_ecfm             1102.5s  tau=0.1679
+        mg_ecfm     0.577966      0.953449 0.540395 0.487368    0.209854                  14191.04412
+[2026-12-10 09:46:59] START bp1 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp1
+[2026-12-10 10:25:09] OK    bp1 in 38 min
+        [fit] bp1                 2240.6s  tau=0.9605
+          bp1     0.509591      0.945975 0.448896 0.400429    0.089674                173297.161895
+[2026-12-10 10:25:09] START bp2 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp2
+[2026-12-10 12:38:38] OK    bp2 in 133 min
+        [fit] bp2                 7893.8s  tau=0.9798
+          bp2     0.549784      0.954718 0.532286 0.490588       0.074                 77555.530838
+[2026-12-10 12:38:38] START bp4 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp4
+[2026-12-10 12:54:45] FAIL  bp4 after 16 min (see reports/paper_runs/v3_full_gpu/paysim_parts/bp4/run.log); continuing
+            return forward_call(*args, **kwargs)
+          File "C:\Users\heman\AppData\Roaming\Python\Python313\site-packages\torch\nn\modules\activation.py", line 817, in forward
+            return F.gelu(input, approximate=self.approximate)
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.44 GiB. GPU 0 has a total capacity of 4.00 GiB of which 0 bytes is free. Process 2340 has 17179869184.00 GiB memory in use. Process 13156 has 17179869184.00 GiB memory in use. Process 13048 has 17179869184.00 GiB memory in use. Process 12436 has 17179869184.00 GiB memory in use. Process 1796 has 17179869184.00 GiB memory in use. Process 13164 has 17179869184.00 GiB memory in use. Process 15780 has 17179869184.00 GiB memory in use. Process 17760 has 17179869184.00 GiB memory in use. Process 12560 has 17179869184.00 GiB memory in use. Process 9660 has 17179869184.00 GiB memory in use. Process 12768 has 17179869184.00 GiB memory in use. Process 13356 has 17179869184.00 GiB memory in use. Process 20896 has 17179869184.00 GiB memory in use. Process 23576 has 17179869184.00 GiB memory in use. Process 23744 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. Of the allocated memory 9.17 GiB is allocated by PyTorch, and 25.25 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[2026-12-10 12:54:45] --- 2  ablation
+[2026-12-10 12:54:45] START ablation -> reports/paper_runs/v3_full_gpu/paysim_ablation
+[2026-12-10 13:14:54] FAIL  ablation after 20 min (see reports/paper_runs/v3_full_gpu/paysim_ablation/run.log); continuing
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          File "D:\Coding\Project\Fraud detection new\src\detection\fusion_classifier.py", line 123, in _summarise
+            max_w = np.where(hits, w[None, :], 0.0).max(axis=1)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+        numpy._core._exceptions._ArrayMemoryError: Unable to allocate 9.06 GiB for an array with shape (6082007, 200) and data type float64
+[2026-12-10 13:14:54] --- 3  MG-ECFM seeds: 1 2 3 4
+[2026-12-10 13:14:54] START mg_ecfm_seed1 -> reports/paper_runs/v3_full_gpu/paysim_parts/mg_ecfm_seed1
+[2026-12-10 13:37:05] OK    mg_ecfm_seed1 in 22 min
+        [fit] mg_ecfm             1259.1s  tau=0.1429
+        mg_ecfm     0.587546      0.954729  0.52601 0.470447    0.210035                 14280.308382
+[2026-12-10 13:37:06] START mg_ecfm_seed2 -> reports/paper_runs/v3_full_gpu/paysim_parts/mg_ecfm_seed2
+[2026-12-10 13:58:50] OK    mg_ecfm_seed2 in 21 min
+        [fit] mg_ecfm             1235.0s  tau=0.1890
+        mg_ecfm     0.585468      0.952676 0.528331  0.46844    0.207234                  13796.34902
+[2026-12-10 13:58:50] START mg_ecfm_seed3 -> reports/paper_runs/v3_full_gpu/paysim_parts/mg_ecfm_seed3
+[2026-12-10 14:21:03] OK    mg_ecfm_seed3 in 22 min
+        [fit] mg_ecfm             1260.7s  tau=0.1899
+        mg_ecfm     0.577816      0.957163 0.524432 0.464235    0.207584                 14370.731547
+[2026-12-10 14:21:03] START mg_ecfm_seed4 -> reports/paper_runs/v3_full_gpu/paysim_parts/mg_ecfm_seed4
+[2026-12-10 14:43:04] OK    mg_ecfm_seed4 in 22 min
+        [fit] mg_ecfm             1253.9s  tau=0.2059
+        mg_ecfm     0.579561        0.9555 0.527793 0.468687    0.209862                 14213.912965
+[2026-12-10 14:43:04] --- 4  seed 42: BP3
+[2026-12-10 14:43:04] START bp3 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp3
+[2026-12-10 16:56:19] OK    bp3 in 133 min
+        [fit] bp3                 7829.1s  tau=0.9368
+          bp3     0.495495      0.945646 0.451045 0.401406    0.085487                159436.297667
+[2026-12-10 16:56:19] --- 5  merge + analysis
+[2026-12-10 16:56:19] WAIT  merge needs all five seed-42 models; finished: 4/5 (run the script again later)
+[2026-12-10 16:56:19] --- 6  baseline seeds: 1 2
+[2026-12-10 16:56:19] START bp1_seed1 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp1_seed1
+[2026-12-10 17:37:04] OK    bp1_seed1 in 40 min
+        [fit] bp1                 2386.0s  tau=0.9642
+          bp1     0.563645      0.952632 0.558197 0.534803    0.076361                  85484.63181
+[2026-12-10 17:37:04] START bp2_seed1 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp2_seed1
+[2026-12-10 19:28:57] OK    bp2_seed1 in 111 min
+        [fit] bp2                 6594.7s  tau=0.9764
+          bp2     0.533995      0.952061 0.529603 0.484982    0.075282                 74782.677707
+[2026-12-10 19:28:57] START bp4_seed1 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp4_seed1
+[2026-12-11 02:05:06] OK    bp4_seed1 in 396 min
+        [fit] bp4                23711.5s  tau=0.4865
+          bp4     0.576693      0.956982 0.524793 0.468149    0.129694                 84251.652666
+[2026-12-11 02:05:06] START bp1_seed2 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp1_seed2
+[2026-12-11 02:48:19] OK    bp1_seed2 in 43 min
+        [fit] bp1                 2535.3s  tau=0.9761
+          bp1     0.531609      0.950405 0.425608 0.371883    0.083856                201664.908678
+[2026-12-11 02:48:19] START bp2_seed2 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp2_seed2
+[2026-12-11 04:41:10] OK    bp2_seed2 in 112 min
+        [fit] bp2                 6653.9s  tau=0.9706
+          bp2     0.520434      0.953144 0.496543 0.455612    0.073291                110989.300576
+[2026-12-11 04:41:10] START bp4_seed2 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp4_seed2
+[2026-12-11 09:10:15] OK    bp4_seed2 in 269 min
+        [fit] bp4                16094.5s  tau=0.6818
+          bp4     0.550699      0.953468  0.46032 0.418902    0.125449                152200.724162
+[2026-12-11 09:10:15] ===== finished with failures: bp4 ablation (run the script again to retry them) =====
+[2026-12-11 09:22:35] ===== run_full_paysim.sh started (OUT=reports/paper_runs/v3_full_gpu, SAMPLE_ROWS=all) =====
+[2026-12-11 09:22:35] --- 1  seed 42: MG-ECFM, BP1, BP2, BP4
+[2026-12-11 09:22:35] DONE  mg_ecfm (already finished, skipped)
+[2026-12-11 09:22:35] DONE  bp1 (already finished, skipped)
+[2026-12-11 09:22:35] DONE  bp2 (already finished, skipped)
+[2026-12-11 09:22:35] START bp4 -> reports/paper_runs/v3_full_gpu/paysim_parts/bp4
+[2026-12-11 11:58:02] OK    bp4 in 155 min
+        [fit] bp4                 9268.4s  tau=0.5804
+          bp4       0.5737        0.9561 0.483934  0.42037    0.127894                113666.758581
+[2026-12-11 11:58:03] --- 2  ablation
+[2026-12-11 11:58:03] START ablation -> reports/paper_runs/v3_full_gpu/paysim_ablation
+[2026-12-11 12:46:47] FAIL  ablation after 48 min (see reports/paper_runs/v3_full_gpu/paysim_ablation/run.log); continuing
+            new_storage = self.clone()
+          File "C:\Users\heman\AppData\Roaming\Python\Python313\site-packages\torch\storage.py", line 264, in clone
+            return type(self)(self.nbytes(), device=self.device).copy_(self)
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 1073741824 bytes.
+[2026-12-11 12:46:47] --- 3  MG-ECFM seeds: 1 2 3 4
+[2026-12-11 12:46:47] DONE  mg_ecfm_seed1 (already finished, skipped)
+[2026-12-11 12:46:47] DONE  mg_ecfm_seed2 (already finished, skipped)
+[2026-12-11 12:46:47] DONE  mg_ecfm_seed3 (already finished, skipped)
+[2026-12-11 12:46:47] DONE  mg_ecfm_seed4 (already finished, skipped)
+[2026-12-11 12:46:47] --- 4  seed 42: BP3
+[2026-12-11 12:46:47] DONE  bp3 (already finished, skipped)
+[2026-12-11 12:46:47] --- 5  merge + analysis
+[2026-12-11 12:46:48] START merge -> reports/paper_runs/v3_full_gpu/paysim_full
+[2026-12-11 12:46:51] OK    merge in 0 min
+[2026-12-11 12:46:51] START analysis -> reports/paper_runs/v3_full_gpu/paysim_full/analysis
+[2026-12-11 12:49:57] OK    analysis in 3 min
+        mg_ecfm  0.6690   0.9703     0.7665  0.5008 0.6058 0.0079              0.6997              0.5780             0.2099
+        bp1      0.6141   0.9638     0.7704  0.4449 0.5641 0.0850              0.6829              0.5096             0.0897
+        bp2      0.6033   0.9642     0.6649  0.4944 0.5671 0.0754              0.6597              0.5498             0.0740
+        bp3      0.5601   0.9578     0.6602  0.4345 0.5241 0.0853              0.5998              0.4955             0.0855
+        bp4      0.6649   0.9682     0.8632  0.4385 0.5816 0.0075              0.6781              0.5737             0.1279
+[2026-12-11 12:49:57] START recovery -> reports/paper_runs/v3_full_gpu/paysim_full/recovery
+[2026-12-11 12:50:54] OK    recovery in 0 min
+[2026-12-11 12:50:54] --- 6  baseline seeds: 1 2
+[2026-12-11 12:50:54] DONE  bp1_seed1 (already finished, skipped)
+[2026-12-11 12:50:54] DONE  bp2_seed1 (already finished, skipped)
+[2026-12-11 12:50:54] DONE  bp4_seed1 (already finished, skipped)
+[2026-12-11 12:50:54] DONE  bp1_seed2 (already finished, skipped)
+[2026-12-11 12:50:54] DONE  bp2_seed2 (already finished, skipped)
+[2026-12-11 12:50:54] DONE  bp4_seed2 (already finished, skipped)
+[2026-12-11 12:50:54] ===== finished with failures: ablation (run the script again to retry them) =====
+[2026-12-11 12:53:13] ===== run_full_paysim.sh started (OUT=reports/paper_runs/v3_full_gpu, SAMPLE_ROWS=all) =====
+[2026-12-11 12:53:13] --- 1  seed 42: MG-ECFM, BP1, BP2, BP4
+[2026-12-11 12:53:13] DONE  mg_ecfm (already finished, skipped)
+[2026-12-11 12:53:13] DONE  bp1 (already finished, skipped)
+[2026-12-11 12:53:13] DONE  bp2 (already finished, skipped)
+[2026-12-11 12:53:13] DONE  bp4 (already finished, skipped)
+[2026-12-11 12:53:13] --- 2  ablation
+[2026-12-11 12:53:13] START ablation -> reports/paper_runs/v3_full_gpu/paysim_ablation
+[2026-12-11 13:35:18] OK    ablation in 42 min
+        [fit] B1_xgboost_only       73.9s  tau=0.2896 active_rules=0
+        [fit] B2_graph_gate_off   1036.3s  tau=0.1887 active_rules=200
+        [fit] B4_full_mg_ecfm     1030.8s  tau=0.1679 active_rules=0
+[2026-12-11 13:35:18] --- 3  MG-ECFM seeds: 1 2 3 4
+[2026-12-11 13:35:18] DONE  mg_ecfm_seed1 (already finished, skipped)
+[2026-12-11 13:35:18] DONE  mg_ecfm_seed2 (already finished, skipped)
+[2026-12-11 13:35:18] DONE  mg_ecfm_seed3 (already finished, skipped)
+[2026-12-11 13:35:18] DONE  mg_ecfm_seed4 (already finished, skipped)
+[2026-12-11 13:35:18] --- 4  seed 42: BP3
+[2026-12-11 13:35:18] DONE  bp3 (already finished, skipped)
+[2026-12-11 13:35:18] --- 5  merge + analysis
+[2026-12-11 13:35:18] START merge -> reports/paper_runs/v3_full_gpu/paysim_full
+[2026-12-11 13:35:21] OK    merge in 0 min
+[2026-12-11 13:35:21] START analysis -> reports/paper_runs/v3_full_gpu/paysim_full/analysis
+[2026-12-11 13:38:13] OK    analysis in 2 min
+        mg_ecfm  0.6690   0.9703     0.7665  0.5008 0.6058 0.0079              0.6997              0.5780             0.2099
+        bp1      0.6141   0.9638     0.7704  0.4449 0.5641 0.0850              0.6829              0.5096             0.0897
+        bp2      0.6033   0.9642     0.6649  0.4944 0.5671 0.0754              0.6597              0.5498             0.0740
+        bp3      0.5601   0.9578     0.6602  0.4345 0.5241 0.0853              0.5998              0.4955             0.0855
+        bp4      0.6649   0.9682     0.8632  0.4385 0.5816 0.0075              0.6781              0.5737             0.1279
+[2026-12-11 13:38:14] START recovery -> reports/paper_runs/v3_full_gpu/paysim_full/recovery
+[2026-12-11 13:39:07] OK    recovery in 0 min
+[2026-12-11 13:39:08] --- 6  baseline seeds: 1 2
+[2026-12-11 13:39:08] DONE  bp1_seed1 (already finished, skipped)
+[2026-12-11 13:39:08] DONE  bp2_seed1 (already finished, skipped)
+[2026-12-11 13:39:08] DONE  bp4_seed1 (already finished, skipped)
+[2026-12-11 13:39:08] DONE  bp1_seed2 (already finished, skipped)
+[2026-12-11 13:39:08] DONE  bp2_seed2 (already finished, skipped)
+[2026-12-11 13:39:08] DONE  bp4_seed2 (already finished, skipped)
+[2026-12-11 13:39:08] ===== finished; no failures in this pass =====

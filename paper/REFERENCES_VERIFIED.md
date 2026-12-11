@@ -1,0 +1,40 @@
+# References: verification record
+
+Checked on 2026-12-06. A reference is used in the paper only if its authors, title, venue and year were confirmed in a bibliographic database (Crossref, the publisher's proceedings site, or the official publisher page). DOIs were resolved through the Crossref REST API (`https://api.crossref.org/works/<DOI>`). Abstract-level claims, such as what a paper's method does, were checked against the abstract from Semantic Scholar or OpenAlex, because IEEE Xplore returned no page text to automated requests.
+
+## Used in the paper
+
+| Key | Reference (as cited) | How it was confirmed |
+|:---|:---|:---|
+| PaySim | E. A. Lopez-Rojas, A. Elmir, and S. Axelsson, "PaySim: A financial mobile money simulator for fraud detection," in *Proc. 28th European Modeling and Simulation Symp. (EMSS)*, Larnaca, Cyprus, 2016. | EMSS 2016 proceedings page: https://msc-les.org/proceedings/emss/emss2016/emss2016_249.html (authors, title, venue). No page range is shown there, so none is given. |
+| BP1 | A. A. Almazroi and N. Ayub, "Online payment fraud detection model using machine learning techniques," *IEEE Access*, vol. 11, pp. 137188–137203, 2023, doi: 10.1109/ACCESS.2023.3339226. | Crossref DOI record. |
+| BP2 | F. K. Alarfaj and S. Shahzadi, "Enhancing fraud detection in banking with deep learning: Graph neural networks and autoencoders for real-time credit card fraud prevention," *IEEE Access*, vol. 13, pp. 20633–20646, 2025, doi: 10.1109/ACCESS.2024.3466288. | Crossref DOI record. **The draft's title was wrong** (it was a placeholder). The abstract (Semantic Scholar/OpenAlex) confirms a GNN with a Lambda architecture plus an autoencoder. Published online 23 Sep 2024, vol. 13 (2025). |
+| BP3 | Y. Dou, Z. Liu, L. Sun, Y. Deng, H. Peng, and P. S. Yu, "Enhancing graph neural network-based fraud detectors against camouflaged fraudsters," in *Proc. 29th ACM Int. Conf. Inf. Knowl. Manage. (CIKM)*, 2020, pp. 315–324, doi: 10.1145/3340531.3411903. | Crossref DOI record. |
+| BP4 | S. Nayak and A. R. Bushara, "Uncertainty-aware fraud detection using hybrid transformer with gated token mixing and conformal risk control," *IEEE Access*, vol. 14, pp. 77557–77573, 2026, doi: 10.1109/ACCESS.2026.3694614. | Crossref DOI record. **The draft's title was wrong.** The abstract names the model ARGUS and confirms gated token mixing, MC dropout and conformal risk control. It does **not** mention a state-space model (see the note below). |
+| Drift protocol | R. S. Menezes and R. H. Filho, "Semantic and structural drift in financial knowledge graphs: A robustness analysis of GNN-based fraud detectors," in *Proc. IEEE Int. Conf. Knowledge Graph (ICKG)*, 2025, pp. 285–291, doi: 10.1109/ICKG66886.2025.00044. | Crossref DOI record. **The draft had no title.** The abstract confirms that models trained on historical data are evaluated over 50 subsequent temporal windows, on IEEE-CIS. |
+| GraphSAGE | W. L. Hamilton, R. Ying, and J. Leskovec, "Inductive representation learning on large graphs," in *Adv. Neural Inf. Process. Syst. (NeurIPS)*, vol. 30, 2017. | NeurIPS proceedings page https://papers.nips.cc/paper/6703-inductive-representation-learning-on-large-graphs. The page range was not confirmed, so it is omitted. |
+| CRC | A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei, and T. Schuster, "Conformal risk control," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2024. | ICLR 2024 proceedings page https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3549ef9b5ff520a7e41ff3cc306ab2b-Abstract-Conference.html |
+| ACI | I. Gibbs and E. Candès, "Adaptive conformal inference under distribution shift," in *Adv. Neural Inf. Process. Syst. (NeurIPS)*, vol. 34, 2021. | NeurIPS proceedings page https://proceedings.neurips.cc/paper/2021/hash/0d441de75945e5acbc865406fc9a2559-Abstract.html |
+| Online risk control | S. Feldman, L. Ringel, S. Bates, and Y. Romano, "Achieving risk control in online learning settings," *Trans. Mach. Learn. Res. (TMLR)*, 2023. | TMLR listing (mlanthology https://mlanthology.org/tmlr/2023/feldman2023tmlr-achieving) and arXiv 2205.09095. |
+| Conformal PID | A. N. Angelopoulos, E. J. Candès, and R. J. Tibshirani, "Conformal PID control for time series prediction," in *Adv. Neural Inf. Process. Syst. (NeurIPS)*, vol. 36, 2023, pp. 23047–23074. | Crossref DOI 10.52202/075280-1000. |
+| Subjective Logic | A. Jøsang, *Subjective Logic: A Formalism for Reasoning Under Uncertainty*. Cham, Switzerland: Springer, 2016, doi: 10.1007/978-3-319-42337-1. | Crossref DOI record. |
+| Betting CS | I. Waudby-Smith and A. Ramdas, "Estimating means of bounded random variables by betting," *J. Roy. Statist. Soc. B*, vol. 86, no. 1, pp. 1–27, 2024, doi: 10.1093/jrsssb/qkad009. | Crossref DOI record (online Feb 2023, issue 2024). |
+| SAVI | A. Ramdas, P. Grünwald, V. Vovk, and G. Shafer, "Game-theoretic statistics and safe anytime-valid inference," *Statist. Sci.*, vol. 38, no. 4, pp. 576–601, 2023, doi: 10.1214/23-STS894. | Crossref DOI record. Used as the source for Ville's inequality. |
+| Testing by betting | G. Shafer, "Testing by betting: A strategy for statistical and scientific communication," *J. Roy. Statist. Soc. A*, vol. 184, no. 2, pp. 407–431, 2021, doi: 10.1111/rssa.12647. | Crossref DOI record. |
+| PMP | W. Zhuo, Z. Liu, B. Hooi, B. He, G. Tan, R. Fathony, and J. Chen, "Partitioning message passing for graph fraud detection," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2024. | ICLR 2024 virtual site https://iclr.cc/virtual/2024/poster/17621 and arXiv 2412.00020 (author list). |
+| XGBoost | T. Chen and C. Guestrin, "XGBoost: A scalable tree boosting system," in *Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.*, 2016, pp. 785–794, doi: 10.1145/2939672.2939785. | Crossref DOI record. |
+| RBI statistic | Reserve Bank of India, *Report on Trend and Progress of Banking in India 2024–25*, Appendix Table IV.7, "Frauds in various banking operations based on date of reporting," Dec. 2025. | Read on rbi.org.in: https://rbi.org.in/Scripts/PublicationsView.aspx?id=23648 . Card/Internet frauds 2023-24: 29,080 cases out of a total of 36,052 (frauds of ₹1 lakh and above). The 2024-25 figures are **not** used, because Note 8 changes the reporting basis for payment frauds that year. |
+
+## Dropped or changed
+
+| Draft reference | Decision | Reason |
+|:---|:---|:---|
+| [11] J. Ville, *Étude critique de la notion de collectif*, 1939 | Dropped | Not confirmed in a database here. Ville's inequality is cited through Ramdas et al. (2023), which states and attributes it. |
+| [13] Vovk, Gammerman and Shafer, *Algorithmic Learning in a Random World*, 2005 | Dropped | Not needed for any claim in the paper. |
+| Hypothesis testing with e-values (Ramdas & Wang) | Not used | arXiv 2410.23614 confirmed, but the journal version (Foundations and Trends in Statistics) could not be confirmed from a primary source. |
+| Dataset (IEEE-CIS) | IEEE Computational Intelligence Society and Vesta Corporation, "IEEE-CIS fraud detection," Kaggle competition, 2019. [Online]. Available: https://www.kaggle.com/c/ieee-fraud-detection | Checked 2026-12-07 by web search: competition run by IEEE-CIS with transaction data provided by Vesta Corporation, July-October 2019. Dataset citation, not a paper. |
+
+## Notes for the authors
+
+- **BP4 naming.** The published abstract describes ARGUS as a Transformer with *gated depthwise-convolutional token mixing*. Our re-implementation (`src/baselines/argus_conformal.py`) realises the gated token mixing as a diagonal state-space convolution. The paper therefore describes BP4 as "our re-implementation of ARGUS [BP4]" and does not claim that the original uses an SSM. All four baselines are re-implemented from the papers' descriptions (no original code), and the paper says so.
+- **BP2 data.** The original BP2 paper validates on case studies from two banks, not on PaySim. This is stated as a limitation of every baseline comparison: all baselines are run on our features and splits.

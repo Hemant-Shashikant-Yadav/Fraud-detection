@@ -1,0 +1,269 @@
+{
+  "runtime_seconds": 37.91375949999201,
+  "stages_seconds": {
+    "causal stream + chronological splits": 0.7575190999923507,
+    "fit MG-ECFM + BP1-BP4": 8.311519499999122,
+    "prequential drift evaluation": 2.1470656000019517,
+    "statistical significance": 3.170323099999223,
+    "B1-B5 ablation": 5.972763000012492,
+    "adversarial stress test": 5.075385799995274,
+    "live service": 0.1979529999953229,
+    "latency profile (200 tx)": 1.90861899999436,
+    "save / load service": 0.06947039999067783,
+    "paper tables": 0.03359410000848584,
+    "paper figures": 5.753960499991081
+  },
+  "checks": [
+    {
+      "check": "predictions[mg_ecfm]",
+      "passed": true,
+      "detail": "3115 scored test transactions, mean PR-AUC 0.487"
+    },
+    {
+      "check": "predictions[bp1]",
+      "passed": true,
+      "detail": "3115 scored test transactions, mean PR-AUC 0.411"
+    },
+    {
+      "check": "predictions[bp2]",
+      "passed": true,
+      "detail": "3115 scored test transactions, mean PR-AUC 0.511"
+    },
+    {
+      "check": "predictions[bp3]",
+      "passed": true,
+      "detail": "3115 scored test transactions, mean PR-AUC 0.461"
+    },
+    {
+      "check": "predictions[bp4]",
+      "passed": true,
+      "detail": "3115 scored test transactions, mean PR-AUC 0.347"
+    },
+    {
+      "check": "significance tests",
+      "passed": true,
+      "detail": "McNemar + Wilcoxon + block bootstrap vs BP1-BP4"
+    },
+    {
+      "check": "ablation arms",
+      "passed": true,
+      "detail": "B1_xgboost_only, B2_graph_gate_off, B3_static_crc, B3_adaptive_crc, B4_full_mg_ecfm, B5_assist_off, B5_assist_on"
+    },
+    {
+      "check": "Ville bound (all poisoning rates)",
+      "passed": true,
+      "detail": "exact crossing prob 0.0365 <= alpha"
+    },
+    {
+      "check": "single-transaction scoring",
+      "passed": true,
+      "detail": "'Known mule-network transfer (verified fraud pattern)': p=0.074 -> Hold (threshold), 0 KB rules fired"
+    },
+    {
+      "check": "authorisation latency p95 < 5 ms",
+      "passed": true,
+      "detail": "p50=2.54 ms p95=3.91 ms p99=4.69 ms (causal featurisation p50=5.13 ms, timed separately)"
+    },
+    {
+      "check": "camouflage graph",
+      "passed": true,
+      "detail": "38 nodes, 40 neighbour edges, 24 pruned"
+    },
+    {
+      "check": "batch CSV scoring",
+      "passed": true,
+      "detail": "199 rows in 0.383 ms/tx; leakage columns stripped: ['oldbalanceOrg', 'newbalanceOrig', 'oldbalanceDest', 'newbalanceDest', 'isFlaggedFraud']"
+    },
+    {
+      "check": "TD-TPF recovery trace",
+      "passed": true,
+      "detail": "tx 6593: recovered 100.0% after 1 h, 1 accounts frozen"
+    },
+    {
+      "check": "service persistence",
+      "passed": true,
+      "detail": "quick_demo_service.pkl: |p_reload - p| = 0.00e+00"
+    },
+    {
+      "check": "tables",
+      "passed": true,
+      "detail": "4 tables -> paper_tables.tex / .md"
+    },
+    {
+      "check": "figures",
+      "passed": true,
+      "detail": "8 files (4 figures x PDF/PNG, 300 DPI)"
+    },
+    {
+      "check": "runtime < 60s",
+      "passed": true,
+      "detail": "37.9s end-to-end"
+    }
+  ],
+  "all_passed": true,
+  "pooled_metrics": [
+    {
+      "model": "mg_ecfm",
+      "pr_auc_mean": 0.48694360954873195,
+      "f1_mean": 0.5255367836113596,
+      "brier_mean": 0.03633896449385416,
+      "expected_monetary_loss_mean": 1186.2685987683042
+    },
+    {
+      "model": "bp1",
+      "pr_auc_mean": 0.4113468442000265,
+      "f1_mean": 0.40765753982859243,
+      "brier_mean": 0.5458276895889274,
+      "expected_monetary_loss_mean": 1256.5807787559352
+    },
+    {
+      "model": "bp2",
+      "pr_auc_mean": 0.5110726682345076,
+      "f1_mean": 0.4362763022981076,
+      "brier_mean": 0.06439079864711375,
+      "expected_monetary_loss_mean": 1483.3890460153993
+    },
+    {
+      "model": "bp3",
+      "pr_auc_mean": 0.46133680826350265,
+      "f1_mean": 0.4557706597954276,
+      "brier_mean": 0.22911191182119936,
+      "expected_monetary_loss_mean": 1254.7117068140244
+    },
+    {
+      "model": "bp4",
+      "pr_auc_mean": 0.34689567152767614,
+      "f1_mean": 0.39112877404740265,
+      "brier_mean": 0.2531844599703693,
+      "expected_monetary_loss_mean": 1235.3527230895345
+    }
+  ],
+  "latency": {
+    "n": 200.0,
+    "p50_ms": 2.5393499963684008,
+    "p95_ms": 3.9105949981603767,
+    "p99_ms": 4.692634000966787,
+    "max_ms": 5.391099999542348,
+    "mean_ms": 2.6852859994687606,
+    "featurize_p50_ms": 5.127750002429821,
+    "featurize_p95_ms": 7.646185000339755
+  },
+  "example": {
+    "src": "C000000099",
+    "dst": "C000000133",
+    "amount": 150333.28,
+    "tx_type": "TRANSFER",
+    "step": 161,
+    "p_hat": 0.07407461631941786,
+    "risk_score": 0.07407461631941786,
+    "gnn_proba": 0.5492013096809387,
+    "margin": 0.473954975605011,
+    "action": 2,
+    "action_label": "Hold",
+    "route_reason": "threshold",
+    "thresholds": [
+      0.043250000000000004,
+      0.04325000000000001,
+      0.706
+    ],
+    "binary_threshold": 0.07407451138576604,
+    "latency_ms": 2.850000004400499,
+    "component_ms": {
+      "graph_ms": 1.7470000020693988,
+      "ae_ms": 0.4309999931138009,
+      "kb_ms": 0.0788999896030873,
+      "tabular_ms": 0.5224000051384792
+    },
+    "route_ms": 0.028099995688535273,
+    "featurize_ms": 4.636400000890717,
+    "expected_loss": {
+      "Approve": 11135.880036039614,
+      "Step-Up": 1118.5880036039616,
+      "Hold": 25.0,
+      "Block": 138.88880755208731
+    },
+    "fired_rules": [],
+    "src_flag": "fraud victim",
+    "dst_flag": "fraud beneficiary (mule)",
+    "base_margin": 0.36486464738845825,
+    "ae_residual": 5.429881572723389,
+    "ae_residual_percentile": 74.50189155107188
+  },
+  "batch_summary": {
+    "n": 199,
+    "seconds": 0.07615739999164362,
+    "ms_per_txn": 0.3827005024705709,
+    "dropped_leakage_columns": [
+      "oldbalanceOrg",
+      "newbalanceOrig",
+      "oldbalanceDest",
+      "newbalanceDest",
+      "isFlaggedFraud"
+    ],
+    "actions": {
+      "Approve": 194,
+      "Hold": 4,
+      "Block": 1
+    },
+    "thresholds": [
+      0.043750000000000004,
+      0.04375000000000001,
+      0.706
+    ],
+    "metrics": {
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "f2": 0.7142857142857143,
+      "brier": 0.0015001682671250535,
+      "ece": 0.012462403505653094
+    },
+    "fraud_intercepted_share": 1.0
+  },
+  "outputs": {
+    "dir": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo",
+    "service": "D:\\Coding\\Project\\Fraud detection new\\models\\quick_demo_service.pkl",
+    "tables": {
+      "tex": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo\\paper_tables.tex",
+      "markdown": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo\\paper_tables.md",
+      "tables": {
+        "dataset_summary": {
+          "rows": 7,
+          "columns": 6
+        },
+        "benchmark": {
+          "rows": 5,
+          "columns": 10
+        },
+        "ablation": {
+          "rows": 7,
+          "columns": 14
+        },
+        "stress_test": {
+          "rows": 5,
+          "columns": 11
+        }
+      }
+    },
+    "figures": {
+      "fig1": {
+        "pdf": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo\\figures\\fig1_pr_auc_drift_trajectories.pdf",
+        "png": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo\\figures\\fig1_pr_auc_drift_trajectories.png"
+      },
+      "fig2": {
+        "pdf": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo\\figures\\fig2_martingale_wealth_trajectories.pdf",
+        "png": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo\\figures\\fig2_martingale_wealth_trajectories.png"
+      },
+      "fig3": {
+        "pdf": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo\\figures\\fig3_cs_acrc_threshold_dynamics.pdf",
+        "png": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo\\figures\\fig3_cs_acrc_threshold_dynamics.png"
+      },
+      "fig4": {
+        "pdf": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo\\figures\\fig4_tdtpf_recovery_vs_detection_delay.pdf",
+        "png": "D:\\Coding\\Project\\Fraud detection new\\reports\\quick_demo\\figures\\fig4_tdtpf_recovery_vs_detection_delay.png"
+      }
+    }
+  }
+}
