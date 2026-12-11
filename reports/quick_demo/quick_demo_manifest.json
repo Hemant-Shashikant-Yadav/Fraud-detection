@@ -1,17 +1,17 @@
 {
-  "runtime_seconds": 37.91375949999201,
+  "runtime_seconds": 37.29384579999896,
   "stages_seconds": {
-    "causal stream + chronological splits": 0.7575190999923507,
-    "fit MG-ECFM + BP1-BP4": 8.311519499999122,
-    "prequential drift evaluation": 2.1470656000019517,
-    "statistical significance": 3.170323099999223,
-    "B1-B5 ablation": 5.972763000012492,
-    "adversarial stress test": 5.075385799995274,
-    "live service": 0.1979529999953229,
-    "latency profile (200 tx)": 1.90861899999436,
-    "save / load service": 0.06947039999067783,
-    "paper tables": 0.03359410000848584,
-    "paper figures": 5.753960499991081
+    "causal stream + chronological splits": 0.6306767000060063,
+    "fit MG-ECFM + BP1-BP4": 8.230326199991396,
+    "prequential drift evaluation": 2.235527999990154,
+    "statistical significance": 3.0509770000062417,
+    "B1-B5 ablation": 6.0223114999971585,
+    "adversarial stress test": 4.798633300000802,
+    "live service": 0.2095915999962017,
+    "latency profile (200 tx)": 1.9293680999981007,
+    "save / load service": 0.062097599991830066,
+    "paper tables": 0.0724361000029603,
+    "paper figures": 5.5274287999927765
   },
   "checks": [
     {
@@ -62,7 +62,7 @@
     {
       "check": "authorisation latency p95 < 5 ms",
       "passed": true,
-      "detail": "p50=2.54 ms p95=3.91 ms p99=4.69 ms (causal featurisation p50=5.13 ms, timed separately)"
+      "detail": "p50=2.72 ms p95=3.28 ms p99=3.46 ms (causal featurisation p50=5.27 ms, timed separately)"
     },
     {
       "check": "camouflage graph",
@@ -72,7 +72,7 @@
     {
       "check": "batch CSV scoring",
       "passed": true,
-      "detail": "199 rows in 0.383 ms/tx; leakage columns stripped: ['oldbalanceOrg', 'newbalanceOrig', 'oldbalanceDest', 'newbalanceDest', 'isFlaggedFraud']"
+      "detail": "199 rows in 0.424 ms/tx; leakage columns stripped: ['oldbalanceOrg', 'newbalanceOrig', 'oldbalanceDest', 'newbalanceDest', 'isFlaggedFraud']"
     },
     {
       "check": "TD-TPF recovery trace",
@@ -97,7 +97,7 @@
     {
       "check": "runtime < 60s",
       "passed": true,
-      "detail": "37.9s end-to-end"
+      "detail": "37.3s end-to-end"
     }
   ],
   "all_passed": true,
@@ -107,7 +107,7 @@
       "pr_auc_mean": 0.48694360954873195,
       "f1_mean": 0.5255367836113596,
       "brier_mean": 0.03633896449385416,
-      "expected_monetary_loss_mean": 1186.2685987683042
+      "expected_monetary_loss_mean": 1360.6954223567786
     },
     {
       "model": "bp1",
@@ -140,13 +140,13 @@
   ],
   "latency": {
     "n": 200.0,
-    "p50_ms": 2.5393499963684008,
-    "p95_ms": 3.9105949981603767,
-    "p99_ms": 4.692634000966787,
-    "max_ms": 5.391099999542348,
-    "mean_ms": 2.6852859994687606,
-    "featurize_p50_ms": 5.127750002429821,
-    "featurize_p95_ms": 7.646185000339755
+    "p50_ms": 2.7168499946128577,
+    "p95_ms": 3.277570007776375,
+    "p99_ms": 3.4584660064138,
+    "max_ms": 3.592500012018718,
+    "mean_ms": 2.7599975002522115,
+    "featurize_p50_ms": 5.266100000881124,
+    "featurize_p95_ms": 6.785859987576258
   },
   "example": {
     "src": "C000000099",
@@ -162,20 +162,20 @@
     "action_label": "Hold",
     "route_reason": "threshold",
     "thresholds": [
-      0.043250000000000004,
-      0.04325000000000001,
+      0.048,
+      0.04800000000000001,
       0.706
     ],
     "binary_threshold": 0.07407451138576604,
-    "latency_ms": 2.850000004400499,
+    "latency_ms": 2.980799996294081,
     "component_ms": {
-      "graph_ms": 1.7470000020693988,
-      "ae_ms": 0.4309999931138009,
-      "kb_ms": 0.0788999896030873,
-      "tabular_ms": 0.5224000051384792
+      "graph_ms": 1.9985999970231205,
+      "ae_ms": 0.3184999950462952,
+      "kb_ms": 0.08199999865610152,
+      "tabular_ms": 0.5081999988760799
     },
-    "route_ms": 0.028099995688535273,
-    "featurize_ms": 4.636400000890717,
+    "route_ms": 0.02849999873433262,
+    "featurize_ms": 4.928700000164099,
     "expected_loss": {
       "Approve": 11135.880036039614,
       "Step-Up": 1118.5880036039616,
@@ -191,8 +191,8 @@
   },
   "batch_summary": {
     "n": 199,
-    "seconds": 0.07615739999164362,
-    "ms_per_txn": 0.3827005024705709,
+    "seconds": 0.08440719998907298,
+    "ms_per_txn": 0.42415678386468836,
     "dropped_leakage_columns": [
       "oldbalanceOrg",
       "newbalanceOrig",
@@ -206,8 +206,8 @@
       "Block": 1
     },
     "thresholds": [
-      0.043750000000000004,
-      0.04375000000000001,
+      0.048,
+      0.04800000000000001,
       0.706
     ],
     "metrics": {

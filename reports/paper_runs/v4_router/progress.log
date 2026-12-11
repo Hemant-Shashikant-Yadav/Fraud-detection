@@ -1,0 +1,104 @@
+[2026-12-11 15:26:20] ===== run_router_v4.sh started (OUT=reports/paper_runs/v4_router) =====
+[2026-12-11 15:26:21] --- 1-2  IEEE-CIS
+[2026-12-11 15:26:21] START ieee_cis:mg_ecfm -> reports/paper_runs/v4_router/ieee_cis_parts/mg_ecfm
+[2026-12-11 15:27:36] OK    ieee_cis:mg_ecfm in 1 min
+        [fit] mg_ecfm               38.5s  tau=0.1931
+        mg_ecfm     0.354491      0.836459 0.372334 0.359328    0.028433                     3.218897
+[2026-12-11 15:27:36] START ieee_cis:mg_ecfm_seed1 -> reports/paper_runs/v4_router/ieee_cis_parts/mg_ecfm_seed1
+[2026-12-11 15:28:52] OK    ieee_cis:mg_ecfm_seed1 in 1 min
+        [fit] mg_ecfm               40.1s  tau=0.1714
+        mg_ecfm     0.350711      0.838178 0.371906 0.360732    0.028498                     3.214715
+[2026-12-11 15:28:52] START ieee_cis:mg_ecfm_seed2 -> reports/paper_runs/v4_router/ieee_cis_parts/mg_ecfm_seed2
+[2026-12-11 15:30:06] OK    ieee_cis:mg_ecfm_seed2 in 1 min
+        [fit] mg_ecfm               38.3s  tau=0.1447
+        mg_ecfm     0.359862      0.838712 0.376326 0.362437     0.02821                     3.197697
+[2026-12-11 15:30:06] START ieee_cis:mg_ecfm_seed3 -> reports/paper_runs/v4_router/ieee_cis_parts/mg_ecfm_seed3
+[2026-12-11 15:31:21] OK    ieee_cis:mg_ecfm_seed3 in 1 min
+        [fit] mg_ecfm               38.9s  tau=0.1533
+        mg_ecfm     0.371755      0.839622 0.383996 0.365767    0.027879                     3.163471
+[2026-12-11 15:31:21] START ieee_cis:mg_ecfm_seed4 -> reports/paper_runs/v4_router/ieee_cis_parts/mg_ecfm_seed4
+[2026-12-11 15:32:35] OK    ieee_cis:mg_ecfm_seed4 in 1 min
+        [fit] mg_ecfm               38.5s  tau=0.1822
+        mg_ecfm     0.358331        0.8369 0.371614 0.349851    0.028205                      3.23705
+[2026-12-11 15:32:36] START ieee_cis:sweep0.01 -> reports/paper_runs/v4_router/budget_sweep/ieee_cis_rho0.01
+[2026-12-11 15:33:50] OK    ieee_cis:sweep0.01 in 1 min
+        [fit] mg_ecfm               38.8s  tau=0.1931
+        mg_ecfm     0.354491      0.836459 0.372334 0.359328    0.028433                     4.125955
+[2026-12-11 15:33:50] START ieee_cis:sweep0.05 -> reports/paper_runs/v4_router/budget_sweep/ieee_cis_rho0.05
+[2026-12-11 15:35:05] OK    ieee_cis:sweep0.05 in 1 min
+        [fit] mg_ecfm               38.8s  tau=0.1931
+        mg_ecfm     0.354491      0.836459 0.372334 0.359328    0.028433                     2.800466
+[2026-12-11 15:35:05] --- 3  PaySim seed 42
+[2026-12-11 15:35:05] START paysim:mg_ecfm -> reports/paper_runs/v4_router/paysim_parts/mg_ecfm
+[2026-12-11 15:53:28] OK    paysim:mg_ecfm in 18 min
+        [fit] mg_ecfm             1045.2s  tau=0.1679
+        mg_ecfm     0.577966      0.953449 0.540395 0.487368    0.209854                 11413.238904
+[2026-12-11 15:53:28] --- 4  merge + analysis
+[2026-12-11 15:53:28] START ieee_cis:merge -> reports/paper_runs/v4_router/ieee_cis_full
+[2026-12-11 15:53:32] OK    ieee_cis:merge in 0 min
+[2026-12-11 15:53:32] START ieee_cis:analysis -> reports/paper_runs/v4_router/ieee_cis_full/analysis
+[2026-12-11 16:02:58] OK    ieee_cis:analysis in 9 min
+        mg_ecfm  0.3528   0.8397     0.4101  0.3584 0.3825 0.0284              0.2941              0.3545             0.0284
+[2026-12-11 16:02:58] START paysim:merge -> reports/paper_runs/v4_router/paysim_full
+[2026-12-11 16:03:00] OK    paysim:merge in 0 min
+[2026-12-11 16:03:00] START paysim:analysis -> reports/paper_runs/v4_router/paysim_full/analysis
+[2026-12-11 16:05:49] OK    paysim:analysis in 2 min
+        mg_ecfm  0.6690   0.9703     0.7665  0.5008 0.6058 0.0079              0.6997              0.5780             0.2099
+[2026-12-11 16:05:49] START paysim:recovery -> reports/paper_runs/v4_router/paysim_full/recovery
+[2026-12-11 16:06:42] OK    paysim:recovery in 0 min
+[2026-12-11 16:06:42] --- 5-7  PaySim seeds, budget sweep, ablation
+[2026-12-11 16:06:42] START paysim:mg_ecfm_seed1 -> reports/paper_runs/v4_router/paysim_parts/mg_ecfm_seed1
+[2026-12-11 16:24:47] OK    paysim:mg_ecfm_seed1 in 18 min
+        [fit] mg_ecfm             1025.4s  tau=0.1429
+        mg_ecfm     0.587546      0.954729  0.52601 0.470447    0.210035                 11468.353459
+[2026-12-11 16:24:47] START paysim:mg_ecfm_seed2 -> reports/paper_runs/v4_router/paysim_parts/mg_ecfm_seed2
+[2026-12-11 16:42:46] OK    paysim:mg_ecfm_seed2 in 17 min
+        [fit] mg_ecfm             1016.0s  tau=0.1890
+        mg_ecfm     0.585468      0.952676 0.528331  0.46844    0.207234                 12480.168176
+[2026-12-11 16:42:47] START paysim:mg_ecfm_seed3 -> reports/paper_runs/v4_router/paysim_parts/mg_ecfm_seed3
+[2026-12-11 17:01:08] OK    paysim:mg_ecfm_seed3 in 18 min
+        [fit] mg_ecfm             1034.9s  tau=0.1899
+        mg_ecfm     0.577816      0.957163 0.524432 0.464235    0.207584                    11383.561
+[2026-12-11 17:01:08] START paysim:mg_ecfm_seed4 -> reports/paper_runs/v4_router/paysim_parts/mg_ecfm_seed4
+[2026-12-11 17:19:14] OK    paysim:mg_ecfm_seed4 in 18 min
+        [fit] mg_ecfm             1025.9s  tau=0.2059
+        mg_ecfm     0.579561        0.9555 0.527793 0.468687    0.209862                 10992.807593
+[2026-12-11 17:19:14] START paysim:sweep0.01 -> reports/paper_runs/v4_router/budget_sweep/paysim_rho0.01
+[2026-12-11 17:37:18] OK    paysim:sweep0.01 in 18 min
+        [fit] mg_ecfm             1023.3s  tau=0.1679
+        mg_ecfm     0.577966      0.953449 0.540395 0.487368    0.209854                 27476.530186
+[2026-12-11 17:37:18] START paysim:sweep0.05 -> reports/paper_runs/v4_router/budget_sweep/paysim_rho0.05
+[2026-12-11 17:55:27] OK    paysim:sweep0.05 in 18 min
+        [fit] mg_ecfm             1028.0s  tau=0.1679
+        mg_ecfm     0.577966      0.953449 0.540395 0.487368    0.209854                  6829.693739
+[2026-12-11 17:55:27] START ablation -> reports/paper_runs/v4_router/paysim_ablation
+[2026-12-11 18:38:03] OK    ablation in 42 min
+        [fit] B1_xgboost_only       68.1s  tau=0.2896 active_rules=0
+        [fit] B2_graph_gate_off   1057.7s  tau=0.1887 active_rules=200
+        [fit] B4_full_mg_ecfm     1036.7s  tau=0.1679 active_rules=0
+[2026-12-11 18:38:03] --- 8  summaries
+[2026-12-11 18:38:03] START summary:router_replay -> reports/paper_runs/v4_router/summaries/router_replay
+[2026-12-11 18:40:06] OK    summary:router_replay in 2 min
+[2026-12-11 18:40:06] START summary:seed_summary -> reports/paper_runs/v4_router/summaries/seed_summary
+[2026-12-11 18:41:41] OK    summary:seed_summary in 1 min
+[2026-12-11 18:41:41] START summary:baseline_seed_summary_paysim -> reports/paper_runs/v4_router/summaries/baseline_seed_summary_paysim
+[2026-12-11 18:42:47] OK    summary:baseline_seed_summary_paysim in 1 min
+        mg_ecfm 42 0.669 {'0.01': 134995095.35000002, '0.02': 69595594.59, '0.03': 44587300.7, '0.05': 28700211.7} 39652319
+        mg_ecfm 1 0.6681 {'0.01': 133894593.36, '0.02': 64979348.36999999, '0.03': 45841518.91, '0.05': 27508665.25} 39701959
+        mg_ecfm 2 0.6605 {'0.01': 135017317.8, '0.02': 71872483.21, '0.03': 45510984.69, '0.05': 28547882.389999997} 42511276
+        mg_ecfm 3 0.6541 {'0.01': 137168632.49, '0.02': 71102839.43, '0.03': 46800061.58, '0.05': 28793709.15} 42330976
+        mg_ecfm 4 0.6696 {'0.01': 132547816.08000001, '0.02': 69073771.5, '0.03': 43457418.21, '0.05': 28771796.620000005} 39229969
+[2026-12-11 18:42:47] START summary:baseline_seed_summary_ieee_cis -> reports/paper_runs/v4_router/summaries/baseline_seed_summary_ieee_cis
+[2026-12-11 18:46:02] OK    summary:baseline_seed_summary_ieee_cis in 3 min
+        mg_ecfm 42 0.3528 {'0.01': 852405.606, '0.02': 738349.1078, '0.03': 672037.1076999999, '0.05': 576811.4567} 649418
+        mg_ecfm 1 0.3482 {'0.01': 868758.3862000001, '0.02': 740887.9547, '0.03': 663841.9368, '0.05': 583013.2711} 650177
+        mg_ecfm 2 0.3579 {'0.01': 858298.5139, '0.02': 729996.8908000002, '0.03': 663323.6403000001, '0.05': 571828.6200000001} 643209
+        mg_ecfm 3 0.3692 {'0.01': 857134.8907999999, '0.02': 727323.4243000001, '0.03': 654928.1867000001, '0.05': 576569.3479} 636789
+        mg_ecfm 4 0.3592 {'0.01': 858957.9624999999, '0.02': 730260.7092, '0.03': 671604.2749000001, '0.05': 577220.1298} 653313
+[2026-12-11 18:46:02] START summary:reviewer_checks -> reports/paper_runs/v4_router/summaries/reviewer_checks
+[2026-12-11 18:52:29] OK    summary:reviewer_checks in 6 min
+[2026-12-11 18:52:29] START summary:budget_sweep_summary -> reports/paper_runs/v4_router/summaries/budget_sweep_summary
+[2026-12-11 18:52:44] OK    summary:budget_sweep_summary in 0 min
+[2026-12-11 18:52:44] START summary:step_size_check -> reports/paper_runs/v4_router/summaries/step_size_check
+[2026-12-11 19:05:36] OK    summary:step_size_check in 12 min
+[2026-12-11 19:05:37] ===== finished; no failures in this pass =====

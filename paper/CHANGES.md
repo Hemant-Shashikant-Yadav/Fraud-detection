@@ -183,3 +183,14 @@ What changed in the paper:
     5 %" sentence is gone.
   - Abstract (249 words), Discussion "Where it does not win", Limitations and Conclusion rewritten.
 - Still 8 pages; 288 tests pass.
+
+## 9. Router step size from Proposition 1 (2026-12-11, run set v4)
+
+- New rule (`gamma_budget_rule = "horizon"`): γb = (η_max − η₁)/(ε ρ T), ε = 1, kept in [0.001, 0.03].
+  The earlier "closest operating rate" rule is kept in code (`"closest"`) to reproduce v3.
+- Re-run: MG-ECFM only (both datasets, 5 seeds, budget sweep, PaySim ablation) by
+  `paper/experiments/run_router_v4.sh` into `reports/paper_runs/v4_router/`; baselines reused.
+- `reviewer_checks.py` now uses the configured rule (it had kept the old default; fixed and re-run).
+- Text: Section IV-C, Algorithm 1 and Table II describe the rule; router, sweep, replay, checks,
+  "How the step-size rule came about", abstract (249 words), discussion, limitations and conclusion
+  updated; all directions re-asserted in `check_claims()`. 8 pages.

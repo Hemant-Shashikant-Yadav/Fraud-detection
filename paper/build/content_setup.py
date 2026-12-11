@@ -1,4 +1,5 @@
 """Experimental-setup text (numbers only through {n:key})."""
+from content_method import HORIZON_RULE
 
 SETUP_DATA = [
     ("p", "**Data.** PaySim is a mobile-money simulator whose public log has 6.36 million transactions over "
@@ -68,7 +69,9 @@ HYPER_TABLE = {
         ["Similarity filter", "*ℓ*_{1}, label-aware, linear (hidden dim 0)"],
         ["Denoising autoencoder", "64–32–16, noise std 0.1, genuine traffic only, 5 epochs"],
         ["Calibration", "isotonic on calibration split; tie-break *ε* = 10^{−6}"],
-        ["Router", "*ρ* = 0.03, *γ*_{b} = 0.001, *γ*_{c} = 0.02, *η*_{max} = 20, *θ*_{max} = 4"],
+        ["Router", ("*ρ* = 0.03, *γ*_{b} from Proposition 1 with *ε* = 1 (range 0.001–0.03), *γ*_{c} = 0.02, "
+                    "*η*_{max} = 20, *θ*_{max} = 4") if HORIZON_RULE else
+                   "*ρ* = 0.03, *γ*_{b} = 0.001, *γ*_{c} = 0.02, *η*_{max} = 20, *θ*_{max} = 4"],
         ["Costs", "*c*_{s} = 5, *c*_{h} = 25, *c*_{b} = 150, *β* = 0.1"],
         ["Gate", "*p*_{0} = 0.5, *p*_{1} = 0.8, *q*_{0} = 0.2, *q*_{1} = 0.5, *α* = 0.05, ≤ 2 admissions per rule"],
         ["Opinion screen", "belief ≥ 0.55, uncertainty ≤ 0.35, prior weight 2"],

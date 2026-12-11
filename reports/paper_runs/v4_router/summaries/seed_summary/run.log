@@ -1,0 +1,11 @@
+paysim 42 {'pr_auc': 0.669, 'roc_auc': 0.9703, 'brier': 0.0079, 'router_rate_pct': 3.0995, 'router_loss': 44013214.01, 'router_gain_vs_hindsight_pct': -0.0934, 'pr_auc_rank_of_5': 1}
+paysim 1 {'pr_auc': 0.6681, 'roc_auc': 0.9702, 'brier': 0.008, 'router_rate_pct': 3.1286, 'router_loss': 44167913.36, 'router_gain_vs_hindsight_pct': 0.8504, 'pr_auc_rank_of_5': 1}
+paysim 2 {'pr_auc': 0.6605, 'roc_auc': 0.9697, 'brier': 0.0079, 'router_rate_pct': 3.0693, 'router_loss': 46886235.68, 'router_gain_vs_hindsight_pct': -4.8497, 'pr_auc_rank_of_5': 2}
+paysim 3 {'pr_auc': 0.6541, 'roc_auc': 0.9706, 'brier': 0.008, 'router_rate_pct': 3.1297, 'router_loss': 43796393.99, 'router_gain_vs_hindsight_pct': 3.2238, 'pr_auc_rank_of_5': 2}
+paysim 4 {'pr_auc': 0.6696, 'roc_auc': 0.9705, 'brier': 0.008, 'router_rate_pct': 3.0917, 'router_loss': 43165024.76, 'router_gain_vs_hindsight_pct': -0.9851, 'pr_auc_rank_of_5': 1}
+ieee_cis 42 {'pr_auc': 0.3528, 'roc_auc': 0.8397, 'brier': 0.0284, 'router_rate_pct': 3.0236, 'router_loss': 665297.5883, 'router_gain_vs_hindsight_pct': 2.7779, 'pr_auc_rank_of_5': 4}
+ieee_cis 1 {'pr_auc': 0.3482, 'roc_auc': 0.8415, 'brier': 0.0285, 'router_rate_pct': 3.0178, 'router_loss': 664510.9148, 'router_gain_vs_hindsight_pct': 0.4395, 'pr_auc_rank_of_5': 4}
+ieee_cis 2 {'pr_auc': 0.3579, 'roc_auc': 0.8419, 'brier': 0.0282, 'router_rate_pct': 3.0198, 'router_loss': 661061.2548, 'router_gain_vs_hindsight_pct': 0.0804, 'pr_auc_rank_of_5': 4}
+ieee_cis 3 {'pr_auc': 0.3692, 'roc_auc': 0.8428, 'brier': 0.0279, 'router_rate_pct': 3.0338, 'router_loss': 653954.8601, 'router_gain_vs_hindsight_pct': 2.0407, 'pr_auc_rank_of_5': 4}
+ieee_cis 4 {'pr_auc': 0.3592, 'roc_auc': 0.8401, 'brier': 0.0282, 'router_rate_pct': 3.0285, 'router_loss': 668973.1069, 'router_gain_vs_hindsight_pct': -0.9621, 'pr_auc_rank_of_5': 4}
+wrote D:\Coding\Project\Fraud detection new\reports\paper_runs\v4_router\summaries\seed_summary.json

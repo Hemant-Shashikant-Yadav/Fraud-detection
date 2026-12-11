@@ -2,7 +2,13 @@
 
 Markup: *italic*, **bold**, _{sub}, ^{sup}; {c:key} citations; {fig:key}/{tab:key}/{alg:key}/{eq:key}
 cross-references; {sec:key} section references. Numbers come only through {n:key}.
+
+The step-size rule described for the router follows the run set (PAPER_RUNS): v3 = the earlier
+"closest rate" rule, v4 = the Proposition-1 ("horizon") rule.
 """
+import os
+
+HORIZON_RULE = os.environ.get("PAPER_RUNS", "v4").strip().lower() == "v4" or os.environ.get("PAPER_RULE") == "horizon"
 
 TITLE = ("Budget-Aware Cost-Sensitive Routing with Martingale-Gated Rule Governance "
          "for Payment Fraud Under Drift")
@@ -138,6 +144,21 @@ METHOD_DETECTOR = [
     ("p", "which keeps the ranking of *s* and moves each probability by at most *ε*."),
 ]
 
+ROUTER_SELECT_CLOSEST = (
+    "Before the test stream, *γ*_{b} and the starting price are chosen without labels on the operating "
+    "scores: for each *γ*_{b} in a small grid, *η* is set by bisection to meet *ρ* on the first "
+    "half and the rule is run over the second half; the *γ*_{b} whose intervention rate there is "
+    "closest to *ρ* is kept, and *η* is then reset to meet *ρ* on all operating scores. ")
+ROUTER_SELECT_HORIZON = (
+    "Before the test stream, the starting price and *γ*_{b} are chosen without labels. *η* is set by "
+    "bisection so that the rule meets *ρ* on the operating scores, giving *η*_{1}; *γ*_{b} is then the "
+    "smallest step for which Proposition 1 below guarantees an average rate of at most (1 + *ε*)*ρ* "
+    "over the planned number of transactions *T*, i.e. *γ*_{b} = (*η*_{max} − *η*_{1})/(*ερT*), with "
+    "*ε* = 1 fixed in advance and *γ*_{b} kept in [0.001, 0.03]. A small step lets the price stay low "
+    "through a burst of risky traffic and recover the budget later; a large one holds the rate near "
+    "*ρ* in every short stretch and so cannot move interventions to where fraud is concentrated. ")
+ROUTER_SELECT = ROUTER_SELECT_HORIZON if HORIZON_RULE else ROUTER_SELECT_CLOSEST
+
 METHOD_ROUTER = [
     ("p", "Let *p*_{*t*} be the calibrated probability and *m*_{*t*} the amount. The router first applies "
           "an intercept shift, *q*_{*t*} = *σ*(logit *p*_{*t*} + *θ*_{*t*}), and then evaluates the "
@@ -157,11 +178,8 @@ METHOD_ROUTER = [
           "information. Whether a payment was interrupted, *I*_{*t*}, is known as soon as *a*_{*t*} is "
           "chosen, so ({eq:eta}) is applied at decision time; waiting for labels would leave the price "
           "one release window behind the traffic it prices. The shift ({eq:theta}) needs the fraud "
-          "label and is applied when *y*_{*t*} is released, so it uses verified feedback only. Before "
-          "the test stream, *γ*_{b} and the starting price are chosen without labels on the operating "
-          "scores: for each *γ*_{b} in a small grid, *η* is set by bisection to meet *ρ* on the first "
-          "half and the rule is run over the second half; the *γ*_{b} whose intervention rate there is "
-          "closest to *ρ* is kept, and *η* is then reset to meet *ρ* on all operating scores. "
+          "label and is applied when *y*_{*t*} is released, so it uses verified feedback only. "
+          + ROUTER_SELECT +
           "{alg:router} lists the procedure. The update "
           "({eq:eta}) is the dual analogue of adaptive conformal inference {c:gibbs2021}, which gives a "
           "deterministic long-run statement:"),
@@ -173,8 +191,11 @@ METHOD_ROUTER = [
           "− *C*_{*T*}^{+} + *C*_{*T*}^{−} with *C*_{*T*}^{−} ≥ 0 from the lower clip; use "
           "*η*_{*T*+1} ≤ *η*_{max} and drop *C*_{*T*}^{−}. ∎ The bound needs no exchangeability, but its "
           "slack decays only as 1/(*γ*_{b}*T*). With the settings of {tab:hyper} and the {n:ps_n_test} "
-          "test transactions and the warm-start value *η*_{1} ≈ {n:eta1}, the slack term is about {n:budget_slack}, so on a stream of this length the "
-          "budget is a target rather than an enforced cap; {sec:router_res} reports what happened. The "
+          "test transactions and the warm-start value *η*_{1} ≈ {n:eta1}, the slack term is about {n:budget_slack}" + (
+          ", which is *ερ* by the choice of *γ*_{b}; the guarantee is therefore a cap of (1 + *ε*)*ρ*, and "
+          "{sec:router_res} reports how close to *ρ* the rate stayed. The " if HORIZON_RULE else
+          ", so on a stream of this length the "
+          "budget is a target rather than an enforced cap; {sec:router_res} reports what happened. The ") +
           "same argument bounds the average calibration error |(1/*T*) Σ (*y*_{*t*} − *q*_{*t*})| by "
           "(2*θ*_{max} + |*C*_{*T*}|)/(*γ*_{c}*T*)."),
 ]
@@ -183,6 +204,8 @@ ALG_ROUTER = {
     "title": "**Algorithm 1.** Budgeted CS-ACRC router (at decision time and on label release)",
     "lines": [
         "**Input:** costs *c*_{s}, *c*_{h}, *c*_{b}, *β*; budget *ρ*; steps *γ*_{b}, *γ*_{c}; bounds *η*_{max}, *θ*_{max}",
+        ("**Init:** *θ* ← 0; *η* ← smallest value meeting *ρ* on operating scores; "
+         "*γ*_{b} ← (*η*_{max} − *η*)/(*ερT*) (no labels)") if HORIZON_RULE else
         "**Init:** *θ* ← 0; choose *γ*_{b}, then *η* ← smallest value meeting *ρ* on operating scores (no labels)",
         "**on** transaction (*p*_{*t*}, *m*_{*t*}) **do**",
         "  *q*_{*t*} ← *σ*(logit *p*_{*t*} + *θ*);  *ν* ← exp(*η*) − 1",

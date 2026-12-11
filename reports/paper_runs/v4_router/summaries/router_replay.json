@@ -1,0 +1,963 @@
+{
+  "protocol": "Replays the MG-ECFM decision layer (v2 budgeted Bayes router) on saved test scores.\n\nTwo questions, one protocol:\n  * detector-agnostic: does the router lower the loss of *any* detector's scores\n    (MG-ECFM and BP1-BP4), compared with the best fixed price chosen with hindsight?\n  * budget sweep: does it track the budget rho for rho = 1 %, 3 %, 5 %?\n\nProtocol (the same for every detector; no label is used to set the router):\n  * window 1 of the test stream is a label-free burn-in. The price step size is\n    selected and the price warm-started on its scores exactly as the pipeline\n    does on the operating split (``select_budget_step``); theta starts at 0.\n  * windows 2..W are routed one transaction at a time through the unchanged\n    ``PreTransactionRouter`` (decision-time price updates). Labels of window j\n    are released before window j + 1 + delay is routed (delay = 1, as in the\n    pipeline) and update theta only.\n  * everything is evaluated on windows 2..W. Comparators on the same rows and\n    scores: a static price (the burn-in price, never updated, theta = 0), the best\n    fixed price chosen with hindsight on these rows (``analyze_run``), and the\n    detector's own logged policy (BP: approve/block at its threshold tau).\n\nA check first replays MG-ECFM from its logged test-start state (price, theta,\nstep size) over all windows; the actions must equal the logged ones.",
+  "budgets": [
+    0.01,
+    0.03,
+    0.05
+  ],
+  "label_delay_windows": 1,
+  "gamma_grid": [
+    0.001,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "datasets": {
+    "paysim": {
+      "run_dir": "reports\\paper_runs\\v4_router\\paysim_full",
+      "n_test": 89466,
+      "n_evaluated": 86022,
+      "exact_replay_check": {
+        "n": 89466,
+        "agreement": 1.0,
+        "n_different": 0
+      },
+      "models": {
+        "mg_ecfm": {
+          "0.01": {
+            "rho": 0.01,
+            "selected_gamma_b": 0.010337982398091817,
+            "nu_after_burn_in": 66639.0336313994,
+            "router": {
+              "intervention_rate_pct": 1.1962056218176746,
+              "net_loss": 111972574.16999999
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 1.2008555950803281,
+              "net_loss": 104861093.15
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 11.200000000000001,
+              "nu": 73129.44183341558,
+              "intervention_rate": 0.011299435028248588,
+              "net_loss": 111244149.14000002
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 8.700000000000001,
+              "nu": 6001.912217261029,
+              "intervention_rate": 0.02951570528469461,
+              "net_loss": 40670646.78999999
+            },
+            "router_gain_vs_hindsight_pct": -0.6547985090732757,
+            "own_policy": {
+              "intervention_rate_pct": 3.035270047197229,
+              "net_loss": 41818886.12
+            }
+          },
+          "0.03": {
+            "rho": 0.03,
+            "selected_gamma_b": 0.004166108882941017,
+            "nu_after_burn_in": 10389.938945747293,
+            "router": {
+              "intervention_rate_pct": 3.1410569389226013,
+              "net_loss": 39652319.379999995
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 2.6934970123921786,
+              "net_loss": 44958801.54000001
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 8.5,
+              "nu": 4913.768840299134,
+              "intervention_rate": 0.03124782032503313,
+              "net_loss": 39652342.49
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 8.700000000000001,
+              "nu": 6001.912217261029,
+              "intervention_rate": 0.02951570528469461,
+              "net_loss": 40670646.78999999
+            },
+            "router_gain_vs_hindsight_pct": 5.828155048515151e-05,
+            "own_policy": {
+              "intervention_rate_pct": 3.035270047197229,
+              "net_loss": 41818886.12
+            }
+          },
+          "0.05": {
+            "rho": 0.05,
+            "selected_gamma_b": 0.0028831430585163783,
+            "nu_after_burn_in": 1995.8243867480212,
+            "router": {
+              "intervention_rate_pct": 5.45209365046151,
+              "net_loss": 26155227.270000003
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 4.504661598195811,
+              "net_loss": 28077072.610000003
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 7.2,
+              "nu": 1338.430764394418,
+              "intervention_rate": 0.05425356304201251,
+              "net_loss": 24494746.45
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 8.700000000000001,
+              "nu": 6001.912217261029,
+              "intervention_rate": 0.02951570528469461,
+              "net_loss": 40670646.78999999
+            },
+            "router_gain_vs_hindsight_pct": -6.778926344020206,
+            "own_policy": {
+              "intervention_rate_pct": 3.035270047197229,
+              "net_loss": 41818886.12
+            }
+          }
+        },
+        "bp1": {
+          "0.01": {
+            "rho": 0.01,
+            "selected_gamma_b": 0.007898882812250246,
+            "nu_after_burn_in": 543193.6614672097,
+            "router": {
+              "intervention_rate_pct": 0.9253446792680942,
+              "net_loss": 170376830.35
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 1.0764688103043407,
+              "net_loss": 128243955.30000001
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 13.4,
+              "nu": 660002.2247661569,
+              "intervention_rate": 0.009067447862174793,
+              "net_loss": 155593455.53
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 12.5,
+              "nu": 268336.2865208745,
+              "intervention_rate": 0.027004719722861593,
+              "net_loss": 65876261.169999994
+            },
+            "router_gain_vs_hindsight_pct": -9.501283180351765,
+            "own_policy": {
+              "intervention_rate_pct": 0.8265327474367022,
+              "net_loss": 397395680.63
+            }
+          },
+          "0.03": {
+            "rho": 0.03,
+            "selected_gamma_b": 0.002888017018090461,
+            "nu_after_burn_in": 281252.0289645959,
+            "router": {
+              "intervention_rate_pct": 2.3342865778521773,
+              "net_loss": 72330175.23
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 2.515635535095673,
+              "net_loss": 68936304.44999999
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 12.600000000000001,
+              "nu": 296557.5652982033,
+              "intervention_rate": 0.023296366045895234,
+              "net_loss": 72628062.21
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 12.5,
+              "nu": 268336.2865208745,
+              "intervention_rate": 0.027004719722861593,
+              "net_loss": 65876261.169999994
+            },
+            "router_gain_vs_hindsight_pct": 0.41015410701536503,
+            "own_policy": {
+              "intervention_rate_pct": 0.8265327474367022,
+              "net_loss": 397395680.63
+            }
+          },
+          "0.05": {
+            "rho": 0.05,
+            "selected_gamma_b": 0.001811648115467361,
+            "nu_after_burn_in": 200368.87059619508,
+            "router": {
+              "intervention_rate_pct": 3.6246541582385903,
+              "net_loss": 54833524.3
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 4.518611517983771,
+              "net_loss": 48513807.779999994
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 12.4,
+              "nu": 242800.6174983236,
+              "intervention_rate": 0.03253818790541954,
+              "net_loss": 58546583.29
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 12.5,
+              "nu": 268336.2865208745,
+              "intervention_rate": 0.027004719722861593,
+              "net_loss": 65876261.169999994
+            },
+            "router_gain_vs_hindsight_pct": 6.342059231036644,
+            "own_policy": {
+              "intervention_rate_pct": 0.8265327474367022,
+              "net_loss": 397395680.63
+            }
+          }
+        },
+        "bp2": {
+          "0.01": {
+            "rho": 0.01,
+            "selected_gamma_b": 0.007887734043243277,
+            "nu_after_burn_in": 548428.1727225019,
+            "router": {
+              "intervention_rate_pct": 0.9567319987910069,
+              "net_loss": 152136810.70999998
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 1.1136685964055708,
+              "net_loss": 132266213.06
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 13.4,
+              "nu": 660002.2247661569,
+              "intervention_rate": 0.009404570923717189,
+              "net_loss": 157185964.95000002
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 12.4,
+              "nu": 242800.6174983236,
+              "intervention_rate": 0.02931808142103183,
+              "net_loss": 62569009.04
+            },
+            "router_gain_vs_hindsight_pct": 3.212216969629666,
+            "own_policy": {
+              "intervention_rate_pct": 1.0567064239380624,
+              "net_loss": 187832559.94
+            }
+          },
+          "0.03": {
+            "rho": 0.03,
+            "selected_gamma_b": 0.002899453749269404,
+            "nu_after_burn_in": 273072.3412652039,
+            "router": {
+              "intervention_rate_pct": 2.2645369789123713,
+              "net_loss": 73487175.28
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 2.493548162098068,
+              "net_loss": 70794108.25
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 12.600000000000001,
+              "nu": 296557.5652982033,
+              "intervention_rate": 0.02256399525702727,
+              "net_loss": 77444120.59
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 12.4,
+              "nu": 242800.6174983236,
+              "intervention_rate": 0.02931808142103183,
+              "net_loss": 62569009.04
+            },
+            "router_gain_vs_hindsight_pct": 5.10941990154246,
+            "own_policy": {
+              "intervention_rate_pct": 1.0567064239380624,
+              "net_loss": 187832559.94
+            }
+          },
+          "0.05": {
+            "rho": 0.05,
+            "selected_gamma_b": 0.0018558387081919912,
+            "nu_after_burn_in": 165685.40135701007,
+            "router": {
+              "intervention_rate_pct": 3.535142172932506,
+              "net_loss": 49902058.0
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 4.863872032735812,
+              "net_loss": 44811556.83
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 12.3,
+              "nu": 219694.9886721379,
+              "intervention_rate": 0.03338680802585385,
+              "net_loss": 58169518.65
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 12.4,
+              "nu": 242800.6174983236,
+              "intervention_rate": 0.02931808142103183,
+              "net_loss": 62569009.04
+            },
+            "router_gain_vs_hindsight_pct": 14.212702531964306,
+            "own_policy": {
+              "intervention_rate_pct": 1.0567064239380624,
+              "net_loss": 187832559.94
+            }
+          }
+        },
+        "bp3": {
+          "0.01": {
+            "rho": 0.01,
+            "selected_gamma_b": 0.007820192254999154,
+            "nu_after_burn_in": 581236.2024811725,
+            "router": {
+              "intervention_rate_pct": 0.921857199321104,
+              "net_loss": 161912814.04999998
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 1.1090186231429169,
+              "net_loss": 132587031.80000001
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 13.5,
+              "nu": 729415.3698477013,
+              "intervention_rate": 0.008509451070656343,
+              "net_loss": 167771517.44
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 12.5,
+              "nu": 268336.2865208745,
+              "intervention_rate": 0.029655204482574225,
+              "net_loss": 69585306.4
+            },
+            "router_gain_vs_hindsight_pct": 3.4920727185383296,
+            "own_policy": {
+              "intervention_rate_pct": 0.9323196391620748,
+              "net_loss": 426943373.21000004
+            }
+          },
+          "0.03": {
+            "rho": 0.03,
+            "selected_gamma_b": 0.0028587628720787004,
+            "nu_after_burn_in": 303307.28410499694,
+            "router": {
+              "intervention_rate_pct": 2.2180372462858338,
+              "net_loss": 74329078.55000001
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 2.499360628676385,
+              "net_loss": 79492589.68
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 12.8,
+              "nu": 362216.44961124816,
+              "intervention_rate": 0.019390388505266094,
+              "net_loss": 95837714.5
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 12.5,
+              "nu": 268336.2865208745,
+              "intervention_rate": 0.029655204482574225,
+              "net_loss": 69585306.4
+            },
+            "router_gain_vs_hindsight_pct": 22.442768029490093,
+            "own_policy": {
+              "intervention_rate_pct": 0.9323196391620748,
+              "net_loss": 426943373.21000004
+            }
+          },
+          "0.05": {
+            "rho": 0.05,
+            "selected_gamma_b": 0.001805648671302801,
+            "nu_after_burn_in": 205606.5430465007,
+            "router": {
+              "intervention_rate_pct": 3.418892841366162,
+              "net_loss": 57803775.53
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 4.363999907000535,
+              "net_loss": 53729928.15
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 12.5,
+              "nu": 268336.2865208745,
+              "intervention_rate": 0.029655204482574225,
+              "net_loss": 69585306.4
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 12.5,
+              "nu": 268336.2865208745,
+              "intervention_rate": 0.029655204482574225,
+              "net_loss": 69585306.4
+            },
+            "router_gain_vs_hindsight_pct": 16.93106128221346,
+            "own_policy": {
+              "intervention_rate_pct": 0.9323196391620748,
+              "net_loss": 426943373.21000004
+            }
+          }
+        },
+        "bp4": {
+          "0.01": {
+            "rho": 0.01,
+            "selected_gamma_b": 0.009161498956258804,
+            "nu_after_burn_in": 183338.58497944762,
+            "router": {
+              "intervention_rate_pct": 1.0706563437260235,
+              "net_loss": 121391124.74000001
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 1.1508683825068005,
+              "net_loss": 114134682.76
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 12.4,
+              "nu": 242800.6174983236,
+              "intervention_rate": 0.01042756504150101,
+              "net_loss": 124873066.82000001
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 9.700000000000001,
+              "nu": 16316.60719801545,
+              "intervention_rate": 0.02935295622050173,
+              "net_loss": 41564383.72
+            },
+            "router_gain_vs_hindsight_pct": 2.788385172776361,
+            "own_policy": {
+              "intervention_rate_pct": 0.7277208156053103,
+              "net_loss": 283372511.33
+            }
+          },
+          "0.03": {
+            "rho": 0.03,
+            "selected_gamma_b": 0.0038015033296442476,
+            "nu_after_burn_in": 26624.173444030082,
+            "router": {
+              "intervention_rate_pct": 2.7702215712259655,
+              "net_loss": 41524449.379999995
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 2.4633233358908186,
+              "net_loss": 48191023.19999999
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 9.9,
+              "nu": 19929.370438230297,
+              "intervention_rate": 0.027283718118620817,
+              "net_loss": 43227077.11
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 9.700000000000001,
+              "nu": 16316.60719801545,
+              "intervention_rate": 0.02935295622050173,
+              "net_loss": 41564383.72
+            },
+            "router_gain_vs_hindsight_pct": 3.938799113498526,
+            "own_policy": {
+              "intervention_rate_pct": 0.7277208156053103,
+              "net_loss": 283372511.33
+            }
+          },
+          "0.05": {
+            "rho": 0.05,
+            "selected_gamma_b": 0.0025854282887569167,
+            "nu_after_burn_in": 7184.456899440342,
+            "router": {
+              "intervention_rate_pct": 4.811559833530957,
+              "net_loss": 28117987.61
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 4.434911999256004,
+              "net_loss": 29757958.82
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 8.8,
+              "nu": 6633.24400627789,
+              "intervention_rate": 0.04661598195810374,
+              "net_loss": 28626993.89
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 9.700000000000001,
+              "nu": 16316.60719801545,
+              "intervention_rate": 0.02935295622050173,
+              "net_loss": 41564383.72
+            },
+            "router_gain_vs_hindsight_pct": 1.7780640257089921,
+            "own_policy": {
+              "intervention_rate_pct": 0.7277208156053103,
+              "net_loss": 283372511.33
+            }
+          }
+        }
+      },
+      "seconds": 34.74849820137024
+    },
+    "ieee_cis": {
+      "run_dir": "reports\\paper_runs\\v4_router\\ieee_cis_full",
+      "n_test": 206705,
+      "n_evaluated": 202589,
+      "exact_replay_check": {
+        "n": 206705,
+        "agreement": 1.0,
+        "n_different": 0
+      },
+      "models": {
+        "mg_ecfm": {
+          "0.01": {
+            "rho": 0.01,
+            "selected_gamma_b": 0.0074377718812490504,
+            "nu_after_burn_in": 137.64161905971412,
+            "router": {
+              "intervention_rate_pct": 1.0212795364012852,
+              "net_loss": 828077.7882000001
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 1.0385558939527813,
+              "net_loss": 822535.6009
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 5.0,
+              "nu": 147.4131591025766,
+              "intervention_rate": 0.009205830523868521,
+              "net_loss": 840116.1997
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 4.1000000000000005,
+              "nu": 59.340287597362,
+              "intervention_rate": 0.026738865387558063,
+              "net_loss": 668589.1059
+            },
+            "router_gain_vs_hindsight_pct": 1.432946002505221,
+            "own_policy": {
+              "intervention_rate_pct": 3.026324232806322,
+              "net_loss": 649938.3713
+            }
+          },
+          "0.03": {
+            "rho": 0.03,
+            "selected_gamma_b": 0.0026337286891553353,
+            "nu_after_burn_in": 53.22088453661307,
+            "router": {
+              "intervention_rate_pct": 3.0411325392790327,
+              "net_loss": 649418.3223
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 3.0771660850292957,
+              "net_loss": 643269.8205
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 4.0,
+              "nu": 53.598150033144236,
+              "intervention_rate": 0.030366900473372198,
+              "net_loss": 644476.8875000001
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 4.1000000000000005,
+              "nu": 59.340287597362,
+              "intervention_rate": 0.026738865387558063,
+              "net_loss": 668589.1059
+            },
+            "router_gain_vs_hindsight_pct": -0.7667357659897353,
+            "own_policy": {
+              "intervention_rate_pct": 3.026324232806322,
+              "net_loss": 649938.3713
+            }
+          },
+          "0.05": {
+            "rho": 0.05,
+            "selected_gamma_b": 0.001643896605582316,
+            "nu_after_burn_in": 27.452371918807366,
+            "router": {
+              "intervention_rate_pct": 5.059011101293753,
+              "net_loss": 563961.8119
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 5.117257106753081,
+              "net_loss": 557376.7348
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 3.4000000000000004,
+              "nu": 28.964100047397025,
+              "intervention_rate": 0.04950910464042964,
+              "net_loss": 562247.993
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 4.1000000000000005,
+              "nu": 59.340287597362,
+              "intervention_rate": 0.026738865387558063,
+              "net_loss": 668589.1059
+            },
+            "router_gain_vs_hindsight_pct": -0.3048154766823605,
+            "own_policy": {
+              "intervention_rate_pct": 3.026324232806322,
+              "net_loss": 649938.3713
+            }
+          }
+        },
+        "bp1": {
+          "0.01": {
+            "rho": 0.01,
+            "selected_gamma_b": 0.006687315317474938,
+            "nu_after_burn_in": 633.1178189516068,
+            "router": {
+              "intervention_rate_pct": 0.8287715522560455,
+              "net_loss": 901131.5471999999
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 0.9457571733904605,
+              "net_loss": 938185.647
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 6.6000000000000005,
+              "nu": 734.0951892419732,
+              "intervention_rate": 0.006974712348646768,
+              "net_loss": 971048.2679999999
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 5.9,
+              "nu": 364.0374678653289,
+              "intervention_rate": 0.023668609845549363,
+              "net_loss": 892933.084
+            },
+            "router_gain_vs_hindsight_pct": 7.200128263860928,
+            "own_policy": {
+              "intervention_rate_pct": 2.767178869533884,
+              "net_loss": 1350261.762
+            }
+          },
+          "0.03": {
+            "rho": 0.03,
+            "selected_gamma_b": 0.0023323865285472386,
+            "nu_after_burn_in": 337.50009298324596,
+            "router": {
+              "intervention_rate_pct": 2.4932251997887347,
+              "net_loss": 739672.4763999999
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 2.6640143344406657,
+              "net_loss": 895846.8640000001
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 5.9,
+              "nu": 364.0374678653289,
+              "intervention_rate": 0.023668609845549363,
+              "net_loss": 892933.084
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 5.9,
+              "nu": 364.0374678653289,
+              "intervention_rate": 0.023668609845549363,
+              "net_loss": 892933.084
+            },
+            "router_gain_vs_hindsight_pct": 17.163728206088074,
+            "own_policy": {
+              "intervention_rate_pct": 2.767178869533884,
+              "net_loss": 1350261.762
+            }
+          },
+          "0.05": {
+            "rho": 0.05,
+            "selected_gamma_b": 0.0014348519106867888,
+            "nu_after_burn_in": 235.45060157775896,
+            "router": {
+              "intervention_rate_pct": 4.130530285454788,
+              "net_loss": 668740.3307
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 4.543682036043418,
+              "net_loss": 961831.395
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 5.9,
+              "nu": 364.0374678653289,
+              "intervention_rate": 0.023668609845549363,
+              "net_loss": 892933.084
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 5.9,
+              "nu": 364.0374678653289,
+              "intervention_rate": 0.023668609845549363,
+              "net_loss": 892933.084
+            },
+            "router_gain_vs_hindsight_pct": 25.10745287829429,
+            "own_policy": {
+              "intervention_rate_pct": 2.767178869533884,
+              "net_loss": 1350261.762
+            }
+          }
+        },
+        "bp2": {
+          "0.01": {
+            "rho": 0.01,
+            "selected_gamma_b": 0.006781855686250802,
+            "nu_after_burn_in": 522.5886640495193,
+            "router": {
+              "intervention_rate_pct": 0.856907334554196,
+              "net_loss": 918213.2077
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 0.936872189506834,
+              "net_loss": 961573.0869999999
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 6.4,
+              "nu": 600.8450378720822,
+              "intervention_rate": 0.007305431193203975,
+              "net_loss": 1009558.557
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 5.6000000000000005,
+              "nu": 269.42640742615276,
+              "intervention_rate": 0.024280686513088075,
+              "net_loss": 814150.2069999999
+            },
+            "router_gain_vs_hindsight_pct": 9.04804864132314,
+            "own_policy": {
+              "intervention_rate_pct": 2.630942449984945,
+              "net_loss": 1287682.0359999998
+            }
+          },
+          "0.03": {
+            "rho": 0.03,
+            "selected_gamma_b": 0.0023868343518608824,
+            "nu_after_burn_in": 242.13296255995073,
+            "router": {
+              "intervention_rate_pct": 2.5667731219365315,
+              "net_loss": 750472.9564
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 2.7602683265132857,
+              "net_loss": 814432.411
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 5.6000000000000005,
+              "nu": 269.42640742615276,
+              "intervention_rate": 0.024280686513088075,
+              "net_loss": 814150.2069999999
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 5.6000000000000005,
+              "nu": 269.42640742615276,
+              "intervention_rate": 0.024280686513088075,
+              "net_loss": 814150.2069999999
+            },
+            "router_gain_vs_hindsight_pct": 7.8213147957843505,
+            "own_policy": {
+              "intervention_rate_pct": 2.630942449984945,
+              "net_loss": 1287682.0359999998
+            }
+          },
+          "0.05": {
+            "rho": 0.05,
+            "selected_gamma_b": 0.0014742903851513473,
+            "nu_after_burn_in": 157.5784237677387,
+            "router": {
+              "intervention_rate_pct": 4.2243162264486225,
+              "net_loss": 651223.5578
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 4.717432831989891,
+              "net_loss": 817747.9140999999
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 5.6000000000000005,
+              "nu": 269.42640742615276,
+              "intervention_rate": 0.024280686513088075,
+              "net_loss": 814150.2069999999
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 5.6000000000000005,
+              "nu": 269.42640742615276,
+              "intervention_rate": 0.024280686513088075,
+              "net_loss": 814150.2069999999
+            },
+            "router_gain_vs_hindsight_pct": 20.01186609045473,
+            "own_policy": {
+              "intervention_rate_pct": 2.630942449984945,
+              "net_loss": 1287682.0359999998
+            }
+          }
+        },
+        "bp3": {
+          "0.01": {
+            "rho": 0.01,
+            "selected_gamma_b": 0.006852514753650038,
+            "nu_after_burn_in": 452.7556719779969,
+            "router": {
+              "intervention_rate_pct": 0.8672731490850935,
+              "net_loss": 886266.0976
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 0.8129760253518206,
+              "net_loss": 915580.162
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 6.1000000000000005,
+              "nu": 444.85777008251716,
+              "intervention_rate": 0.008356820952766438,
+              "net_loss": 911111.162
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 5.4,
+              "nu": 220.40641620418717,
+              "intervention_rate": 0.02629955229553431,
+              "net_loss": 779114.3389999999
+            },
+            "router_gain_vs_hindsight_pct": 2.7268971598879426,
+            "own_policy": {
+              "intervention_rate_pct": 2.843688452976223,
+              "net_loss": 1336550.332
+            }
+          },
+          "0.03": {
+            "rho": 0.03,
+            "selected_gamma_b": 0.0024093555826706615,
+            "nu_after_burn_in": 211.03086546063435,
+            "router": {
+              "intervention_rate_pct": 2.5810878181934855,
+              "net_loss": 709393.2711
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 2.7938338211847635,
+              "net_loss": 779360.0889999999
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 5.5,
+              "nu": 243.69193226422038,
+              "intervention_rate": 0.02283440858091999,
+              "net_loss": 784739.656
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 5.4,
+              "nu": 220.40641620418717,
+              "intervention_rate": 0.02629955229553431,
+              "net_loss": 779114.3389999999
+            },
+            "router_gain_vs_hindsight_pct": 9.601449897926395,
+            "own_policy": {
+              "intervention_rate_pct": 2.843688452976223,
+              "net_loss": 1336550.332
+            }
+          },
+          "0.05": {
+            "rho": 0.05,
+            "selected_gamma_b": 0.0014852481388057872,
+            "nu_after_burn_in": 140.91854132711887,
+            "router": {
+              "intervention_rate_pct": 4.255413670041315,
+              "net_loss": 631307.0223000001
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 4.872920049953354,
+              "net_loss": 751299.6579999999
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 5.1000000000000005,
+              "nu": 163.02190729990184,
+              "intervention_rate": 0.03973068626628297,
+              "net_loss": 771065.409
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 5.4,
+              "nu": 220.40641620418717,
+              "intervention_rate": 0.02629955229553431,
+              "net_loss": 779114.3389999999
+            },
+            "router_gain_vs_hindsight_pct": 18.125360711130007,
+            "own_policy": {
+              "intervention_rate_pct": 2.843688452976223,
+              "net_loss": 1336550.332
+            }
+          }
+        },
+        "bp4": {
+          "0.01": {
+            "rho": 0.01,
+            "selected_gamma_b": 0.006472086985939373,
+            "nu_after_burn_in": 979.6971497535709,
+            "router": {
+              "intervention_rate_pct": 0.9344041384280488,
+              "net_loss": 940035.7620000001
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 1.0775511009975862,
+              "net_loss": 1212267.918
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 8.5,
+              "nu": 4913.768840299134,
+              "intervention_rate": 1.9744408630281013e-05,
+              "net_loss": 1157112.588
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 6.7,
+              "nu": 811.4058251675433,
+              "intervention_rate": 0.015346341607885916,
+              "net_loss": 1113030.848
+            },
+            "router_gain_vs_hindsight_pct": 18.760216443172933,
+            "own_policy": {
+              "intervention_rate_pct": 4.660667657177833,
+              "net_loss": 1852322.935
+            }
+          },
+          "0.03": {
+            "rho": 0.03,
+            "selected_gamma_b": 0.002254721551619145,
+            "nu_after_burn_in": 541.6944570541381,
+            "router": {
+              "intervention_rate_pct": 2.7602683265132857,
+              "net_loss": 782254.7143999999
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 2.597376955313467,
+              "net_loss": 1271033.317
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 6.7,
+              "nu": 811.4058251675433,
+              "intervention_rate": 0.015346341607885916,
+              "net_loss": 1113030.848
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 6.7,
+              "nu": 811.4058251675433,
+              "intervention_rate": 0.015346341607885916,
+              "net_loss": 1113030.848
+            },
+            "router_gain_vs_hindsight_pct": 29.718505483865986,
+            "own_policy": {
+              "intervention_rate_pct": 4.660667657177833,
+              "net_loss": 1852322.935
+            }
+          },
+          "0.05": {
+            "rho": 0.05,
+            "selected_gamma_b": 0.0013886973664822377,
+            "nu_after_burn_in": 376.38257514685404,
+            "router": {
+              "intervention_rate_pct": 4.599953600639719,
+              "net_loss": 713308.7466000001
+            },
+            "static_burn_in_price": {
+              "intervention_rate_pct": 4.72927947716806,
+              "net_loss": 1606418.571
+            },
+            "best_fixed_hindsight_at_router_rate": {
+              "eta": 6.7,
+              "nu": 811.4058251675433,
+              "intervention_rate": 0.015346341607885916,
+              "net_loss": 1113030.848
+            },
+            "best_fixed_hindsight_at_rho": {
+              "eta": 6.7,
+              "nu": 811.4058251675433,
+              "intervention_rate": 0.015346341607885916,
+              "net_loss": 1113030.848
+            },
+            "router_gain_vs_hindsight_pct": 35.912940069743684,
+            "own_policy": {
+              "intervention_rate_pct": 4.660667657177833,
+              "net_loss": 1852322.935
+            }
+          }
+        }
+      },
+      "seconds": 85.04870748519897
+    }
+  }
+}

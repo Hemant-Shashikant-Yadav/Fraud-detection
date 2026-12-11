@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -25,16 +26,21 @@ R = ROOT / "reports"
 P = R / "paper_runs"
 X = ROOT / "paper" / "experiments"
 sys.path.insert(0, str(X))
+# Which run set the paper reports (see paper/experiments/runs.py): v3 = earlier step-size
+# rule (the 2026-12-11 draft), v4 = Proposition-1 step-size rule (run_router_v4.sh).
+RUNSET = os.environ.setdefault("PAPER_RUNS", "v4").strip().lower()
 V3 = P / "v3_full_gpu"
-SUM = V3 / "summaries"
+HOME = V3 if RUNSET == "v3" else P / "v4_router"
+IEHOME = P / "v2" if RUNSET == "v3" else HOME
+SUM = HOME / "summaries"
 SRC = {
-    "cmp": V3 / "paysim_full" / "paper_analysis.json",
-    "drift": V3 / "paysim_full" / "drift_evaluation_results.csv",
-    "man": V3 / "paysim_full" / "drift_evaluation_manifest.json",
-    "rec": V3 / "paysim_full" / "recovery_diagnosis.json",
-    "abl": V3 / "paysim_ablation" / "ablation_study_results.csv",
-    "ie": P / "v2" / "ieee_cis_full" / "paper_analysis.json",
-    "ieman": P / "v2" / "ieee_cis_full" / "drift_evaluation_manifest.json",
+    "cmp": HOME / "paysim_full" / "paper_analysis.json",
+    "drift": HOME / "paysim_full" / "drift_evaluation_results.csv",
+    "man": HOME / "paysim_full" / "drift_evaluation_manifest.json",
+    "rec": HOME / "paysim_full" / "recovery_diagnosis.json",
+    "abl": HOME / "paysim_ablation" / "ablation_study_results.csv",
+    "ie": IEHOME / "ieee_cis_full" / "paper_analysis.json",
+    "ieman": IEHOME / "ieee_cis_full" / "drift_evaluation_manifest.json",
     "lat": X / "latency_profile_v2.json",
     "seeds": SUM / "seed_summary.json",
     "bseeds": SUM / "baseline_seed_summary_ieee_cis.json",
@@ -44,6 +50,8 @@ SRC = {
     "leak": P / "v2" / "leakage_demo.json",
     "rc": SUM / "reviewer_checks.json",
     "step": SUM / "step_size_check.json",
+    "seeds_old": V3 / "summaries" / "seed_summary.json",
+    "step_old": V3 / "summaries" / "step_size_check.json",
     "adv": R / "adversarial_robustness_results.csv",
     "hp": ROOT / "configs" / "hyperparams.json",
     "pc": ROOT / "configs" / "project_config.json",
@@ -83,6 +91,11 @@ def sgn(x: float) -> str:
     return f"{x:+.1f}".replace("-", "−")
 
 
+def fg(x: float) -> str:
+    """Step size: four decimals below 0.01, else shortest form."""
+    return f"{x:.4f}" if x < 0.01 else f"{x:g}"
+
+
 def join(items):
     items = list(items)
     if not items:
@@ -105,6 +118,10 @@ def load():
     D: dict = {}  # raw values for tables/claims
 
     def put(k, v, src):
+        if isinstance(v, str) and "–" in v and v.count("–") == 1:
+            lo, hi = v.split("–")
+            if lo == hi:            # a range whose ends coincide is one value
+                v = lo
         N[k] = (v, src)
 
     c, a, d_, ad = rel(SRC["cmp"]), rel(SRC["abl"]), rel(SRC["drift"]), rel(SRC["adv"])
@@ -246,11 +263,12 @@ def load():
     eta1 = math.log1p(nu1)
     T = sp["test"]["transactions"]
     put("rho_pct", f"{100 * rho:g}", f"{hps}: conformal_crc.budgeted_bayes.intervention_budget")
-    put("gamma_b", f"{gb:g}", f"{mn}: fit_reports.mg_ecfm.router_selection.selected_gamma_b")
+    put("gamma_b", fg(gb), f"{mn}: fit_reports.mg_ecfm.router_selection.selected_gamma_b")
     put("gamma_grid", ", ".join(f"{g:g}" for g in hp["conformal_crc"]["budgeted_bayes"]["gamma_budget_grid"]),
         f"{hps}: conformal_crc.budgeted_bayes.gamma_budget_grid")
     put("eta1", f"{eta1:.1f}", f"{mn}: log(1 + router_selection.nu_test_start)")
     put("budget_slack", f"{(emax - eta1) / (gb * T):.2f}", f"(eta_max - eta_1)/(gamma_b T): {hps} + {d_} + {mn}")
+    put("budget_bound_pct", f"{100 * (rho + (emax - eta1) / (gb * T)):.0f}", f"100 (rho + slack): {hps} + {mn}")
     D["nu_max"] = float(mg_w.budget_price_nu.max())
     D["eta_never_clipped"] = math.log1p(D["nu_max"]) < emax
     put("nu_first", f"{nu1:,.0f}", f"{mn}: router_selection.nu_test_start")
@@ -269,7 +287,7 @@ def load():
         put(f"{tag}_rt_rho_loss", mny_(H["best_fixed_at_rho"]["net_loss"]), f"{hs}: router_hindsight.best_fixed_at_rho.net_loss")
         D[f"{tag}_hindsight"] = H
     ies = json.loads(SRC["ieman"].read_text())["fit_reports"]["mg_ecfm"]["router_selection"]
-    put("ie_gamma_b", f"{ies['selected_gamma_b']:g}", f"{rel(SRC['ieman'])}: router_selection.selected_gamma_b")
+    put("ie_gamma_b", fg(ies['selected_gamma_b']), f"{rel(SRC['ieman'])}: router_selection.selected_gamma_b")
     put("nu_last", f"{float(mg_w.budget_price_nu.iloc[-1]):,.0f}", f"{d_}: budget_price_nu, window 50")
     put("theta_last", f"{float(mg_w.calibration_shift_theta.iloc[-1]):.2f}", f"{d_}: calibration_shift_theta, window 50")
     st = abl.loc["B3_static_crc"]
@@ -451,6 +469,9 @@ def load():
         put(f"rp_{tag}_cases", str(len(cases)), f"{rp}: datasets.{ds}.models x budgets")
         r3 = [RP["datasets"][ds]["models"][m]["0.03"]["router"]["intervention_rate_pct"] for m in ["mg_ecfm"] + BPS]
         put(f"rp_{tag}_rate3_range", f"{min(r3):.2f}–{max(r3):.2f}", f"{rp}: datasets.{ds}.models.*.0.03.router.intervention_rate_pct")
+        put(f"rp_{tag}_bp_rate3_range", f"{min(r3[1:]):.2f}–{max(r3[1:]):.2f}",
+            f"{rp}: datasets.{ds}.models.bp*.0.03.router.intervention_rate_pct")
+        D[f"rp_{tag}_r3"] = r3
     SW = json.loads(SRC["sweep"].read_text())
     sw = rel(SRC["sweep"])
     for tag, ds in (("ps", "paysim"), ("ie", "ieee_cis")):
@@ -460,7 +481,7 @@ def load():
                 f"{sw}: {ds}.{rh}.router_gain_vs_hindsight_pct")
     put("sw_ps_05_more", f"{-SW['paysim']['0.05']['router_gain_vs_hindsight_pct']:.1f}",
         f"{sw}: -paysim.0.05.router_gain_vs_hindsight_pct")
-    put("sw_ps_05_gamma", f"{SW['paysim']['0.05']['selected_gamma_b']:g}", f"{sw}: paysim.0.05.selected_gamma_b")
+    put("sw_ps_05_gamma", fg(SW['paysim']['0.05']['selected_gamma_b']), f"{sw}: paysim.0.05.selected_gamma_b")
     D["sweep"] = SW
     LK = json.loads(SRC["leak"].read_text())["setups"]
     lk = rel(SRC["leak"])
@@ -490,6 +511,16 @@ def load():
         put(f"rc_{tag}_rp_bp_range", f"{min(sv(b, 'rolling_price')['saving_pct'] for b in BPS):.0f}–"
             f"{max(sv(b, 'rolling_price')['saving_pct'] for b in BPS):.0f}",
             f"{rcs}: datasets.{ds}.models.bp*.0.03.router_saving_vs.rolling_price.saving_pct")
+        for k, short in (("router_no_shift", "shift"), ("rolling_price", "rp")):
+            put(f"rc_{tag}_{short}_bp_sig", join(NAME[b] for b in BPS if sv(b, k)["ci95"][0] > 0) or "none",
+                f"{rcs}: datasets.{ds}.models.bp*.0.03.router_saving_vs.{k}.ci95 lower bound > 0")
+        rr = {m: r3[m]["controllers"] for m in ["mg_ecfm"] + BPS}
+        put(f"rc_{tag}_bp_router_rate", f"{min(rr[b]['router']['intervention_rate_pct'] for b in BPS):.1f}–"
+            f"{max(rr[b]['router']['intervention_rate_pct'] for b in BPS):.1f}",
+            f"{rcs}: datasets.{ds}.models.bp*.0.03.controllers.router.intervention_rate_pct")
+        put(f"rc_{tag}_bp_rp_rate", f"{min(rr[b]['rolling_price']['intervention_rate_pct'] for b in BPS):.1f}–"
+            f"{max(rr[b]['rolling_price']['intervention_rate_pct'] for b in BPS):.1f}",
+            f"{rcs}: datasets.{ds}.models.bp*.0.03.controllers.rolling_price.intervention_rate_pct")
         ts = [sv(m, "rolling_top_score")["saving_pct"] for m in ["mg_ecfm"] + BPS]
         put(f"rc_{tag}_ts_range", f"{min(ts):.0f}–{max(ts):.0f}", f"{rcs}: datasets.{ds}.models.*.0.03.router_saving_vs.rolling_top_score")
         cr = RC[ds]["cross_detector"]["0.03"]
@@ -525,22 +556,29 @@ def load():
         put(f"rc_{tag}_cross_bp4", sgn(cr["bp4"]["saving_pct"]), f"{rcs}: datasets.{ds}.cross_detector.0.03.bp4.saving_pct")
     D["rc"] = RC
 
-    # PaySim seeds: which step size the selection rule chose, and what followed
-    from runs import part  # noqa: E402  (paper/experiments on sys.path below)
+    # step sizes chosen by the rule in every seed (both datasets)
+    from runs import part  # noqa: E402  (paper/experiments is on sys.path)
     per = S["paysim"]["per_seed"]
-    gam = {s_: json.loads((part("paysim", "mg_ecfm", int(s_)) / "drift_evaluation_manifest.json").read_text())
-           ["fit_reports"]["mg_ecfm"]["router_selection"]["selected_gamma_b"] for s_ in per}
-    small = [s_ for s_ in per if gam[s_] == min(gam.values())]
-    big = [s_ for s_ in per if gam[s_] != min(gam.values())]
-    D["ps_seed_gamma"], D["ps_seeds_per"] = gam, per
-    gs = [per[s_]["router_gain_vs_hindsight_pct"] for s_ in small]
-    gb_ = [per[s_]["router_gain_vs_hindsight_pct"] for s_ in big]
-    put("ps_seed_small_list", join(small), f"{ss} + paysim seed manifests: router_selection.selected_gamma_b")
-    put("ps_seed_big_list", join(big), f"{ss} + paysim seed manifests: router_selection.selected_gamma_b")
-    put("ps_seed_small_gamma", f"{min(gam.values()):g}", "paysim seed manifests: router_selection.selected_gamma_b")
-    put("ps_seed_big_gamma", f"{max(gam.values()):g}", "paysim seed manifests: router_selection.selected_gamma_b")
-    put("ps_seed_small_gain", f"{sgn(min(gs))} to {sgn(max(gs))}", f"{ss}: datasets.paysim.per_seed.*.router_gain_vs_hindsight_pct")
-    put("ps_seed_big_more", f"{-max(gb_):.0f}–{-min(gb_):.0f}", f"{ss}: -datasets.paysim.per_seed.*.router_gain_vs_hindsight_pct")
+    gam = {ds: {s_: json.loads((part(ds, "mg_ecfm", int(s_)) / "drift_evaluation_manifest.json").read_text())
+                ["fit_reports"]["mg_ecfm"]["router_selection"]["selected_gamma_b"] for s_ in S[ds]["per_seed"]}
+           for ds in ("paysim", "ieee_cis")}
+    D["seed_gamma"], D["ps_seeds_per"] = gam, per
+    for tag, ds in (("ps", "paysim"), ("ie", "ieee_cis")):
+        put(f"{tag}_seed_gamma_range", f"{fg(min(gam[ds].values()))}–{fg(max(gam[ds].values()))}",
+            f"{ds} seed manifests: fit_reports.mg_ecfm.router_selection.selected_gamma_b")
+    # the earlier step-size rule (closest operating rate), from the run set v3
+    SO = json.loads(SRC["seeds_old"].read_text())["datasets"]["paysim"]["per_seed"]
+    so = rel(SRC["seeds_old"])
+    bad = {s_: v for s_, v in SO.items() if v["router_gain_vs_hindsight_pct"] < -10}
+    D["old_bad"] = bad
+    put("old_ps_bad_n", str(len(bad)), f"{so}: per_seed with router_gain_vs_hindsight_pct < -10")
+    put("old_ps_bad_more", f"{-max(v['router_gain_vs_hindsight_pct'] for v in bad.values()):.0f}–"
+        f"{-min(v['router_gain_vs_hindsight_pct'] for v in bad.values()):.0f}",
+        f"{so}: -per_seed.*.router_gain_vs_hindsight_pct (those seeds)")
+    ZO = json.loads(SRC["step_old"].read_text())["datasets"]
+    D["step_old"] = ZO
+    put("old_sz_ps_wins", str(ZO["paysim"]["summary"]["selected"]["cases_beating_hindsight"]),
+        f"{rel(SRC['step_old'])}: datasets.paysim.summary.selected.cases_beating_hindsight")
     ZZ = json.loads(SRC["step"].read_text())["datasets"]
     zs = rel(SRC["step"])
     for tag, ds in (("ps", "paysim"), ("ie", "ieee_cis")):
@@ -600,8 +638,8 @@ def check_claims(N, D):
     assert D["cc_sig"] == {"0.01": BPS, "0.02": BPS[:3], "0.03": BPS[:3], "0.05": BPS[:3]}, D["cc_sig"]
     assert float(N["ps_rt_int"][0]) > float(N["rho_pct"][0]), "PaySim router no longer over budget"
     assert D["ie_hindsight"]["router_intervention_rate"] <= 0.0305, "IEEE-CIS router no longer within budget"
-    for t in ("ps", "ie"):
-        assert D[f"{t}_hindsight"]["regret_vs_best_fixed_at_router_rate_pct"] < 0, f"{t}: router no longer beats best fixed price"
+    assert abs(D["ps_hindsight"]["regret_vs_best_fixed_at_router_rate_pct"]) < 1, "PaySim: router no longer level with hindsight"
+    assert D["ie_hindsight"]["regret_vs_best_fixed_at_router_rate_pct"] < 0, "IEEE-CIS: router no longer beats best fixed price"
     assert D["ps_hindsight"]["best_fixed_at_rho"]["net_loss"] > D["ps_hindsight"]["router_net_loss"]
     assert abs(D["ps_hindsight"]["router_net_loss"] - D["abl"].loc["B4_full_mg_ecfm"].net_monetary_loss) < 1,         "ablation B4 != main run router"
     assert D["eta_never_clipped"], "eta reached eta_max: C+ term is not zero"
@@ -633,10 +671,11 @@ def check_claims(N, D):
     assert all(v == 5 for v in ie_s["seeds_lowest_loss_at_cap"].values()), "IEEE-CIS: not lowest at every cap in every seed"
     assert ps_s["seeds_lowest_loss_at_cap"]["0.01"] == 5
     assert all(ps_s["seeds_lowest_loss_at_cap"][c] < 5 for c in ("0.02", "0.03", "0.05"))
-    g = D["ps_seed_gamma"]
-    assert len(set(g.values())) == 2, "PaySim seeds: selection no longer splits in two step sizes"
-    for s_, v in D["ps_seeds_per"].items():
-        assert (v["router_gain_vs_hindsight_pct"] > 0) == (g[s_] == min(g.values())), f"PaySim seed {s_}: gain sign vs step"
+    for ds, g in D["seed_gamma"].items():
+        assert max(g.values()) / min(g.values()) < 1.05, f"{ds}: step size varies across seeds"
+    assert all(abs(v["router_gain_vs_hindsight_pct"]) < 5 for v in D["ps_seeds_per"].values()), "PaySim seed far from hindsight"
+    assert ps_s["router_gain_vs_hindsight_pct"]["min"] < 0 < ps_s["router_gain_vs_hindsight_pct"]["max"]
+    assert len(D["old_bad"]) == 3, "earlier rule: number of failed seeds changed"
     assert ie_s["router_gain_vs_hindsight_pct"]["min"] < 0 < ie_s["router_gain_vs_hindsight_pct"]["max"]
     assert set(ie_s["pr_auc_rank_of_5"]) == {4} and set(ps_s["pr_auc_rank_of_5"]) == {1, 2}
     assert all(r["pairwise_win_share"] == 1.0 and r["mg_worst_below_every_baseline_best"]
@@ -646,25 +685,31 @@ def check_claims(N, D):
     assert D["rp_exact_ok"], "router replay does not reproduce the logged actions"
     sw = D["sweep"]
     assert abs(sw["ieee_cis"]["0.01"]["router_rate_pct"] - 1) < 0.05 and abs(sw["ieee_cis"]["0.05"]["router_rate_pct"] - 5) < 0.05
-    assert sw["paysim"]["0.01"]["router_rate_pct"] > 1 and sw["paysim"]["0.05"]["router_rate_pct"] < 5
-    assert all(sw["paysim"][r]["router_gain_vs_hindsight_pct"] > 0 for r in ("0.01", "0.03", "0.05"))
+    assert abs(sw["paysim"]["0.01"]["router_rate_pct"] - 1) < 0.2 and abs(sw["paysim"]["0.05"]["router_rate_pct"] - 5) < 0.2
+    assert sw["paysim"]["0.01"]["router_gain_vs_hindsight_pct"] > 0 > sw["paysim"]["0.05"]["router_gain_vs_hindsight_pct"]
     # reviewer checks
     RC = D["rc"]
     ie3 = {m: RC["ieee_cis"]["models"][m]["0.03"]["router_saving_vs"] for m in ["mg_ecfm"] + BPS}
-    assert all(ie3[b]["router_no_shift"]["ci95"][0] > 0 for b in BPS), "shift no longer helps every baseline"
+    assert sum(ie3[b]["router_no_shift"]["ci95"][0] > 0 for b in BPS) >= 3, "shift helps fewer than 3 baselines"
+    assert all(ie3[b]["router_no_shift"]["saving_pct"] > 0 for b in BPS)
     assert abs(ie3["mg_ecfm"]["router_no_shift"]["saving_pct"]) < 1, "shift now matters for MG-ECFM"
     assert ie3["mg_ecfm"]["rolling_price"]["ci95"][0] < 0 < ie3["mg_ecfm"]["rolling_price"]["ci95"][1], "rolling price no longer equal"
     assert all(ie3[m]["rolling_top_score"]["ci95"][0] > 0 for m in ie3), "router no longer beats top-score rule"
-    assert all(ie3[b]["rolling_price"]["ci95"][0] > 0 for b in BPS)
-    assert ie3["mg_ecfm"]["hindsight_fixed_price"]["ci95"][0] > 0
+    assert all(ie3[b]["rolling_price"]["saving_pct"] > 0 for b in BPS)
+    assert all(RC["ieee_cis"]["models"][b]["0.03"]["controllers"]["router"]["intervention_rate_pct"]
+               < RC["ieee_cis"]["models"][b]["0.03"]["controllers"]["rolling_price"]["intervention_rate_pct"] for b in BPS)
+    assert ie3["mg_ecfm"]["hindsight_fixed_price"]["ci95"][0] < 0 < ie3["mg_ecfm"]["hindsight_fixed_price"]["ci95"][1]
+    assert all(RC["ieee_cis"]["cross_detector"]["0.03"][b]["ci95"][0] > 0 for b in BPS)
+    for t in ("ps", "ie"):
+        assert max(D[f"rp_{t}_r3"][1:]) < 3.0 <= D[f"rp_{t}_r3"][0] + 0.2, f"{t}: baseline routers no longer under-spend"
     assert any(g <= 0 for g in D["ie_calgap"].values()), "recalibrated baselines never beat MG-ECFM"
     assert all(abs(g) < 3 for g in D["ie_calgap"].values())
     assert all(RC["paysim"]["cross_detector"]["0.03"][b]["ci95"][0] > 0 for b in BPS[:3])
     assert RC["paysim"]["cross_detector"]["0.03"]["bp4"]["ci95"][0] < 0 < RC["paysim"]["cross_detector"]["0.03"]["bp4"]["ci95"][1]
-    Z = D["step"]
-    assert Z["paysim"]["selected_counts"]["0.03"] == Z["paysim"]["summary"]["selected"]["cases"]
-    assert Z["paysim"]["summary"]["selected"]["cases_beating_hindsight"] == 0
-    assert Z["paysim"]["summary"]["fixed_0.003"]["cases_beating_hindsight"] == Z["paysim"]["summary"]["fixed_0.003"]["cases"]
+    Z, ZO = D["step"], D["step_old"]
+    assert ZO["paysim"]["selected_counts"]["0.03"] == ZO["paysim"]["summary"]["selected"]["cases"]
+    assert ZO["paysim"]["summary"]["selected"]["cases_beating_hindsight"] == 0
+    assert Z["paysim"]["summary"]["selected"]["cases_beating_hindsight"] > Z["paysim"]["summary"]["selected"]["cases"] // 2
     pp = D["bsp"]["per_seed"]
     for cap in CAPS:
         assert all(m["cap_loss"][cap] < b["cap_loss"][cap] for bb in BPS[:3] for m in pp["mg_ecfm"].values()

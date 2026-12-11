@@ -6,18 +6,18 @@ Settings in Table II (hyperparameters) are copied from `configs/hyperparams.json
 
 | Key | Value in paper | Source file: field |
 |:---|:---|:---|
-| `ab_b1_int` | 0.7 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B1_xgboost_only.intervention_rate |
-| `ab_b1_loss` | 216.47 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B1_xgboost_only.net_monetary_loss |
-| `ab_b1_pr_auc` | 0.670 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B1_xgboost_only.pr_auc |
-| `ab_b2_int` | 99.94 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B2_graph_gate_off.intervention_rate |
-| `ab_b2_loss` | 203.09 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B2_graph_gate_off.net_monetary_loss |
-| `ab_b2_prec` | 0.11 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B2_graph_gate_off.kb_active_mean_precision |
-| `ab_b2_rules` | 200 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B2_graph_gate_off.kb_rules_ever_admitted |
-| `ab_b3s_int` | 4.1 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B3_static_crc.intervention_rate |
-| `ab_b3s_loss` | 32.24 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B3_static_crc.net_monetary_loss |
-| `ab_b4_int` | 3.1 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.intervention_rate |
-| `ab_b4_loss` | 43.03 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.net_monetary_loss |
-| `ab_b4_pr_auc` | 0.669 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.pr_auc |
+| `ab_b1_int` | 0.7 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B1_xgboost_only.intervention_rate |
+| `ab_b1_loss` | 216.47 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B1_xgboost_only.net_monetary_loss |
+| `ab_b1_pr_auc` | 0.670 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B1_xgboost_only.pr_auc |
+| `ab_b2_int` | 99.94 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B2_graph_gate_off.intervention_rate |
+| `ab_b2_loss` | 208.84 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B2_graph_gate_off.net_monetary_loss |
+| `ab_b2_prec` | 0.11 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B2_graph_gate_off.kb_active_mean_precision |
+| `ab_b2_rules` | 200 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B2_graph_gate_off.kb_rules_ever_admitted |
+| `ab_b3s_int` | 4.1 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B3_static_crc.intervention_rate |
+| `ab_b3s_loss` | 32.24 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B3_static_crc.net_monetary_loss |
+| `ab_b4_int` | 3.1 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.intervention_rate |
+| `ab_b4_loss` | 44.01 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.net_monetary_loss |
+| `ab_b4_pr_auc` | 0.669 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.pr_auc |
 | `adv_candidates` | 200 | reports/adversarial_robustness_results.csv: n_candidates |
 | `adv_cycles` | 40 | reports/adversarial_robustness_results.csv: n_cycles |
 | `adv_far_max` | 1.6 | reports/adversarial_robustness_results.csv: mg_ecfm_gate.false_admission_rate (max) |
@@ -31,56 +31,58 @@ Settings in Table II (hyperparameters) are copied from `configs/hyperparams.json
 | `adv_ville_horizon` | 2,000 | reports/adversarial_robustness_results.csv: ville_horizon |
 | `adv_ville_mc_range` | 0.0349–0.0404 | reports/adversarial_robustness_results.csv: ville_mc_rate |
 | `beta` | 0.1 | configs/project_config.json: costs.beta_bypass |
-| `bs_bp_gain_range` | 15–32 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_ieee_cis.json: summary.bp*.router_gain_vs_hindsight_pct.mean |
-| `bs_cap3_gap` | 20 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_ieee_cis.json: summary.cap_loss.0.03.mean, MG-ECFM vs bp3 |
-| `bs_cap_gap_range` | 9–30 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_ieee_cis.json: summary.*.cap_loss.*.mean, MG-ECFM vs closest baseline |
-| `bs_close` | BP3 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_ieee_cis.json: mg_lowest_at_cap.0.03.closest_baseline_by_mean |
-| `bs_pairs` | 60 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_ieee_cis.json: mg_lowest_at_cap.*.pairs |
-| `bs_pairs_per_bp` | 20 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_ieee_cis.json: mg_seeds x bp_seeds |
-| `bs_rate_range` | 2.96–3.01 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_ieee_cis.json: summary.*.router_rate_pct.mean |
-| `bs_router_gap` | 2.1 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_ieee_cis.json: summary.*.router_loss.mean, MG-ECFM vs bp3 |
-| `bs_router_overlap` | 0.1 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_ieee_cis.json: per_seed router_loss, (min bp3 - max MG-ECFM) / min bp3 |
-| `bsp_bp123_gap` | 13–40 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_paysim.json: summary.*.cap_loss.*.mean, MG-ECFM vs best of BP1-BP3 |
-| `bsp_bp4_pairs` | 15 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_paysim.json: MG-ECFM seeds x BP4 seeds |
-| `bsp_bp4_wins` | 12, 3, 8 and 7 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_paysim.json: per_seed cap_loss, MG-ECFM < BP4 pairs at 1, 2, 3, 5 % |
-| `bsp_pairs_bp123` | 35 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_paysim.json: per_seed, MG-ECFM seeds x BP1-BP3 seeds |
-| `bsp_pr_bp4` | 0.666 | reports/paper_runs/v3_full_gpu/summaries/baseline_seed_summary_paysim.json: summary.bp4.pr_auc.mean |
-| `budget_slack` | 0.12 | (eta_max - eta_1)/(gamma_b T): configs/hyperparams.json + reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_results.csv + reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_manifest.json |
+| `bs_bp_gain_range` | 8–30 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_ieee_cis.json: summary.bp*.router_gain_vs_hindsight_pct.mean |
+| `bs_cap3_gap` | 20 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_ieee_cis.json: summary.cap_loss.0.03.mean, MG-ECFM vs bp3 |
+| `bs_cap_gap_range` | 9–30 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_ieee_cis.json: summary.*.cap_loss.*.mean, MG-ECFM vs closest baseline |
+| `bs_close` | BP3 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_ieee_cis.json: mg_lowest_at_cap.0.03.closest_baseline_by_mean |
+| `bs_pairs` | 60 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_ieee_cis.json: mg_lowest_at_cap.*.pairs |
+| `bs_pairs_per_bp` | 20 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_ieee_cis.json: mg_seeds x bp_seeds |
+| `bs_rate_range` | 2.47–3.04 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_ieee_cis.json: summary.*.router_rate_pct.mean |
+| `bs_router_gap` | 9.9 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_ieee_cis.json: summary.*.router_loss.mean, MG-ECFM vs bp3 |
+| `bs_router_overlap` | 7.9 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_ieee_cis.json: per_seed router_loss, (min bp3 - max MG-ECFM) / min bp3 |
+| `bsp_bp123_gap` | 13–40 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_paysim.json: summary.*.cap_loss.*.mean, MG-ECFM vs best of BP1-BP3 |
+| `bsp_bp4_pairs` | 15 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_paysim.json: MG-ECFM seeds x BP4 seeds |
+| `bsp_bp4_wins` | 12, 3, 8 and 7 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_paysim.json: per_seed cap_loss, MG-ECFM < BP4 pairs at 1, 2, 3, 5 % |
+| `bsp_pairs_bp123` | 35 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_paysim.json: per_seed, MG-ECFM seeds x BP1-BP3 seeds |
+| `bsp_pr_bp4` | 0.666 | reports/paper_runs/v4_router/summaries/baseline_seed_summary_paysim.json: summary.bp4.pr_auc.mean |
+| `budget_bound_pct` | 6 | 100 (rho + slack): configs/hyperparams.json + reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json |
+| `budget_slack` | 0.03 | (eta_max - eta_1)/(gamma_b T): configs/hyperparams.json + reports/paper_runs/v4_router/paysim_full/drift_evaluation_results.csv + reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json |
 | `c_block` | 150 | configs/project_config.json: costs.c_block_churn |
 | `c_hold` | 25 | configs/project_config.json: costs.c_hold |
 | `c_step` | 5 | configs/project_config.json: costs.c_step |
-| `eta1` | 9.4 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_manifest.json: log(1 + router_selection.nu_test_start) |
-| `gamma_b` | 0.001 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_manifest.json: fit_reports.mg_ecfm.router_selection.selected_gamma_b |
+| `eta1` | 9.4 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json: log(1 + router_selection.nu_test_start) |
+| `gamma_b` | 0.0040 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json: fit_reports.mg_ecfm.router_selection.selected_gamma_b |
 | `gamma_grid` | 0.001, 0.003, 0.01, 0.03 | configs/hyperparams.json: conformal_crc.budgeted_bayes.gamma_budget_grid |
-| `ie_approve_all` | 1191 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.mg_ecfm.approve_all_loss (thousand USD) |
-| `ie_best_bp` | BP2 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: argmax models.bp*.pr_auc |
-| `ie_boot_best` | -0.052 [-0.066, -0.038] | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.bp2.boot_pr_auc_vs_ours |
-| `ie_boot_bp4` | +0.068 [+0.048, +0.088] | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.bp4.boot_pr_auc_vs_ours |
-| `ie_bp123_pr_range` | 0.392–0.404 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.bp1-bp3.pr_auc |
-| `ie_bp_brier_range` | 0.12–0.61 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.bp*.brier |
-| `ie_cc1_bp_range` | 911–1187 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.bp*.cost_curve.0.01.net_loss (thousand USD) |
-| `ie_cc1_mg` | 852 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.mg_ecfm.cost_curve.0.01.net_loss (thousand USD) |
-| `ie_cc5_bp_range` | 767–1134 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.bp*.cost_curve.0.05.net_loss (thousand USD) |
-| `ie_cc5_mg` | 577 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.mg_ecfm.cost_curve.0.05.net_loss (thousand USD) |
-| `ie_cc_saving_pct_range` | 6–49 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: cost_curve_bootstrap.*.*.saving_pct_of_other |
-| `ie_fraud_rate` | 3.6 | reports/paper_runs/v2/ieee_cis_full/drift_evaluation_manifest.json: test frauds / transactions |
-| `ie_gamma_b` | 0.01 | reports/paper_runs/v2/ieee_cis_full/drift_evaluation_manifest.json: router_selection.selected_gamma_b |
-| `ie_mg_ecfm_brier` | 0.028 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.mg_ecfm.brier |
-| `ie_mg_ecfm_pr_auc` | 0.353 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.mg_ecfm.pr_auc |
-| `ie_n_features` | 107 | reports/paper_runs/v2/ieee_cis_full/drift_evaluation_manifest.json: splits.n_features |
-| `ie_n_fraud` | 7,537 | reports/paper_runs/v2/ieee_cis_full/drift_evaluation_manifest.json: splits.test.frauds |
-| `ie_n_rows` | 590,540 | reports/paper_runs/v2/ieee_cis_full/drift_evaluation_manifest.json: sum of splits.*.transactions |
-| `ie_n_test` | 206,705 | reports/paper_runs/v2/ieee_cis_full/drift_evaluation_manifest.json: splits.test.transactions |
-| `ie_n_train` | 265,673 | reports/paper_runs/v2/ieee_cis_full/drift_evaluation_manifest.json: splits.train.transactions |
-| `ie_roc_range` | 0.84–0.85 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: models.*.roc_auc |
-| `ie_rt_fix_loss` | 684 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: router_hindsight.best_fixed_at_router_rate.net_loss |
-| `ie_rt_gain_pct` | 2.5 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: -router_hindsight.regret_vs_best_fixed_at_router_rate_pct |
-| `ie_rt_int` | 3.02 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: router_hindsight.router_intervention_rate |
-| `ie_rt_loss` | 667 | reports/paper_runs/v2/ieee_cis_full/paper_analysis.json: router_hindsight.router_net_loss |
-| `ie_seed_gain` | +0.7 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json: datasets.ieee_cis.summary.router_gain_vs_hindsight_pct.mean |
-| `ie_seed_gain_range` | −0.4 to +2.5 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json: datasets.ieee_cis.summary.router_gain_vs_hindsight_pct.min/max |
-| `ie_seed_pr` | 0.357 ± 0.008 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json: datasets.ieee_cis.summary.pr_auc |
-| `ie_seed_rate_range` | 3.01–3.02 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json: datasets.ieee_cis.summary.router_rate_pct.min/max |
+| `ie_approve_all` | 1191 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.mg_ecfm.approve_all_loss (thousand USD) |
+| `ie_best_bp` | BP2 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: argmax models.bp*.pr_auc |
+| `ie_boot_best` | -0.052 [-0.066, -0.038] | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.bp2.boot_pr_auc_vs_ours |
+| `ie_boot_bp4` | +0.068 [+0.048, +0.088] | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.bp4.boot_pr_auc_vs_ours |
+| `ie_bp123_pr_range` | 0.392–0.404 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.bp1-bp3.pr_auc |
+| `ie_bp_brier_range` | 0.12–0.61 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.bp*.brier |
+| `ie_cc1_bp_range` | 911–1187 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.bp*.cost_curve.0.01.net_loss (thousand USD) |
+| `ie_cc1_mg` | 852 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.mg_ecfm.cost_curve.0.01.net_loss (thousand USD) |
+| `ie_cc5_bp_range` | 767–1134 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.bp*.cost_curve.0.05.net_loss (thousand USD) |
+| `ie_cc5_mg` | 577 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.mg_ecfm.cost_curve.0.05.net_loss (thousand USD) |
+| `ie_cc_saving_pct_range` | 6–49 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: cost_curve_bootstrap.*.*.saving_pct_of_other |
+| `ie_fraud_rate` | 3.6 | reports/paper_runs/v4_router/ieee_cis_full/drift_evaluation_manifest.json: test frauds / transactions |
+| `ie_gamma_b` | 0.0026 | reports/paper_runs/v4_router/ieee_cis_full/drift_evaluation_manifest.json: router_selection.selected_gamma_b |
+| `ie_mg_ecfm_brier` | 0.028 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.mg_ecfm.brier |
+| `ie_mg_ecfm_pr_auc` | 0.353 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.mg_ecfm.pr_auc |
+| `ie_n_features` | 107 | reports/paper_runs/v4_router/ieee_cis_full/drift_evaluation_manifest.json: splits.n_features |
+| `ie_n_fraud` | 7,537 | reports/paper_runs/v4_router/ieee_cis_full/drift_evaluation_manifest.json: splits.test.frauds |
+| `ie_n_rows` | 590,540 | reports/paper_runs/v4_router/ieee_cis_full/drift_evaluation_manifest.json: sum of splits.*.transactions |
+| `ie_n_test` | 206,705 | reports/paper_runs/v4_router/ieee_cis_full/drift_evaluation_manifest.json: splits.test.transactions |
+| `ie_n_train` | 265,673 | reports/paper_runs/v4_router/ieee_cis_full/drift_evaluation_manifest.json: splits.train.transactions |
+| `ie_roc_range` | 0.84–0.85 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: models.*.roc_auc |
+| `ie_rt_fix_loss` | 684 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: router_hindsight.best_fixed_at_router_rate.net_loss |
+| `ie_rt_gain_pct` | 2.8 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: -router_hindsight.regret_vs_best_fixed_at_router_rate_pct |
+| `ie_rt_int` | 3.02 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: router_hindsight.router_intervention_rate |
+| `ie_rt_loss` | 665 | reports/paper_runs/v4_router/ieee_cis_full/paper_analysis.json: router_hindsight.router_net_loss |
+| `ie_seed_gain` | +0.9 | reports/paper_runs/v4_router/summaries/seed_summary.json: datasets.ieee_cis.summary.router_gain_vs_hindsight_pct.mean |
+| `ie_seed_gain_range` | −1.0 to +2.8 | reports/paper_runs/v4_router/summaries/seed_summary.json: datasets.ieee_cis.summary.router_gain_vs_hindsight_pct.min/max |
+| `ie_seed_gamma_range` | 0.0026 | ieee_cis seed manifests: fit_reports.mg_ecfm.router_selection.selected_gamma_b |
+| `ie_seed_pr` | 0.357 ± 0.008 | reports/paper_runs/v4_router/summaries/seed_summary.json: datasets.ieee_cis.summary.pr_auc |
+| `ie_seed_rate_range` | 3.02–3.03 | reports/paper_runs/v4_router/summaries/seed_summary.json: datasets.ieee_cis.summary.router_rate_pct.min/max |
 | `lat_authorisation_p50` | 2.6 | paper/experiments/latency_profile_v2.json: authorisation_ms.p50 |
 | `lat_authorisation_p99` | 5.5 | paper/experiments/latency_profile_v2.json: authorisation_ms.p99 |
 | `lat_cpu` | AMD Ryzen 5 5600H | paper/experiments/latency_profile_v2.json: hardware.cpu |
@@ -100,114 +102,108 @@ Settings in Table II (hyperparameters) are copied from `configs/hyperparams.json
 | `lk_tw_pr` | 0.98 | reports/paper_runs/v2/leakage_demo.json: setups.time_split_with_balances.pr_auc |
 | `lk_tw_roc` | 0.9996 | reports/paper_runs/v2/leakage_demo.json: setups.time_split_with_balances.roc_auc |
 | `max_adm` | 2 | configs/hyperparams.json: martingale_eprocess.max_admissions_per_rule |
-| `nu_first` | 11,593 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_manifest.json: router_selection.nu_test_start |
+| `nu_first` | 11,593 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json: router_selection.nu_test_start |
+| `old_ps_bad_more` | 66–77 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json: -per_seed.*.router_gain_vs_hindsight_pct (those seeds) |
+| `old_ps_bad_n` | 3 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json: per_seed with router_gain_vs_hindsight_pct < -10 |
+| `old_sz_ps_wins` | 0 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.paysim.summary.selected.cases_beating_hindsight |
 | `p0` | 0.5 | configs/hyperparams.json: martingale_eprocess.admission.p0 |
-| `ps_boot_bp4` | +0.004 [-0.033, +0.032] | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.bp4.boot_pr_auc_vs_ours |
-| `ps_bp4_brier` | 0.0075 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.bp4.brier (pooled) |
-| `ps_bp4_fewer_tp` | 78 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.mg_ecfm.tp - models.bp4.tp |
-| `ps_bp4_pr_auc` | 0.665 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.bp4.pr_auc |
-| `ps_bp4_precision` | 0.863 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.bp4.precision |
-| `ps_bp_own_int_range` | 0.7–1.0 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_results.csv: bp* intervention_rate weighted by n_transactions |
-| `ps_bp_own_range` | 209.0–457.3 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.bp*.binary_net_loss |
-| `ps_cc1_bp4_p` | 0.004 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: cost_curve_bootstrap.0.01.bp4.p_one_sided |
-| `ps_cc1_bp4_pct` | 6.3 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: cost_curve_bootstrap.0.01.bp4.saving_pct_of_other |
-| `ps_cc1_bp_legit_range` | 0.38–0.44 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: BP1-BP4 cost_curve.0.01.legit_intervention_pct |
-| `ps_cc1_mg` | 135.00 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.mg_ecfm.cost_curve.0.01.net_loss |
-| `ps_cc1_mg_legit` | 0.35 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.mg_ecfm.cost_curve.0.01.legit_intervention_pct |
-| `ps_cc1_mg_stopped` | 93.7 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.mg_ecfm.cost_curve.0.01.fraud_value_stopped_pct |
-| `ps_cc1_range` | 144.05–161.80 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: BP1-BP4 cost_curve.0.01.net_loss |
-| `ps_cc_bp123_pct_range` | 12–48 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: cost_curve_bootstrap.*.bp1-bp3.saving_pct_of_other |
-| `ps_cc_bp4_low_caps` | 2 % and 5 % | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: argmin over models of cost_curve.*.net_loss |
-| `ps_cc_bp4_pct_range` | −5.3 to +6.3 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: cost_curve_bootstrap.*.bp4.saving_pct_of_other |
-| `ps_cc_mg_low_caps` | 1 % and 3 % | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: argmin over models of cost_curve.*.net_loss |
-| `ps_cc_sig_against` | BP1, BP2 and BP3 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: baselines with ci95 lower bound > 0 at every cap in ps_cc_sig_caps |
-| `ps_fraud_rate` | 1.40 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_manifest.json: test frauds / transactions |
-| `ps_mcn_bp4_p` | 0.13 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.bp4.mcnemar_vs_ours (exact binomial, Holm) |
-| `ps_mcn_sentence` | that MG-ECFM makes significantly fewer errors than BP2 and BP3 (Holm *p* < 0.001) but not than BP1 and BP4 (Holm *p* = 0.06, 0.13) | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.*.mcnemar_vs_ours discordant counts -> exact binomial test, Holm over BP1-BP4 |
-| `ps_mg_brier` | 0.0079 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.mg_ecfm.brier (pooled) |
-| `ps_mg_f1` | 0.606 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.mg_ecfm.f1 |
-| `ps_mg_pr_auc` | 0.669 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.mg_ecfm.pr_auc |
-| `ps_mg_precision` | 0.767 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: models.mg_ecfm.precision |
-| `ps_n_fraud` | 1,252 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_manifest.json: splits.test.frauds |
-| `ps_n_rows` | 6,362,620 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_manifest.json: sum of splits.*.transactions (full log, no sampling) |
-| `ps_n_test` | 89,466 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_manifest.json: splits.test.transactions |
-| `ps_n_train` | 6,082,007 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_manifest.json: splits.train.transactions |
-| `ps_op_fraud_rate` | 0.83 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_manifest.json: operating frauds / transactions |
-| `ps_router_hb` | 98.0 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.prevented_loss_ratio_pct (recovered = 0) |
-| `ps_router_int` | 3.1 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.intervention_rate |
-| `ps_router_legit` | 2.1 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_results.csv: mg_ecfm legit_intervention_rate weighted by genuine count per window |
-| `ps_router_loss` | 43.03 | reports/paper_runs/v3_full_gpu/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.net_monetary_loss |
-| `ps_rt_fix_int` | 3.02 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: router_hindsight.best_fixed_at_router_rate.intervention_rate |
-| `ps_rt_fix_loss` | 43.97 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: router_hindsight.best_fixed_at_router_rate.net_loss |
-| `ps_rt_gain_pct` | 2.1 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: -router_hindsight.regret_vs_best_fixed_at_router_rate_pct |
-| `ps_rt_int` | 3.08 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: router_hindsight.router_intervention_rate |
-| `ps_rt_rho_loss` | 44.66 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: router_hindsight.best_fixed_at_rho.net_loss |
-| `ps_seed_big_gamma` | 0.03 | paysim seed manifests: router_selection.selected_gamma_b |
-| `ps_seed_big_list` | 1, 2 and 3 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json + paysim seed manifests: router_selection.selected_gamma_b |
-| `ps_seed_big_more` | 66–77 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json: -datasets.paysim.per_seed.*.router_gain_vs_hindsight_pct |
-| `ps_seed_pr` | 0.664 ± 0.007 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json: datasets.paysim.summary.pr_auc |
-| `ps_seed_rate_range` | 3.04–3.17 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json: datasets.paysim.summary.router_rate_pct.min/max |
-| `ps_seed_small_gain` | +1.1 to +2.1 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json: datasets.paysim.per_seed.*.router_gain_vs_hindsight_pct |
-| `ps_seed_small_gamma` | 0.001 | paysim seed manifests: router_selection.selected_gamma_b |
-| `ps_seed_small_list` | 42 and 4 | reports/paper_runs/v3_full_gpu/summaries/seed_summary.json + paysim seed manifests: router_selection.selected_gamma_b |
-| `ps_small_windows` | 4 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_results.csv: windows with n_transactions <= 4 |
-| `ps_wil_f1_sig_list` | BP1, BP3 and BP4 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: wilcoxon_one_sided.f1, Holm over BP1-BP4 |
-| `ps_wil_pr_bp4_wl` | 13 and 19 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: wilcoxon_one_sided.pr_auc.bp4.windows_won / windows_lost |
-| `ps_wil_pr_sig_list` | BP1 and BP3 | reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: wilcoxon_one_sided.pr_auc.*.p_raw, Holm over BP1-BP4 |
-| `ps_win_max` | 8,040 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_results.csv: max n_transactions |
-| `ps_win_min` | 2 | reports/paper_runs/v3_full_gpu/paysim_full/drift_evaluation_results.csv: min n_transactions |
+| `ps_boot_bp4` | +0.004 [-0.033, +0.032] | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.bp4.boot_pr_auc_vs_ours |
+| `ps_bp4_brier` | 0.0075 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.bp4.brier (pooled) |
+| `ps_bp4_fewer_tp` | 78 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.mg_ecfm.tp - models.bp4.tp |
+| `ps_bp4_pr_auc` | 0.665 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.bp4.pr_auc |
+| `ps_bp4_precision` | 0.863 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.bp4.precision |
+| `ps_bp_own_int_range` | 0.7–1.0 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_results.csv: bp* intervention_rate weighted by n_transactions |
+| `ps_bp_own_range` | 209.0–457.3 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.bp*.binary_net_loss |
+| `ps_cc1_bp4_p` | 0.004 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: cost_curve_bootstrap.0.01.bp4.p_one_sided |
+| `ps_cc1_bp4_pct` | 6.3 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: cost_curve_bootstrap.0.01.bp4.saving_pct_of_other |
+| `ps_cc1_bp_legit_range` | 0.38–0.44 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: BP1-BP4 cost_curve.0.01.legit_intervention_pct |
+| `ps_cc1_mg` | 135.00 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.mg_ecfm.cost_curve.0.01.net_loss |
+| `ps_cc1_mg_legit` | 0.35 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.mg_ecfm.cost_curve.0.01.legit_intervention_pct |
+| `ps_cc1_mg_stopped` | 93.7 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.mg_ecfm.cost_curve.0.01.fraud_value_stopped_pct |
+| `ps_cc1_range` | 144.05–161.80 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: BP1-BP4 cost_curve.0.01.net_loss |
+| `ps_cc_bp123_pct_range` | 12–48 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: cost_curve_bootstrap.*.bp1-bp3.saving_pct_of_other |
+| `ps_cc_bp4_low_caps` | 2 % and 5 % | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: argmin over models of cost_curve.*.net_loss |
+| `ps_cc_bp4_pct_range` | −5.3 to +6.3 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: cost_curve_bootstrap.*.bp4.saving_pct_of_other |
+| `ps_cc_mg_low_caps` | 1 % and 3 % | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: argmin over models of cost_curve.*.net_loss |
+| `ps_cc_sig_against` | BP1, BP2 and BP3 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: baselines with ci95 lower bound > 0 at every cap in ps_cc_sig_caps |
+| `ps_fraud_rate` | 1.40 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json: test frauds / transactions |
+| `ps_mcn_bp4_p` | 0.13 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.bp4.mcnemar_vs_ours (exact binomial, Holm) |
+| `ps_mcn_sentence` | that MG-ECFM makes significantly fewer errors than BP2 and BP3 (Holm *p* < 0.001) but not than BP1 and BP4 (Holm *p* = 0.06, 0.13) | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.*.mcnemar_vs_ours discordant counts -> exact binomial test, Holm over BP1-BP4 |
+| `ps_mg_brier` | 0.0079 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.mg_ecfm.brier (pooled) |
+| `ps_mg_f1` | 0.606 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.mg_ecfm.f1 |
+| `ps_mg_pr_auc` | 0.669 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.mg_ecfm.pr_auc |
+| `ps_mg_precision` | 0.767 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: models.mg_ecfm.precision |
+| `ps_n_fraud` | 1,252 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json: splits.test.frauds |
+| `ps_n_rows` | 6,362,620 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json: sum of splits.*.transactions (full log, no sampling) |
+| `ps_n_test` | 89,466 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json: splits.test.transactions |
+| `ps_n_train` | 6,082,007 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json: splits.train.transactions |
+| `ps_op_fraud_rate` | 0.83 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_manifest.json: operating frauds / transactions |
+| `ps_router_hb` | 97.9 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.prevented_loss_ratio_pct (recovered = 0) |
+| `ps_router_int` | 3.1 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.intervention_rate |
+| `ps_router_legit` | 2.1 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_results.csv: mg_ecfm legit_intervention_rate weighted by genuine count per window |
+| `ps_router_loss` | 44.01 | reports/paper_runs/v4_router/paysim_ablation/ablation_study_results.csv: B4_full_mg_ecfm.net_monetary_loss |
+| `ps_rt_fix_int` | 3.02 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: router_hindsight.best_fixed_at_router_rate.intervention_rate |
+| `ps_rt_fix_loss` | 43.97 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: router_hindsight.best_fixed_at_router_rate.net_loss |
+| `ps_rt_int` | 3.10 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: router_hindsight.router_intervention_rate |
+| `ps_rt_loss` | 44.01 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: router_hindsight.router_net_loss |
+| `ps_rt_rho_loss` | 44.66 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: router_hindsight.best_fixed_at_rho.net_loss |
+| `ps_seed_gain` | −0.4 | reports/paper_runs/v4_router/summaries/seed_summary.json: datasets.paysim.summary.router_gain_vs_hindsight_pct.mean |
+| `ps_seed_gain_range` | −4.8 to +3.2 | reports/paper_runs/v4_router/summaries/seed_summary.json: datasets.paysim.summary.router_gain_vs_hindsight_pct.min/max |
+| `ps_seed_gamma_range` | 0.0039–0.0040 | paysim seed manifests: fit_reports.mg_ecfm.router_selection.selected_gamma_b |
+| `ps_seed_pr` | 0.664 ± 0.007 | reports/paper_runs/v4_router/summaries/seed_summary.json: datasets.paysim.summary.pr_auc |
+| `ps_seed_rate_range` | 3.07–3.13 | reports/paper_runs/v4_router/summaries/seed_summary.json: datasets.paysim.summary.router_rate_pct.min/max |
+| `ps_small_windows` | 4 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_results.csv: windows with n_transactions <= 4 |
+| `ps_wil_f1_sig_list` | BP1, BP3 and BP4 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: wilcoxon_one_sided.f1, Holm over BP1-BP4 |
+| `ps_wil_pr_bp4_wl` | 13 and 19 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: wilcoxon_one_sided.pr_auc.bp4.windows_won / windows_lost |
+| `ps_wil_pr_sig_list` | BP1 and BP3 | reports/paper_runs/v4_router/paysim_full/paper_analysis.json: wilcoxon_one_sided.pr_auc.*.p_raw, Holm over BP1-BP4 |
+| `ps_win_max` | 8,040 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_results.csv: max n_transactions |
+| `ps_win_min` | 2 | reports/paper_runs/v4_router/paysim_full/drift_evaluation_results.csv: min n_transactions |
 | `rbi_card_internet_cases` | 29,080 | paper/REFERENCES_VERIFIED.md: RBI Trend & Progress 2024-25, App. Table IV.7 |
 | `rbi_total_cases` | 36,052 | paper/REFERENCES_VERIFIED.md: RBI Trend & Progress 2024-25, App. Table IV.7 |
-| `rc_ie_brier_mg` | 0.027 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.calibration_fairness.mg_ecfm.brier_raw |
-| `rc_ie_brier_raw` | 0.12–0.60 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.calibration_fairness.bp*.brier_raw |
-| `rc_ie_brier_rec` | 0.026–0.029 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.calibration_fairness.bp*.brier_recalibrated |
-| `rc_ie_cal_mg_loses` | 3 % and 5 % | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.calibration_fairness, caps where a recalibrated baseline is lower |
-| `rc_ie_calgap_abs_max` | 2 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.calibration_fairness, max |gap| MG-ECFM (as is) vs best recalibrated baseline |
-| `rc_ie_cross_nonsig` | BP1 and BP3 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.cross_detector.0.03.*.ci95 lower bound <= 0 |
-| `rc_ie_cross_sig` | BP2 and BP4 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.cross_detector.0.03.*.ci95 lower bound > 0 |
-| `rc_ie_low_bp` | BP1 and BP3 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.models.bp*.0.01.controllers.router.intervention_rate_pct < 0.5 |
-| `rc_ie_low_rates` | 0.09 and 0.18 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.models.bp*.0.01.controllers.router.intervention_rate_pct |
-| `rc_ie_rp_bp_range` | 14–45 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.models.bp*.0.03.router_saving_vs.rolling_price.saving_pct |
-| `rc_ie_rp_mg` | −1.5 % [−3.6, +0.6] | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.models.mg_ecfm.0.03.router_saving_vs.rolling_price |
-| `rc_ie_shift_bp_range` | 14–43 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.models.bp*.0.03.router_saving_vs.router_no_shift.saving_pct |
-| `rc_ie_shift_mg` | 0.4 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.models.mg_ecfm.0.03.router_saving_vs.router_no_shift.saving_pct (abs) |
-| `rc_ie_ts_range` | 14–37 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.ieee_cis.models.*.0.03.router_saving_vs.rolling_top_score |
-| `rc_ps_cross_bp4` | −2.5 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.paysim.cross_detector.0.03.bp4.saving_pct |
-| `rc_ps_cross_nonsig` | BP4 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.paysim.cross_detector.0.03.*.ci95 lower bound <= 0 |
-| `rc_ps_cross_range` | 17–32 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.paysim.cross_detector.0.03.bp1-bp3.saving_pct |
-| `rc_ps_cross_sig` | BP1, BP2 and BP3 | reports/paper_runs/v3_full_gpu/summaries/reviewer_checks.json: datasets.paysim.cross_detector.0.03.*.ci95 lower bound > 0 |
-| `rec_1h_cases` | 71 | reports/paper_runs/v3_full_gpu/paysim_full/recovery_diagnosis.json: immediate_1h.n_recovered_cases |
-| `rec_1h_pct` | 0.2 | reports/paper_runs/v3_full_gpu/paysim_full/recovery_diagnosis.json: immediate_1h.recovered_value / reports/paper_runs/v3_full_gpu/paysim_full/paper_analysis.json: fraud_value |
-| `rec_1h_value` | 3.29 | reports/paper_runs/v3_full_gpu/paysim_full/recovery_diagnosis.json: immediate_1h.recovered_value |
-| `rec_delay_med` | 94 | reports/paper_runs/v3_full_gpu/paysim_full/recovery_diagnosis.json: as_run.traceable_delay_h_median |
-| `rec_eligible` | 325 | reports/paper_runs/v3_full_gpu/paysim_full/recovery_diagnosis.json: n_eligible |
-| `rec_traceable` | 71 | reports/paper_runs/v3_full_gpu/paysim_full/recovery_diagnosis.json: as_run.n_traceable (all TRANSFER) |
-| `rec_untraceable` | 254 | reports/paper_runs/v3_full_gpu/paysim_full/recovery_diagnosis.json: as_run.n_untraceable (all CASH_OUT) |
+| `rc_ie_bp_router_rate` | 2.5–2.8 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.models.bp*.0.03.controllers.router.intervention_rate_pct |
+| `rc_ie_bp_rp_rate` | 3.2 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.models.bp*.0.03.controllers.rolling_price.intervention_rate_pct |
+| `rc_ie_brier_mg` | 0.027 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.calibration_fairness.mg_ecfm.brier_raw |
+| `rc_ie_brier_raw` | 0.12–0.60 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.calibration_fairness.bp*.brier_raw |
+| `rc_ie_brier_rec` | 0.026–0.029 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.calibration_fairness.bp*.brier_recalibrated |
+| `rc_ie_cal_mg_loses` | 3 % and 5 % | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.calibration_fairness, caps where a recalibrated baseline is lower |
+| `rc_ie_calgap_abs_max` | 2 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.calibration_fairness, max |gap| MG-ECFM (as is) vs best recalibrated baseline |
+| `rc_ie_rp_bp_range` | 7–43 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.models.bp*.0.03.router_saving_vs.rolling_price.saving_pct |
+| `rc_ie_rp_bp_sig` | BP1, BP3 and BP4 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.models.bp*.0.03.router_saving_vs.rolling_price.ci95 lower bound > 0 |
+| `rc_ie_rp_mg` | −1.0 % [−3.2, +1.3] | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.models.mg_ecfm.0.03.router_saving_vs.rolling_price |
+| `rc_ie_shift_bp_range` | 7–42 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.models.bp*.0.03.router_saving_vs.router_no_shift.saving_pct |
+| `rc_ie_shift_bp_sig` | BP1, BP3 and BP4 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.models.bp*.0.03.router_saving_vs.router_no_shift.ci95 lower bound > 0 |
+| `rc_ie_shift_mg` | 0.3 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.models.mg_ecfm.0.03.router_saving_vs.router_no_shift.saving_pct (abs) |
+| `rc_ie_ts_range` | 14–31 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.ieee_cis.models.*.0.03.router_saving_vs.rolling_top_score |
+| `rc_ps_cross_bp4` | +4.5 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.paysim.cross_detector.0.03.bp4.saving_pct |
+| `rc_ps_cross_range` | 45–47 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.paysim.cross_detector.0.03.bp1-bp3.saving_pct |
+| `rc_ps_cross_sig` | BP1, BP2 and BP3 | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.paysim.cross_detector.0.03.*.ci95 lower bound > 0 |
+| `rc_ps_hs_mg` | +0.0 % [−16.7, +11.5] | reports/paper_runs/v4_router/summaries/reviewer_checks.json: datasets.paysim.models.mg_ecfm.0.03.router_saving_vs.hindsight_fixed_price |
+| `rec_1h_cases` | 84 | reports/paper_runs/v4_router/paysim_full/recovery_diagnosis.json: immediate_1h.n_recovered_cases |
+| `rec_1h_pct` | 0.2 | reports/paper_runs/v4_router/paysim_full/recovery_diagnosis.json: immediate_1h.recovered_value / reports/paper_runs/v4_router/paysim_full/paper_analysis.json: fraud_value |
+| `rec_1h_value` | 5.01 | reports/paper_runs/v4_router/paysim_full/recovery_diagnosis.json: immediate_1h.recovered_value |
+| `rec_delay_med` | 103 | reports/paper_runs/v4_router/paysim_full/recovery_diagnosis.json: as_run.traceable_delay_h_median |
+| `rec_eligible` | 335 | reports/paper_runs/v4_router/paysim_full/recovery_diagnosis.json: n_eligible |
+| `rec_traceable` | 84 | reports/paper_runs/v4_router/paysim_full/recovery_diagnosis.json: as_run.n_traceable (all TRANSFER) |
+| `rec_untraceable` | 251 | reports/paper_runs/v4_router/paysim_full/recovery_diagnosis.json: as_run.n_untraceable (all CASH_OUT) |
 | `rho_pct` | 3 | configs/hyperparams.json: conformal_crc.budgeted_bayes.intervention_budget |
-| `rp_exact` | 100 | reports/paper_runs/v3_full_gpu/summaries/router_replay.json: datasets.*.exact_replay_check.agreement |
-| `rp_ie_cases` | 15 | reports/paper_runs/v3_full_gpu/summaries/router_replay.json: datasets.ieee_cis.models x budgets |
-| `rp_ie_wins` | 14 | reports/paper_runs/v3_full_gpu/summaries/router_replay.json: datasets.ieee_cis.models.*.*.router_gain_vs_hindsight_pct > 0 |
-| `rp_ps_cases` | 15 | reports/paper_runs/v3_full_gpu/summaries/router_replay.json: datasets.paysim.models x budgets |
-| `rp_ps_wins` | 1 | reports/paper_runs/v3_full_gpu/summaries/router_replay.json: datasets.paysim.models.*.*.router_gain_vs_hindsight_pct > 0 |
-| `sw_ie_01_gain` | +0.4 | reports/paper_runs/v3_full_gpu/summaries/budget_sweep_summary.json: ieee_cis.0.01.router_gain_vs_hindsight_pct |
-| `sw_ie_01_rate` | 1.00 | reports/paper_runs/v3_full_gpu/summaries/budget_sweep_summary.json: ieee_cis.0.01.router_rate_pct |
-| `sw_ie_05_gain` | −0.6 | reports/paper_runs/v3_full_gpu/summaries/budget_sweep_summary.json: ieee_cis.0.05.router_gain_vs_hindsight_pct |
-| `sw_ie_05_rate` | 5.01 | reports/paper_runs/v3_full_gpu/summaries/budget_sweep_summary.json: ieee_cis.0.05.router_rate_pct |
-| `sw_ps_01_gain` | +0.4 | reports/paper_runs/v3_full_gpu/summaries/budget_sweep_summary.json: paysim.0.01.router_gain_vs_hindsight_pct |
-| `sw_ps_01_rate` | 1.14 | reports/paper_runs/v3_full_gpu/summaries/budget_sweep_summary.json: paysim.0.01.router_rate_pct |
-| `sw_ps_05_gain` | +6.5 | reports/paper_runs/v3_full_gpu/summaries/budget_sweep_summary.json: paysim.0.05.router_gain_vs_hindsight_pct |
-| `sw_ps_05_gamma` | 0.001 | reports/paper_runs/v3_full_gpu/summaries/budget_sweep_summary.json: paysim.0.05.selected_gamma_b |
-| `sw_ps_05_rate` | 4.72 | reports/paper_runs/v3_full_gpu/summaries/budget_sweep_summary.json: paysim.0.05.router_rate_pct |
-| `sz_ie_003_gain` | +12.7 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.ieee_cis.summary.fixed_0.003.gain_mean |
-| `sz_ie_003_wins` | 15 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.ieee_cis.summary.fixed_0.003.cases_beating_hindsight |
-| `sz_ie_cases` | 17 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.ieee_cis.summary.selected.cases |
-| `sz_ie_sel_gain` | +15.7 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.ieee_cis.summary.selected.gain_mean |
-| `sz_ie_sel_wins` | 16 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.ieee_cis.summary.selected.cases_beating_hindsight |
-| `sz_ps_001_rate_min` | 1.3 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.paysim.summary.fixed_0.001.rate_min |
-| `sz_ps_003_gain` | +7.7 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.paysim.summary.fixed_0.003.gain_mean |
-| `sz_ps_003_wins` | 15 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.paysim.summary.fixed_0.003.cases_beating_hindsight |
-| `sz_ps_cases` | 15 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.paysim.summary.selected.cases |
-| `sz_ps_sel_gain` | −60.7 | reports/paper_runs/v3_full_gpu/summaries/step_size_check.json: datasets.paysim.summary.selected.gain_mean |
+| `rp_exact` | 100 | reports/paper_runs/v4_router/summaries/router_replay.json: datasets.*.exact_replay_check.agreement |
+| `rp_ie_cases` | 15 | reports/paper_runs/v4_router/summaries/router_replay.json: datasets.ieee_cis.models x budgets |
+| `rp_ie_wins` | 13 | reports/paper_runs/v4_router/summaries/router_replay.json: datasets.ieee_cis.models.*.*.router_gain_vs_hindsight_pct > 0 |
+| `rp_ps_bp_rate3_range` | 2.22–2.77 | reports/paper_runs/v4_router/summaries/router_replay.json: datasets.paysim.models.bp*.0.03.router.intervention_rate_pct |
+| `rp_ps_cases` | 15 | reports/paper_runs/v4_router/summaries/router_replay.json: datasets.paysim.models x budgets |
+| `rp_ps_wins` | 12 | reports/paper_runs/v4_router/summaries/router_replay.json: datasets.paysim.models.*.*.router_gain_vs_hindsight_pct > 0 |
+| `sw_ie_01_gain` | +1.2 | reports/paper_runs/v4_router/summaries/budget_sweep_summary.json: ieee_cis.0.01.router_gain_vs_hindsight_pct |
+| `sw_ie_01_rate` | 1.01 | reports/paper_runs/v4_router/summaries/budget_sweep_summary.json: ieee_cis.0.01.router_rate_pct |
+| `sw_ie_05_gain` | −0.6 | reports/paper_runs/v4_router/summaries/budget_sweep_summary.json: ieee_cis.0.05.router_gain_vs_hindsight_pct |
+| `sw_ie_05_rate` | 5.01 | reports/paper_runs/v4_router/summaries/budget_sweep_summary.json: ieee_cis.0.05.router_rate_pct |
+| `sw_ps_01_gain` | +0.7 | reports/paper_runs/v4_router/summaries/budget_sweep_summary.json: paysim.0.01.router_gain_vs_hindsight_pct |
+| `sw_ps_01_rate` | 1.13 | reports/paper_runs/v4_router/summaries/budget_sweep_summary.json: paysim.0.01.router_rate_pct |
+| `sw_ps_05_more` | 5.5 | reports/paper_runs/v4_router/summaries/budget_sweep_summary.json: -paysim.0.05.router_gain_vs_hindsight_pct |
+| `sw_ps_05_rate` | 5.11 | reports/paper_runs/v4_router/summaries/budget_sweep_summary.json: paysim.0.05.router_rate_pct |
+| `sz_ie_cases` | 17 | reports/paper_runs/v4_router/summaries/step_size_check.json: datasets.ieee_cis.summary.selected.cases |
+| `sz_ie_sel_wins` | 15 | reports/paper_runs/v4_router/summaries/step_size_check.json: datasets.ieee_cis.summary.selected.cases_beating_hindsight |
+| `sz_ps_cases` | 15 | reports/paper_runs/v4_router/summaries/step_size_check.json: datasets.paysim.summary.selected.cases |
+| `sz_ps_sel_wins` | 10 | reports/paper_runs/v4_router/summaries/step_size_check.json: datasets.paysim.summary.selected.cases_beating_hindsight |
 
 ## Values written directly in the text
 

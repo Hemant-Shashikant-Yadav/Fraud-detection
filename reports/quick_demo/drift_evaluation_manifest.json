@@ -58,7 +58,7 @@
   },
   "fit_reports": {
     "mg_ecfm": {
-      "fit_seconds": 2.001036000001477,
+      "fit_seconds": 1.941147199991974,
       "n_fusion_features": 70,
       "threshold": 0.07407451138576604,
       "n_active_rules_after_fit": 5,
@@ -68,35 +68,23 @@
         0.80075
       ],
       "router_selection": {
-        "grid": [
-          {
-            "gamma_b": 0.001,
-            "op_second_half_intervention_rate": 0.017543859649122806,
-            "abs_deviation": 0.012456140350877193
-          },
-          {
-            "gamma_b": 0.003,
-            "op_second_half_intervention_rate": 0.017543859649122806,
-            "abs_deviation": 0.012456140350877193
-          },
-          {
-            "gamma_b": 0.01,
-            "op_second_half_intervention_rate": 0.017543859649122806,
-            "abs_deviation": 0.012456140350877193
-          },
-          {
-            "gamma_b": 0.03,
-            "op_second_half_intervention_rate": 0.017543859649122806,
-            "abs_deviation": 0.012456140350877193
-          }
+        "rule": "horizon",
+        "grid_range": [
+          0.001,
+          0.03
         ],
-        "selected_gamma_b": 0.001,
+        "horizon": 3115,
+        "epsilon": 1.0,
+        "eta_1": 9.04233918395377,
+        "gamma_b_unclipped": 0.11725693757138823,
+        "selected_gamma_b": 0.03,
+        "guaranteed_rate_bound": 0.14725693757138825,
         "warm_start_rate_operating": 0.029637760702524697,
         "nu_test_start": 8452.528303859528
       }
     },
     "bp1": {
-      "fit_seconds": 2.5408383999892976,
+      "fit_seconds": 2.5280672000080813,
       "threshold": 0.8265167474746704,
       "earn_last_train_loss": 0.8780774474143982,
       "earn_best_val_loss": 1.3169071674346924,
@@ -112,7 +100,7 @@
       "fraud_rate": 0.05160621761658031
     },
     "bp2": {
-      "fit_seconds": 0.4993236000009347,
+      "fit_seconds": 0.49725470000703353,
       "threshold": 0.8225643673974579,
       "gnn_last_train_loss": 0.04096262529492378,
       "gnn_best_val_loss": 0.10686250030994415,
@@ -130,7 +118,7 @@
       "fraud_rate": 0.05160621761658031
     },
     "bp3": {
-      "fit_seconds": 0.29022929999337066,
+      "fit_seconds": 0.30046719999518245,
       "threshold": 0.8227109909057617,
       "final_epoch_loss": 1.492686898832819,
       "n_train": 4825,
@@ -138,7 +126,7 @@
       "fraud_rate": 0.05160621761658031
     },
     "bp4": {
-      "fit_seconds": 2.6563133999879938,
+      "fit_seconds": 2.638733500003582,
       "threshold": 0.9698329418897629,
       "last_train_loss": 0.40983492136001587,
       "best_val_loss": 0.06983308680682489,
@@ -180,15 +168,15 @@
       "ece_mean": 0.029512479629263177,
       "ece_std": 0.007810005825764556,
       "ece_median": 0.02909595438486473,
-      "expected_monetary_loss_mean": 1186.2685987683042,
-      "expected_monetary_loss_std": 356.54949772749205,
-      "expected_monetary_loss_median": 1221.2991719365232,
+      "expected_monetary_loss_mean": 1360.6954223567786,
+      "expected_monetary_loss_std": 440.9700729224268,
+      "expected_monetary_loss_median": 1288.162594149835,
       "eml_binary_policy_mean": 486.62148479000643,
       "eml_binary_policy_std": 341.17265925102055,
       "eml_binary_policy_median": 370.497930926198,
-      "total_monetary_loss_mean": 368643.186,
-      "total_monetary_loss_std": 116608.46981717706,
-      "total_monetary_loss_median": 367109.92500000005
+      "total_monetary_loss_mean": 422591.363,
+      "total_monetary_loss_std": 140616.90693927568,
+      "total_monetary_loss_median": 408360.79000000004
     },
     {
       "model": "bp1",

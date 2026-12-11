@@ -200,3 +200,16 @@ pick τ on the operating split; only MG-ECFM calibrates. Stated in Limitations.
 
 Every model improves with 3× more test data and the full account histories; MG-ECFM's lead over BP1–BP3
 becomes clearer, BP4 becomes its equal, and the step-size rule of the router is exposed as the weak point.
+
+## Round 6 — router step size from Proposition 1 (v4, 2026-12-11)
+
+| PaySim (full log) | v3 old rule | v4 new rule |
+|---|---|---|
+| Step size over 5 seeds | 0.001 or 0.03 | 0.0039–0.0040 |
+| Router vs hindsight price, mean (range) | −41.9 % (−76.7 to +2.1) | −0.4 % (−4.8 to +3.2) |
+| Router loss per seed (million) | 42.7–75.9 | 43.2–46.9 |
+| Budget sweep ρ = 1 % / 5 % | +0.4 % / +6.5 % | +0.7 % / −5.5 % |
+| Replay: router beats hindsight | 1 of 15 | 12 of 15 |
+| IEEE-CIS router vs hindsight, mean | +0.7 % | +0.9 % |
+
+Detection and equal-friction losses are unchanged (they do not use the router).

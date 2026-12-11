@@ -1,0 +1,34 @@
+C:\Users\heman\AppData\Roaming\Python\Python313\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[fit] B1_xgboost_only       68.1s  tau=0.2896 active_rules=0
+[window  10/50] 
+[window  20/50] B1_xgboost_only=0.437
+[window  30/50] 
+[window  40/50] 
+[window  50/50] B1_xgboost_only=0.900
+[fit] B2_graph_gate_off   1057.7s  tau=0.1887 active_rules=200
+[window  10/50] 
+[window  20/50] B2_graph_gate_off=0.445
+[window  30/50] 
+[window  40/50] 
+[window  50/50] B2_graph_gate_off=0.900
+[fit] B4_full_mg_ecfm     1036.7s  tau=0.1679 active_rules=0
+[window  10/50] 
+[window  20/50] B3_static_crc=0.428
+[window  30/50] 
+[window  40/50] 
+[window  50/50] B3_static_crc=0.899
+[window  10/50] 
+[window  20/50] B5_assist_on=0.428
+[window  30/50] 
+[window  40/50] 
+[window  50/50] B5_assist_on=0.899
+              arm   pr_auc       f1       f2    brier  expected_monetary_loss  net_monetary_loss  prevented_loss_ratio_pct  kb_rules_active_end  decision_agreement_with_assist_off
+  B1_xgboost_only 0.669609 0.572471 0.483786 0.007952             2419.561642       2.164685e+08                 89.838597                  NaN                                 NaN
+B2_graph_gate_off 0.670621 0.592965 0.513401 0.007918             2334.319561       2.088422e+08                 90.216825                200.0                                 NaN
+    B3_static_crc 0.668992 0.605797 0.538105 0.007930              360.328922       3.223719e+07                 98.490613                  0.0                                 NaN
+  B3_adaptive_crc 0.668992 0.605797 0.538105 0.007930              491.954642       4.401321e+07                 97.936721                  0.0                                 NaN
+  B4_full_mg_ecfm 0.668992 0.605797 0.538105 0.007930              491.954642       4.401321e+07                 97.936721                  0.0                                 NaN
+    B5_assist_off 0.668992 0.605797 0.538105 0.007930              491.954642       4.401321e+07                 97.936721                  0.0                                 NaN
+     B5_assist_on 0.668992 0.605797 0.538105 0.007930              491.954642       4.401321e+07                 97.936721                  0.0                                 1.0
+[saved] reports\paper_runs\v4_router\paysim_ablation\ablation_study_results.csv

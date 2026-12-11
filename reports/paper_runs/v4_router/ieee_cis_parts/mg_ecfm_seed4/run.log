@@ -1,0 +1,12 @@
+[data] ieee_cis: train=265673 cal=58826 op=59336 test=206705 (7537 frauds) in 50 windows
+C:\Users\heman\AppData\Roaming\Python\Python313\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[fit] mg_ecfm               38.5s  tau=0.1822
+[window  10/50] mg_ecfm=0.390
+[window  20/50] mg_ecfm=0.327
+[window  30/50] mg_ecfm=0.316
+[window  40/50] mg_ecfm=0.293
+[window  50/50] mg_ecfm=0.408
+  model  pr_auc_mean  roc_auc_mean  f1_mean  f2_mean  brier_mean  expected_monetary_loss_mean
+mg_ecfm     0.358331        0.8369 0.371614 0.349851    0.028205                      3.23705
+[saved] reports\paper_runs\v4_router\ieee_cis_parts\mg_ecfm_seed4\drift_evaluation_results.csv

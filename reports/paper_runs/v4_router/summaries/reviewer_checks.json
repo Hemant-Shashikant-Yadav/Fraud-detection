@@ -1,0 +1,2406 @@
+{
+  "protocol": "Checks a reviewer is likely to ask for, all on the saved seed-42 test scores (no retraining).\n\nSame protocol as router_replay.py: window 1 is a label-free burn-in, labels of window j are released\nbefore window j + 1 + delay (delay = 1), and windows 2..W are evaluated. For every detector and\nrho in {1, 3, 5} %:\n\n  A. Simple online controllers, label-free, same cost matrix and actions as the router:\n       * rolling-price: before each window the price is re-fitted (bisection, theta = 0) so that the\n         Bayes rule would have met rho on the most recent >= POOL_MIN scores;\n       * rolling top-rho score: Hold every transaction whose score is above the (1 - rho) quantile\n         of the most recent >= POOL_MIN scores (amount-blind; the usual \"review the top x %\" rule).\n  B. Window-block bootstrap (N_BOOT resamples of the evaluated windows) of the router's saving\n     against each comparator, and of MG-ECFM + router against each baseline + router.\n  C. The router with the intercept shift switched off (theta fixed at 0; price still updated at\n     decision time), to measure what the shift contributes.\n  D. Calibration fairness: every detector's scores are re-calibrated with isotonic regression on\n     the labelled windows 1-5; the equal-friction loss at each cap is then compared on windows\n     7-50 (window 5's labels are released before window 7) with and without re-calibration.",
+  "budgets": [
+    0.01,
+    0.03,
+    0.05
+  ],
+  "pool_min": 500,
+  "n_boot": 2000,
+  "datasets": {
+    "paysim": {
+      "models": {
+        "mg_ecfm": {
+          "0.01": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 1.1962056218176746,
+                "net_loss": 111972574.16999999
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 1.1427309292971566,
+                "net_loss": 116030948.5
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 1.271767687335798,
+                "net_loss": 137044012.62
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 1.4531166445792938,
+                "net_loss": 182508720.89
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 1.1299435028248588,
+                "net_loss": 111244149.14000002,
+                "eta": 11.200000000000001
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 3.4976653922638694,
+                "ci95": [
+                  -12.246362434259854,
+                  12.977806568125015
+                ],
+                "p_one_sided": 0.2715,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": 18.29444276381406,
+                "ci95": [
+                  -5.642213052628519,
+                  45.5166967791875
+                ],
+                "p_one_sided": 0.0815,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 38.64809658192329,
+                "ci95": [
+                  -7.3573096040328245,
+                  69.13888938157615
+                ],
+                "p_one_sided": 0.05,
+                "significant": false
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": -0.6547985090732892,
+                "ci95": [
+                  -13.05130613573685,
+                  18.374715061087503
+                ],
+                "p_one_sided": 0.51,
+                "significant": false
+              }
+            }
+          },
+          "0.03": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 3.1410569389226013,
+                "net_loss": 39652319.379999995
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 3.0248076073562578,
+                "net_loss": 42519649.39
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 3.5549045592987842,
+                "net_loss": 37952289.78
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 4.172188509916068,
+                "net_loss": 57809525.54000001
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 3.124782032503313,
+                "net_loss": 39652342.49,
+                "eta": 8.5
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 6.743541047811068,
+                "ci95": [
+                  -5.694945529526075,
+                  16.75091710653865
+                ],
+                "p_one_sided": 0.1245,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -4.479386118346596,
+                "ci95": [
+                  -28.211331538875942,
+                  22.19943953645967
+                ],
+                "p_one_sided": 0.624,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 31.408675283862234,
+                "ci95": [
+                  -12.830041407131539,
+                  63.01514700631576
+                ],
+                "p_one_sided": 0.0835,
+                "significant": false
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 5.8281550466361756e-05,
+                "ci95": [
+                  -16.727239702851634,
+                  11.532492614464536
+                ],
+                "p_one_sided": 0.477,
+                "significant": false
+              }
+            }
+          },
+          "0.05": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 5.45209365046151,
+                "net_loss": 26155227.270000003
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 5.18123270791193,
+                "net_loss": 27105074.96
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 5.524168236032643,
+                "net_loss": 24322679.439999998
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 6.222826718746368,
+                "net_loss": 28824671.13
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 5.425356304201251,
+                "net_loss": 24494746.45,
+                "eta": 7.2
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 3.504316779797614,
+                "ci95": [
+                  -6.288537768758118,
+                  11.21296613688883
+                ],
+                "p_one_sided": 0.21,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -7.5343172388576205,
+                "ci95": [
+                  -21.545828598101618,
+                  14.31512274798803
+                ],
+                "p_one_sided": 0.743,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 9.260969007974927,
+                "ci95": [
+                  -12.303231041142112,
+                  37.22361088415055
+                ],
+                "p_one_sided": 0.238,
+                "significant": false
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": -6.77892634402019,
+                "ci95": [
+                  -22.51214544082936,
+                  5.4590593147169475
+                ],
+                "p_one_sided": 0.848,
+                "significant": false
+              }
+            }
+          }
+        },
+        "bp1": {
+          "0.01": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 0.9253446792680942,
+                "net_loss": 170376830.35
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 1.1206435562995511,
+                "net_loss": 147086253.54999998
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 1.1834181953453768,
+                "net_loss": 158678750.54000002
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 1.574015949408291,
+                "net_loss": 323680808.78
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 0.9067447862174792,
+                "net_loss": 155593455.53,
+                "eta": 13.4
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -15.834638681637683,
+                "ci95": [
+                  -58.792396515135316,
+                  5.3210656312359745
+                ],
+                "p_one_sided": 0.8985,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -7.37217791934348,
+                "ci95": [
+                  -43.04707101361902,
+                  17.720555482680012
+                ],
+                "p_one_sided": 0.7025,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 47.362702474646234,
+                "ci95": [
+                  16.660865712386443,
+                  70.70867742323341
+                ],
+                "p_one_sided": 0.0025,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": -9.501283180351765,
+                "ci95": [
+                  -32.505780276830066,
+                  10.875613773849308
+                ],
+                "p_one_sided": 0.825,
+                "significant": false
+              }
+            }
+          },
+          "0.03": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 2.3342865778521773,
+                "net_loss": 72330175.23
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 3.1317569923972934,
+                "net_loss": 68451620.66999999
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 3.260793750435935,
+                "net_loss": 65795621.980000004
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 3.9385273534677174,
+                "net_loss": 142763994.59
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 2.3296366045895236,
+                "net_loss": 72628062.21,
+                "eta": 12.600000000000001
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -5.666125245884536,
+                "ci95": [
+                  -50.05569332112304,
+                  19.319304904023863
+                ],
+                "p_one_sided": 0.6305,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -9.931592791973776,
+                "ci95": [
+                  -45.68099337647566,
+                  13.350716412869588
+                ],
+                "p_one_sided": 0.7545,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 49.335842389586354,
+                "ci95": [
+                  -4.075815329160492,
+                  73.59761648191079
+                ],
+                "p_one_sided": 0.0325,
+                "significant": false
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 0.41015410701538557,
+                "ci95": [
+                  -36.51876287264585,
+                  22.39206852367648
+                ],
+                "p_one_sided": 0.5015,
+                "significant": false
+              }
+            }
+          },
+          "0.05": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 3.6246541582385903,
+                "net_loss": 54833524.3
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 5.149845388389017,
+                "net_loss": 49707660.879999995
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 5.210295040803516,
+                "net_loss": 48300331.91
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 5.769454325637628,
+                "net_loss": 61062594.639999986
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 3.253818790541954,
+                "net_loss": 58546583.29,
+                "eta": 12.4
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -10.312018971028278,
+                "ci95": [
+                  -59.31276715388924,
+                  18.371969263860187
+                ],
+                "p_one_sided": 0.73,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -13.526185290348645,
+                "ci95": [
+                  -54.14277422916067,
+                  11.775859981723022
+                ],
+                "p_one_sided": 0.82,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 10.201122924310777,
+                "ci95": [
+                  -55.60457723543885,
+                  45.102061918728424
+                ],
+                "p_one_sided": 0.365,
+                "significant": false
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 6.3420592310366315,
+                "ci95": [
+                  -27.205532681850684,
+                  27.850892075232405
+                ],
+                "p_one_sided": 0.3505,
+                "significant": false
+              }
+            }
+          }
+        },
+        "bp2": {
+          "0.01": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 0.9567319987910069,
+                "net_loss": 152136810.70999998
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 1.1206435562995511,
+                "net_loss": 143456977.09
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 1.1531933691381275,
+                "net_loss": 154532783.37
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 1.3543047127479018,
+                "net_loss": 246872891.67
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 0.9404570923717189,
+                "net_loss": 157185964.95000002,
+                "eta": 13.4
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -6.05047854490519,
+                "ci95": [
+                  -31.473567288077057,
+                  9.10508807828606
+                ],
+                "p_one_sided": 0.75,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": 1.5504623729343472,
+                "ci95": [
+                  -26.34207130188346,
+                  26.28988960400101
+                ],
+                "p_one_sided": 0.4255,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 38.37443646369875,
+                "ci95": [
+                  12.422013420841973,
+                  61.62684741230683
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 3.2122169696296288,
+                "ci95": [
+                  -8.10619704851138,
+                  15.904879316857992
+                ],
+                "p_one_sided": 0.2665,
+                "significant": false
+              }
+            }
+          },
+          "0.03": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 2.2645369789123713,
+                "net_loss": 73487175.28
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 3.118969565924996,
+                "net_loss": 65211287.1
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 3.081769779823766,
+                "net_loss": 61096973.72
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 3.252656297226291,
+                "net_loss": 75502353.02
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 2.256399525702727,
+                "net_loss": 77444120.59,
+                "eta": 12.600000000000001
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -12.69088304806669,
+                "ci95": [
+                  -61.5081403142693,
+                  14.759534022515716
+                ],
+                "p_one_sided": 0.771,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -20.279566737270475,
+                "ci95": [
+                  -70.24682516145847,
+                  6.053082434151875
+                ],
+                "p_one_sided": 0.9,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 2.669026406986553,
+                "ci95": [
+                  -38.324941110357145,
+                  32.64767493805193
+                ],
+                "p_one_sided": 0.41,
+                "significant": false
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 5.109419901542442,
+                "ci95": [
+                  -26.88063040405435,
+                  24.33830013074917
+                ],
+                "p_one_sided": 0.3595,
+                "significant": false
+              }
+            }
+          },
+          "0.05": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 3.535142172932506,
+                "net_loss": 49902058.0
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 5.209132547487852,
+                "net_loss": 44296816.64
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 5.0824207760805376,
+                "net_loss": 42750227.96
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 4.931296645044291,
+                "net_loss": 43797381.39
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 3.338680802585385,
+                "net_loss": 58169518.65,
+                "eta": 12.3
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -12.653824326821855,
+                "ci95": [
+                  -64.03206215764445,
+                  16.0160089758039
+                ],
+                "p_one_sided": 0.756,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -16.729337786670346,
+                "ci95": [
+                  -72.5571442841063,
+                  15.370787773306862
+                ],
+                "p_one_sided": 0.8165,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": -13.938451149944404,
+                "ci95": [
+                  -52.66827263352741,
+                  15.58281771874151
+                ],
+                "p_one_sided": 0.798,
+                "significant": false
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 14.212702531964318,
+                "ci95": [
+                  -11.265028231100555,
+                  32.46580089762226
+                ],
+                "p_one_sided": 0.135,
+                "significant": false
+              }
+            }
+          }
+        },
+        "bp3": {
+          "0.01": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 0.921857199321104,
+                "net_loss": 161912814.04999998
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 1.1136685964055708,
+                "net_loss": 144987432.70999998
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 1.1473809025598103,
+                "net_loss": 158568145.42000002
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 1.3182674199623352,
+                "net_loss": 398274434.05
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 0.8509451070656343,
+                "net_loss": 167771517.44,
+                "eta": 13.5
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -11.67368855606518,
+                "ci95": [
+                  -44.599336344241856,
+                  5.996580583473419
+                ],
+                "p_one_sided": 0.872,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -2.109294159391825,
+                "ci95": [
+                  -32.79417197697871,
+                  22.534977297424085
+                ],
+                "p_one_sided": 0.548,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 59.346420405766445,
+                "ci95": [
+                  25.229525627482392,
+                  77.71085255126575
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 3.4920727185383296,
+                "ci95": [
+                  -11.983860355857848,
+                  17.915280814351352
+                ],
+                "p_one_sided": 0.299,
+                "significant": false
+              }
+            }
+          },
+          "0.03": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 2.2180372462858338,
+                "net_loss": 74329078.55000001
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 3.084094766455093,
+                "net_loss": 69245827.84
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 3.0306200739345748,
+                "net_loss": 61335786.99
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 3.1398944456069375,
+                "net_loss": 99525448.55
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 1.9390388505266094,
+                "net_loss": 95837714.5,
+                "eta": 12.8
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -7.340876509911031,
+                "ci95": [
+                  -49.20151844576041,
+                  17.83650738137158
+                ],
+                "p_one_sided": 0.683,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -21.18386703364284,
+                "ci95": [
+                  -55.630120922566704,
+                  2.1774804863753046
+                ],
+                "p_one_sided": 0.9555,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 25.31650986465209,
+                "ci95": [
+                  -53.37914537126574,
+                  64.71395543696035
+                ],
+                "p_one_sided": 0.2705,
+                "significant": false
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 22.442768029490107,
+                "ci95": [
+                  -5.471945166785962,
+                  39.57836877045217
+                ],
+                "p_one_sided": 0.049,
+                "significant": false
+              }
+            }
+          },
+          "0.05": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 3.418892841366162,
+                "net_loss": 57803775.53
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 5.084745762711865,
+                "net_loss": 49126004.19
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 4.99872125735277,
+                "net_loss": 44475675.480000004
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 4.745297714538141,
+                "net_loss": 38551159.86
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 2.9655204482574224,
+                "net_loss": 69585306.4,
+                "eta": 12.5
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -17.664313397926296,
+                "ci95": [
+                  -59.86255092182584,
+                  8.767591193059253
+                ],
+                "p_one_sided": 0.881,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -29.967167235028143,
+                "ci95": [
+                  -76.94969535229872,
+                  -0.6575680886903953
+                ],
+                "p_one_sided": 0.9795,
+                "significant": true
+              },
+              "rolling_top_score": {
+                "saving_pct": -49.94043172738929,
+                "ci95": [
+                  -101.56632867793212,
+                  -15.469043040746126
+                ],
+                "p_one_sided": 0.998,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 16.93106128221344,
+                "ci95": [
+                  -13.547806468489734,
+                  34.39791477824641
+                ],
+                "p_one_sided": 0.149,
+                "significant": false
+              }
+            }
+          }
+        },
+        "bp4": {
+          "0.01": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 1.0706563437260235,
+                "net_loss": 121391124.74000001
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 1.1392434493501664,
+                "net_loss": 119073989.0
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 1.2264304480249237,
+                "net_loss": 148154505.43
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 1.4275417916346982,
+                "net_loss": 254847448.88000005
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 1.042756504150101,
+                "net_loss": 124873066.82000001,
+                "eta": 12.4
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -1.945962976011503,
+                "ci95": [
+                  -15.0583478418456,
+                  4.832915298752954
+                ],
+                "p_one_sided": 0.683,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": 18.064506787912133,
+                "ci95": [
+                  -5.5783186383382155,
+                  41.82557625366047
+                ],
+                "p_one_sided": 0.06,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 52.36714149053168,
+                "ci95": [
+                  17.840810750394784,
+                  73.26160177745878
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 2.7883851727763496,
+                "ci95": [
+                  -4.559980290547539,
+                  11.946634332480198
+                ],
+                "p_one_sided": 0.211,
+                "significant": false
+              }
+            }
+          },
+          "0.03": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 2.7702215712259655,
+                "net_loss": 41524449.379999995
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 3.0131826741996233,
+                "net_loss": 40665322.730000004
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 3.325893376113087,
+                "net_loss": 42622280.04
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 3.3875055218432495,
+                "net_loss": 103265974.39
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 2.7283718118620817,
+                "net_loss": 43227077.11,
+                "eta": 9.9
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -2.112676335324386,
+                "ci95": [
+                  -11.610576089367049,
+                  2.798966966107948
+                ],
+                "p_one_sided": 0.7715,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": 2.5757201608401123,
+                "ci95": [
+                  -18.13604908994669,
+                  20.00253935261909
+                ],
+                "p_one_sided": 0.408,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 59.78883690848986,
+                "ci95": [
+                  8.327773615364102,
+                  80.72366601875761
+                ],
+                "p_one_sided": 0.008,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 3.938799113498526,
+                "ci95": [
+                  -10.731264435348796,
+                  12.219527909083899
+                ],
+                "p_one_sided": 0.3005,
+                "significant": false
+              }
+            }
+          },
+          "0.05": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 4.811559833530957,
+                "net_loss": 28117987.61
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 5.15449536165167,
+                "net_loss": 29695885.0
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 5.010346190509404,
+                "net_loss": 29690927.409999996
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 5.114970588919113,
+                "net_loss": 38776659.36
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 4.661598195810375,
+                "net_loss": 28626993.89,
+                "eta": 8.8
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 5.313522025021314,
+                "ci95": [
+                  -10.726505398881846,
+                  13.875567230129493
+                ],
+                "p_one_sided": 0.2405,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": 5.297711918120234,
+                "ci95": [
+                  -14.621003147573433,
+                  25.680744790827752
+                ],
+                "p_one_sided": 0.288,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 27.4873388422803,
+                "ci95": [
+                  9.721674604190678,
+                  46.82734639343702
+                ],
+                "p_one_sided": 0.002,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 1.7780640257089921,
+                "ci95": [
+                  -16.633347211565884,
+                  13.545367114849398
+                ],
+                "p_one_sided": 0.364,
+                "significant": false
+              }
+            }
+          }
+        }
+      },
+      "cross_detector": {
+        "0.01": {
+          "bp1": {
+            "saving_pct": 34.27945927860138,
+            "ci95": [
+              20.067093684838397,
+              51.74088812041669
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp2": {
+            "saving_pct": 26.40007789867519,
+            "ci95": [
+              12.452760068969889,
+              45.13636043133317
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp3": {
+            "saving_pct": 30.843908292877952,
+            "ci95": [
+              16.70133032583114,
+              49.26455353702554
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp4": {
+            "saving_pct": 7.75884611842342,
+            "ci95": [
+              0.5512245809389186,
+              20.135890516382684
+            ],
+            "p_one_sided": 0.0165,
+            "significant": true
+          }
+        },
+        "0.03": {
+          "bp1": {
+            "saving_pct": 45.17873176179778,
+            "ci95": [
+              30.26607976902138,
+              61.329013243037174
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp2": {
+            "saving_pct": 46.04185120884402,
+            "ci95": [
+              32.13207256298667,
+              61.72913541351496
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp3": {
+            "saving_pct": 46.653019042437734,
+            "ci95": [
+              32.64529338071302,
+              63.328023880293685
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp4": {
+            "saving_pct": 4.508500480927991,
+            "ci95": [
+              -7.342664809813247,
+              15.689385294259436
+            ],
+            "p_one_sided": 0.211,
+            "significant": false
+          }
+        },
+        "0.05": {
+          "bp1": {
+            "saving_pct": 52.30066350121507,
+            "ci95": [
+              37.65075430715769,
+              67.99311226337154
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp2": {
+            "saving_pct": 47.5868765372362,
+            "ci95": [
+              28.465190301841098,
+              66.51858896004923
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp3": {
+            "saving_pct": 54.75169739314777,
+            "ci95": [
+              40.547718995010285,
+              72.17403833073213
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp4": {
+            "saving_pct": 6.980443861145865,
+            "ci95": [
+              -1.1387547605671806,
+              15.481003775157854
+            ],
+            "p_one_sided": 0.0445,
+            "significant": false
+          }
+        }
+      },
+      "calibration_fairness": {
+        "mg_ecfm": {
+          "raw": {
+            "0.01": 97763280.51,
+            "0.02": 45425922.33,
+            "0.03": 29939183.799999997,
+            "0.05": 20427403.849999998
+          },
+          "recalibrated": {
+            "0.01": 100338265.58,
+            "0.02": 49426378.160000004,
+            "0.03": 33273846.880000003,
+            "0.05": 21267083.209999997
+          },
+          "brier_raw": 0.006696534364492469,
+          "brier_recalibrated": 0.008290838089953569,
+          "n_cal_rows": 8679,
+          "n_cal_frauds": 274,
+          "n_eval": 78798
+        },
+        "bp1": {
+          "raw": {
+            "0.01": 112710193.38,
+            "0.02": 68050387.67,
+            "0.03": 49059461.15,
+            "0.05": 36151319.43000001
+          },
+          "recalibrated": {
+            "0.01": 110881721.63,
+            "0.02": 52576256.71,
+            "0.03": 35892420.2,
+            "0.05": 25433230.909999996
+          },
+          "brier_raw": 0.08369518291371461,
+          "brier_recalibrated": 0.0074790240762759655,
+          "n_cal_rows": 8679,
+          "n_cal_frauds": 274,
+          "n_eval": 78798
+        },
+        "bp2": {
+          "raw": {
+            "0.01": 120042011.88,
+            "0.02": 68652048.6,
+            "0.03": 49176545.739999995,
+            "0.05": 36749635.73
+          },
+          "recalibrated": {
+            "0.01": 116653218.98999998,
+            "0.02": 62107717.34,
+            "0.03": 38671865.39,
+            "0.05": 25753328.08
+          },
+          "brier_raw": 0.07532879695670623,
+          "brier_recalibrated": 0.008678418128042216,
+          "n_cal_rows": 8679,
+          "n_cal_frauds": 274,
+          "n_eval": 78798
+        },
+        "bp3": {
+          "raw": {
+            "0.01": 121460139.12,
+            "0.02": 78957092.18,
+            "0.03": 55813576.599999994,
+            "0.05": 39775329.55
+          },
+          "recalibrated": {
+            "0.01": 110907415.45,
+            "0.02": 61330336.49,
+            "0.03": 41290267.120000005,
+            "0.05": 25433335.160000004
+          },
+          "brier_raw": 0.08423501904767876,
+          "brier_recalibrated": 0.008573887487894616,
+          "n_cal_rows": 8679,
+          "n_cal_frauds": 274,
+          "n_eval": 78798
+        },
+        "bp4": {
+          "raw": {
+            "0.01": 102689835.91999999,
+            "0.02": 45786643.760000005,
+            "0.03": 33074971.369999997,
+            "0.05": 21578804.14
+          },
+          "recalibrated": {
+            "0.01": 103673596.64999999,
+            "0.02": 50819806.22000001,
+            "0.03": 32136953.179999992,
+            "0.05": 21002454.58
+          },
+          "brier_raw": 0.006597772585086487,
+          "brier_recalibrated": 0.007497298467038147,
+          "n_cal_rows": 8679,
+          "n_cal_frauds": 274,
+          "n_eval": 78798
+        },
+        "mg_lowest_raw": {
+          "0.01": true,
+          "0.02": true,
+          "0.03": true,
+          "0.05": true
+        },
+        "mg_lowest_recalibrated": {
+          "0.01": true,
+          "0.02": true,
+          "0.03": false,
+          "0.05": false
+        },
+        "gap_to_best_recalibrated_bp_pct": {
+          "0.01": 3.217146098692808,
+          "0.02": 2.7418995931779637,
+          "0.03": -3.537652414129729,
+          "0.05": -1.2599890598120698
+        },
+        "best_recalibrated_bp": {
+          "0.01": "bp4",
+          "0.02": "bp4",
+          "0.03": "bp4",
+          "0.05": "bp4"
+        }
+      },
+      "seconds": 72.28884315490723
+    },
+    "ieee_cis": {
+      "models": {
+        "mg_ecfm": {
+          "0.01": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 1.0212795364012852,
+                "net_loss": 828077.7882000001
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 1.0173306546752292,
+                "net_loss": 825816.958
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 1.0617555740933613,
+                "net_loss": 824144.1052
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 1.0612619638776044,
+                "net_loss": 935964.371
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 0.9205830523868521,
+                "net_loss": 840116.1997,
+                "eta": 5.0
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -0.27376892398473657,
+                "ci95": [
+                  -1.9994613943943411,
+                  1.5649263239887257
+                ],
+                "p_one_sided": 0.6095,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -0.47730524008849967,
+                "ci95": [
+                  -3.161222389197595,
+                  2.1426253598048084
+                ],
+                "p_one_sided": 0.639,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 11.526783085207832,
+                "ci95": [
+                  7.261147550553368,
+                  15.654535711417246
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 1.432946002505221,
+                "ci95": [
+                  -0.41811973941214237,
+                  3.292203945062227
+                ],
+                "p_one_sided": 0.072,
+                "significant": false
+              }
+            }
+          },
+          "0.03": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 3.0411325392790327,
+                "net_loss": 649418.3223
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 3.040638929063276,
+                "net_loss": 647417.9177
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 3.1176421227213718,
+                "net_loss": 643203.9809000001
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 3.118629343152886,
+                "net_loss": 755734.0930000001
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 3.0366900473372196,
+                "net_loss": 644476.8875000001,
+                "eta": 4.0
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -0.30898196440200393,
+                "ci95": [
+                  -2.248944502505326,
+                  1.641302494410921
+                ],
+                "p_one_sided": 0.608,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -0.9661540638017398,
+                "ci95": [
+                  -3.156450966407666,
+                  1.3175709464753207
+                ],
+                "p_one_sided": 0.777,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 14.067880711582491,
+                "ci95": [
+                  10.060074510584593,
+                  18.010421196964423
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": -0.7667357659897353,
+                "ci95": [
+                  -2.583413133494244,
+                  1.1198259581882564
+                ],
+                "p_one_sided": 0.781,
+                "significant": false
+              }
+            }
+          },
+          "0.05": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 5.059011101293753,
+                "net_loss": 563961.8119
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 5.052594168488911,
+                "net_loss": 560383.2525000001
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 5.111827394379754,
+                "net_loss": 563072.7006999999
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 5.193766690195421,
+                "net_loss": 730769.8970000001
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 4.9509104640429635,
+                "net_loss": 562247.993,
+                "eta": 3.4000000000000004
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": -0.6385914254280872,
+                "ci95": [
+                  -2.9554660277209575,
+                  1.3004721668412456
+                ],
+                "p_one_sided": 0.7405,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": -0.1579034463746574,
+                "ci95": [
+                  -2.380425627949101,
+                  1.9428290362080234
+                ],
+                "p_one_sided": 0.5335,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 22.826348729578278,
+                "ci95": [
+                  19.625818941711863,
+                  25.976454172146898
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": -0.3048154766823812,
+                "ci95": [
+                  -2.2997029958964856,
+                  1.4417884836954933
+                ],
+                "p_one_sided": 0.627,
+                "significant": false
+              }
+            }
+          }
+        },
+        "bp1": {
+          "0.01": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 0.8287715522560455,
+                "net_loss": 901131.5471999999
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 1.0054840094970605,
+                "net_loss": 932500.657
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 1.0765638805660722,
+                "net_loss": 943228.8979999999
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 1.1135846467478492,
+                "net_loss": 1099240.6840000001
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 0.6974712348646768,
+                "net_loss": 971048.2679999999,
+                "eta": 6.6000000000000005
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 3.3639772331012927,
+                "ci95": [
+                  -2.6071275196207173,
+                  9.247766258599638
+                ],
+                "p_one_sided": 0.1405,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": 4.463110798371648,
+                "ci95": [
+                  -1.053256413090289,
+                  9.73311559089421
+                ],
+                "p_one_sided": 0.0595,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 18.022362134478627,
+                "ci95": [
+                  13.73421076125057,
+                  22.463515647781353
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 7.200128263860916,
+                "ci95": [
+                  1.818726465489549,
+                  12.256923735473183
+                ],
+                "p_one_sided": 0.0055,
+                "significant": true
+              }
+            }
+          },
+          "0.03": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 2.4932251997887347,
+                "net_loss": 739672.4763999999
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 3.009047875254826,
+                "net_loss": 895127.65
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 3.1734200771019156,
+                "net_loss": 910120.926
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 3.1344248700571105,
+                "net_loss": 1072221.861
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 2.366860984554936,
+                "net_loss": 892933.084,
+                "eta": 5.9
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 17.366816185378696,
+                "ci95": [
+                  9.949391561673536,
+                  24.269205482088793
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_price": {
+                "saving_pct": 18.72811015884717,
+                "ci95": [
+                  11.541370797743653,
+                  25.409372719359695
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_top_score": {
+                "saving_pct": 31.01497896059032,
+                "ci95": [
+                  25.895123777194055,
+                  36.0672567499366
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 17.16372820608806,
+                "ci95": [
+                  9.734895220433271,
+                  23.871636126708058
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              }
+            }
+          },
+          "0.05": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 4.130530285454788,
+                "net_loss": 668740.3307
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 5.008662859286535,
+                "net_loss": 984470.896
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 5.1814264348014945,
+                "net_loss": 1002357.025
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 5.11084017394824,
+                "net_loss": 1070122.4440000001
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 2.366860984554936,
+                "net_loss": 892933.084,
+                "eta": 5.9
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 32.071091850743755,
+                "ci95": [
+                  23.431591164439688,
+                  39.22556074788588
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_price": {
+                "saving_pct": 33.28322004826573,
+                "ci95": [
+                  25.20689663104279,
+                  40.087512311959095
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_top_score": {
+                "saving_pct": 37.50805485395464,
+                "ci95": [
+                  31.360553408495093,
+                  42.98411702716526
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 25.107452878294303,
+                "ci95": [
+                  16.92956663887591,
+                  31.88839546287605
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              }
+            }
+          }
+        },
+        "bp2": {
+          "0.01": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 0.856907334554196,
+                "net_loss": 918213.2077
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 1.01387538316493,
+                "net_loss": 952221.287
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 1.0859424746654558,
+                "net_loss": 953726.4369999999
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 1.1051932730799796,
+                "net_loss": 1091888.23
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 0.7305431193203975,
+                "net_loss": 1009558.557,
+                "eta": 6.4
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 3.5714470747806315,
+                "ci95": [
+                  -1.6035977107926238,
+                  8.560193440846215
+                ],
+                "p_one_sided": 0.0835,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": 3.7236284874003136,
+                "ci95": [
+                  -1.6204557513263307,
+                  8.910091030012461
+                ],
+                "p_one_sided": 0.087,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 15.905934099133935,
+                "ci95": [
+                  11.863088867245562,
+                  20.05580131682263
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 9.04804864132313,
+                "ci95": [
+                  5.044030616942301,
+                  13.091242488764784
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              }
+            }
+          },
+          "0.03": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 2.5667731219365315,
+                "net_loss": 750472.9564
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 3.0189200795699667,
+                "net_loss": 808281.992
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 3.1512076173928496,
+                "net_loss": 810506.1328
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 3.1082635286219884,
+                "net_loss": 1035625.6569999999
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 2.4280686513088074,
+                "net_loss": 814150.2069999999,
+                "eta": 5.6000000000000005
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 7.152087535311557,
+                "ci95": [
+                  -1.4039832108983967,
+                  14.456718036206535
+                ],
+                "p_one_sided": 0.047,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": 7.40687503407377,
+                "ci95": [
+                  -0.7470032649167341,
+                  14.141629110016956
+                ],
+                "p_one_sided": 0.034,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 27.534341069342585,
+                "ci95": [
+                  22.130856534054487,
+                  32.657620570358745
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 7.8213147957843505,
+                "ci95": [
+                  0.06880736055009049,
+                  14.315167052507476
+                ],
+                "p_one_sided": 0.0235,
+                "significant": true
+              }
+            }
+          },
+          "0.05": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 4.2243162264486225,
+                "net_loss": 651223.5578
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 5.02445838619076,
+                "net_loss": 813562.4889
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 5.167605348760298,
+                "net_loss": 814803.534
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 5.118244327184596,
+                "net_loss": 1044371.8219999999
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 2.4280686513088074,
+                "net_loss": 814150.2069999999,
+                "eta": 5.6000000000000005
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 19.954082607654986,
+                "ci95": [
+                  10.462010773106426,
+                  27.61870111300959
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_price": {
+                "saving_pct": 20.076002296769605,
+                "ci95": [
+                  10.461612067473034,
+                  27.668676396502104
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_top_score": {
+                "saving_pct": 37.64447258325205,
+                "ci95": [
+                  32.17002842481798,
+                  42.98766639816185
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 20.011866090454717,
+                "ci95": [
+                  11.674754746992924,
+                  26.76401524430417
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              }
+            }
+          }
+        },
+        "bp3": {
+          "0.01": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 0.8672731490850935,
+                "net_loss": 886266.0976
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 1.0074584503600885,
+                "net_loss": 893291.327
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 1.075083049918801,
+                "net_loss": 895922.439
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 1.1441884801247848,
+                "net_loss": 1087472.837
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 0.8356820952766438,
+                "net_loss": 911111.162,
+                "eta": 6.1000000000000005
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 0.7864432562659188,
+                "ci95": [
+                  -4.241606644589184,
+                  5.663196788324295
+                ],
+                "p_one_sided": 0.3625,
+                "significant": false
+              },
+              "rolling_price": {
+                "saving_pct": 1.0778099732358548,
+                "ci95": [
+                  -3.963029505363936,
+                  5.882483687012659
+                ],
+                "p_one_sided": 0.3235,
+                "significant": false
+              },
+              "rolling_top_score": {
+                "saving_pct": 18.502231279179984,
+                "ci95": [
+                  14.26977185860008,
+                  22.82808241970895
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 2.7268971598879297,
+                "ci95": [
+                  -2.437749175084699,
+                  7.681056090650261
+                ],
+                "p_one_sided": 0.144,
+                "significant": false
+              }
+            }
+          },
+          "0.03": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 2.5810878181934855,
+                "net_loss": 709393.2711
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 3.020894520432995,
+                "net_loss": 778953.932
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 3.154169278687392,
+                "net_loss": 779504.7009999999
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 3.057915286614772,
+                "net_loss": 1031514.715
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 2.283440858091999,
+                "net_loss": 784739.656,
+                "eta": 5.5
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 8.930009599078577,
+                "ci95": [
+                  1.161445442081653,
+                  15.869005030949625
+                ],
+                "p_one_sided": 0.0125,
+                "significant": true
+              },
+              "rolling_price": {
+                "saving_pct": 8.994356263670563,
+                "ci95": [
+                  1.5310501189344972,
+                  15.233430602479254
+                ],
+                "p_one_sided": 0.011,
+                "significant": true
+              },
+              "rolling_top_score": {
+                "saving_pct": 31.22800278229671,
+                "ci95": [
+                  26.324858295714147,
+                  36.01402844164484
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 9.601449897926395,
+                "ci95": [
+                  2.7422375523380396,
+                  15.896649393884065
+                ],
+                "p_one_sided": 0.004,
+                "significant": true
+              }
+            }
+          },
+          "0.05": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 4.255413670041315,
+                "net_loss": 631307.0223000001
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 5.040747523310742,
+                "net_loss": 750341.721
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 5.133546243873063,
+                "net_loss": 758267.9632000001
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 5.102942410496128,
+                "net_loss": 988763.3319999999
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 3.973068626628297,
+                "net_loss": 771065.409,
+                "eta": 5.1000000000000005
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 15.864065047770422,
+                "ci95": [
+                  8.271612586947214,
+                  22.57817502952298
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_price": {
+                "saving_pct": 16.743545430062294,
+                "ci95": [
+                  8.924520308193346,
+                  23.52010763777034
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_top_score": {
+                "saving_pct": 36.15185738906426,
+                "ci95": [
+                  31.429297481102573,
+                  41.066044275310624
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 18.12536071113001,
+                "ci95": [
+                  11.118407455423483,
+                  24.557171855259096
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              }
+            }
+          }
+        },
+        "bp4": {
+          "0.01": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 0.9344041384280488,
+                "net_loss": 940035.7620000001
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 1.015356213812201,
+                "net_loss": 1186281.788
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 1.0963082891963531,
+                "net_loss": 1200612.908
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 1.0889041359599978,
+                "net_loss": 1122681.5869999998
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 0.0019744408630281013,
+                "net_loss": 1157112.588,
+                "eta": 8.5
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 20.75780210831325,
+                "ci95": [
+                  16.614375433603907,
+                  24.45746036021793
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_price": {
+                "saving_pct": 21.703676869014636,
+                "ci95": [
+                  17.355096328936117,
+                  25.82135615183476
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_top_score": {
+                "saving_pct": 16.268711192463886,
+                "ci95": [
+                  12.191062060287821,
+                  20.467806306042174
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 18.760216443172954,
+                "ci95": [
+                  14.56620126676415,
+                  22.816209059987802
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              }
+            }
+          },
+          "0.03": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 2.7602683265132857,
+                "net_loss": 782254.7143999999
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 3.0144775876281535,
+                "net_loss": 1343311.987
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 3.1862539427115983,
+                "net_loss": 1379002.467
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 3.3062012251405557,
+                "net_loss": 1105127.5469999998
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 1.5346341607885916,
+                "net_loss": 1113030.848,
+                "eta": 6.7
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 41.76671376639774,
+                "ci95": [
+                  37.175575497263985,
+                  45.52109877539245
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_price": {
+                "saving_pct": 43.27387128597501,
+                "ci95": [
+                  38.54643609754986,
+                  47.73495296286931
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_top_score": {
+                "saving_pct": 29.215888562046665,
+                "ci95": [
+                  24.613773103038607,
+                  33.77805086778905
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 29.718505483865986,
+                "ci95": [
+                  24.50108302143343,
+                  34.28661672196576
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              }
+            }
+          },
+          "0.05": {
+            "controllers": {
+              "router": {
+                "intervention_rate_pct": 4.599953600639719,
+                "net_loss": 713308.7466000001
+              },
+              "router_no_shift": {
+                "intervention_rate_pct": 5.015079792091377,
+                "net_loss": 1661086.6210000003
+              },
+              "rolling_price": {
+                "intervention_rate_pct": 5.259416848891105,
+                "net_loss": 1700760.9079999998
+              },
+              "rolling_top_score": {
+                "intervention_rate_pct": 5.3364200425492,
+                "net_loss": 1114080.163
+              },
+              "hindsight_fixed_price": {
+                "intervention_rate_pct": 1.5346341607885916,
+                "net_loss": 1113030.848,
+                "eta": 6.7
+              }
+            },
+            "router_saving_vs": {
+              "router_no_shift": {
+                "saving_pct": 57.05770321775412,
+                "ci95": [
+                  52.62079649781185,
+                  60.65445572765337
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_price": {
+                "saving_pct": 58.05943426587743,
+                "ci95": [
+                  53.16374657375086,
+                  61.84451244230898
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "rolling_top_score": {
+                "saving_pct": 35.973301537009775,
+                "ci95": [
+                  31.307212372165587,
+                  40.384455046156624
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              },
+              "hindsight_fixed_price": {
+                "saving_pct": 35.91294006974369,
+                "ci95": [
+                  30.334358881318874,
+                  40.61817489703777
+                ],
+                "p_one_sided": 0.0,
+                "significant": true
+              }
+            }
+          }
+        }
+      },
+      "cross_detector": {
+        "0.01": {
+          "bp1": {
+            "saving_pct": 8.106891743718544,
+            "ci95": [
+              3.4338131166277988,
+              12.917952156925187
+            ],
+            "p_one_sided": 0.0005,
+            "significant": true
+          },
+          "bp2": {
+            "saving_pct": 9.81639326728669,
+            "ci95": [
+              4.800984101990009,
+              14.588448970476795
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp3": {
+            "saving_pct": 6.565557405114943,
+            "ci95": [
+              1.5511961134145544,
+              11.565386185342307
+            ],
+            "p_one_sided": 0.003,
+            "significant": true
+          },
+          "bp4": {
+            "saving_pct": 11.909969633687172,
+            "ci95": [
+              8.114708946097458,
+              15.932800093015736
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          }
+        },
+        "0.03": {
+          "bp1": {
+            "saving_pct": 12.201907868637848,
+            "ci95": [
+              4.807237975021834,
+              19.57427373472658
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp2": {
+            "saving_pct": 13.465459779491132,
+            "ci95": [
+              6.649533153404332,
+              20.705461308247223
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp3": {
+            "saving_pct": 8.454400576284238,
+            "ci95": [
+              1.2899512119845584,
+              15.336056016044017
+            ],
+            "p_one_sided": 0.01,
+            "significant": true
+          },
+          "bp4": {
+            "saving_pct": 16.981219755497065,
+            "ci95": [
+              12.419689056127355,
+              21.855276648728832
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          }
+        },
+        "0.05": {
+          "bp1": {
+            "saving_pct": 15.668042435891904,
+            "ci95": [
+              6.8084737837955105,
+              24.351062941765726
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp2": {
+            "saving_pct": 13.399660509025887,
+            "ci95": [
+              4.715123876555054,
+              22.12556822748134
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          },
+          "bp3": {
+            "saving_pct": 10.667584554127945,
+            "ci95": [
+              3.1054822853446256,
+              18.66024439259258
+            ],
+            "p_one_sided": 0.0015,
+            "significant": true
+          },
+          "bp4": {
+            "saving_pct": 20.937207823661907,
+            "ci95": [
+              15.571516287928814,
+              26.067786669250406
+            ],
+            "p_one_sided": 0.0,
+            "significant": true
+          }
+        }
+      },
+      "calibration_fairness": {
+        "mg_ecfm": {
+          "raw": {
+            "0.01": 718388.6033000001,
+            "0.02": 623513.1771000001,
+            "0.03": 568634.0928999999,
+            "0.05": 492203.7432
+          },
+          "recalibrated": {
+            "0.01": 743300.204,
+            "0.02": 642519.4082,
+            "0.03": 589246.6214,
+            "0.05": 516275.3095
+          },
+          "brier_raw": 0.02744368142458459,
+          "brier_recalibrated": 0.028109118858067956,
+          "n_cal_rows": 20655,
+          "n_cal_frauds": 1046,
+          "n_eval": 181881
+        },
+        "bp1": {
+          "raw": {
+            "0.01": 815962.5390000001,
+            "0.02": 778490.159,
+            "0.03": 773822.926,
+            "0.05": 773822.926
+          },
+          "recalibrated": {
+            "0.01": 740161.8599,
+            "0.02": 631658.4759,
+            "0.03": 564336.0611,
+            "0.05": 496982.233
+          },
+          "brier_raw": 0.256307761537213,
+          "brier_recalibrated": 0.026496579415863364,
+          "n_cal_rows": 20655,
+          "n_cal_frauds": 1046,
+          "n_eval": 181881
+        },
+        "bp2": {
+          "raw": {
+            "0.01": 832524.979,
+            "0.02": 727883.691,
+            "0.03": 704573.112,
+            "0.05": 704573.112
+          },
+          "recalibrated": {
+            "0.01": 773851.5487,
+            "0.02": 657352.9533,
+            "0.03": 564725.7603,
+            "0.05": 484160.287
+          },
+          "brier_raw": 0.13750921914248132,
+          "brier_recalibrated": 0.026512400730349255,
+          "n_cal_rows": 20655,
+          "n_cal_frauds": 1046,
+          "n_eval": 181881
+        },
+        "bp3": {
+          "raw": {
+            "0.01": 782237.0290000001,
+            "0.02": 681922.574,
+            "0.03": 675486.868,
+            "0.05": 654612.3799999999
+          },
+          "recalibrated": {
+            "0.01": 720234.2114,
+            "0.02": 641028.3709,
+            "0.03": 566903.4617,
+            "0.05": 487891.1989
+          },
+          "brier_raw": 0.12074502645429293,
+          "brier_recalibrated": 0.026793748215831338,
+          "n_cal_rows": 20655,
+          "n_cal_frauds": 1046,
+          "n_eval": 181881
+        },
+        "bp4": {
+          "raw": {
+            "0.01": 995779.6089999999,
+            "0.02": 975460.469,
+            "0.03": 975460.469,
+            "0.05": 975460.469
+          },
+          "recalibrated": {
+            "0.01": 767666.8468,
+            "0.02": 671640.5486000001,
+            "0.03": 598179.3918,
+            "0.05": 517799.4242
+          },
+          "brier_raw": 0.6038768051495528,
+          "brier_recalibrated": 0.029469888428757182,
+          "n_cal_rows": 20655,
+          "n_cal_frauds": 1046,
+          "n_eval": 181881
+        },
+        "mg_lowest_raw": {
+          "0.01": true,
+          "0.02": true,
+          "0.03": true,
+          "0.05": true
+        },
+        "mg_lowest_recalibrated": {
+          "0.01": false,
+          "0.02": false,
+          "0.03": false,
+          "0.05": false
+        },
+        "gap_to_best_recalibrated_bp_pct": {
+          "0.01": -3.2025683083234884,
+          "0.02": -1.7194311031012617,
+          "0.03": -4.414135834496275,
+          "0.05": -6.633138520921267
+        },
+        "best_recalibrated_bp": {
+          "0.01": "bp3",
+          "0.02": "bp1",
+          "0.03": "bp1",
+          "0.05": "bp2"
+        }
+      },
+      "seconds": 183.4663896560669
+    }
+  }
+}
