@@ -29,17 +29,16 @@ sys.path.insert(0, str(ROOT / "paper" / "experiments"))
 from experiments.compare_with_prior_work import BUDGETS, cost_curve, pooled  # noqa: E402
 from router_replay import replay  # noqa: E402
 
-V2 = ROOT / "reports/paper_runs/v2"
-MG_SEEDS = [42, 1, 2, 3, 4]
-BP_SEEDS = [42, 1, 2]
+from runs import BP_SEEDS as ALL_BP_SEEDS, MG_SEEDS, out as out_path, part  # noqa: E402
+
+DATASET = sys.argv[1] if len(sys.argv) > 1 else "ieee_cis"
+BP_SEEDS = ALL_BP_SEEDS[DATASET]
 BASELINES = ["bp1", "bp2", "bp3", "bp4"]
 RHO = 0.03
 
 
 def run_dir(model: str, seed: int) -> Path:
-    if seed == 42:
-        return V2 / "ieee_cis_full"
-    return V2 / (f"seeds/ieee_cis_seed{seed}" if model == "mg_ecfm" else f"seeds/ieee_cis_{model}_seed{seed}")
+    return part(DATASET, model, seed)
 
 
 def load(model: str, seed: int) -> pd.DataFrame:
@@ -59,7 +58,7 @@ def main() -> None:
     ref = None
     for model in ["mg_ecfm"] + BASELINES:
         per[model] = {}
-        for s in (MG_SEEDS if model == "mg_ecfm" else BP_SEEDS):
+        for s in (MG_SEEDS if model == "mg_ecfm" else BP_SEEDS[model]):
             d = load(model, s)
             ids = d.tx_id.to_numpy()
             if ref is None:
@@ -101,7 +100,7 @@ def main() -> None:
     out = {"rho": RHO, "caps": caps, "mg_seeds": MG_SEEDS, "bp_seeds": BP_SEEDS,
            "per_seed": {m: {str(s): v for s, v in rows.items()} for m, rows in per.items()},
            "summary": summ, "mg_lowest_at_cap": robust, "mg_pr_auc_rank_vs_baseline_means": pr_rank}
-    dst = V2 / "baseline_seed_summary.json"
+    dst = out_path(f"baseline_seed_summary_{DATASET}.json")
     dst.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps({"summary": summ, "mg_lowest_at_cap": robust, "pr_rank": pr_rank}, indent=1))
     print("wrote", dst)

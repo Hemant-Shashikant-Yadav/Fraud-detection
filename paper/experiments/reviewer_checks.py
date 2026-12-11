@@ -190,7 +190,8 @@ def main() -> None:
         print(name, "calibration fairness:", {k: v for k, v in ds["calibration_fairness"].items() if k.startswith(("mg_", "gap", "best"))}, flush=True)
         ds["seconds"] = time.time() - t0
         out["datasets"][name] = ds
-    dst = ROOT / "reports/paper_runs/v2/reviewer_checks.json"
+    from runs import out as out_path
+    dst = out_path("reviewer_checks.json")
     dst.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print("wrote", dst)
 

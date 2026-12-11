@@ -223,6 +223,17 @@ class TemporalNodeMemory(nn.Module):
     def capacity(self) -> int:
         return int(self.memory.shape[0])
 
+    def _apply(self, fn, recurse=True):
+        # The state store stays on the CPU: it is read and written per event from
+        # Python (key lookup, growth, sequential commits), and its inputs are built
+        # on the CPU.  A parent module moved to a GPU keeps this child on the CPU;
+        # the decayed states it returns are moved to the parent's device there, and
+        # gradients through ``W_mem`` flow across the copy as usual.
+        super()._apply(fn, recurse)
+        if any(t.device.type != "cpu" for t in list(self.parameters()) + list(self.buffers())):
+            super()._apply(lambda t: t.cpu(), recurse)
+        return self
+
     @property
     def memory_dim(self) -> int:
         return int(self.config.memory_dim)

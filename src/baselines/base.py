@@ -357,7 +357,17 @@ class KNNNeighborIndex:
     *other* reference nodes; ``query(Z)`` links unseen transactions to their
     ``k`` nearest reference nodes, which is how the graph baselines score a new
     transaction inductively in O(k) message passing without re-training.
+
+    The search is exact on both backends.  On a CUDA device the distances are
+    computed by brute force in float32 blocks, the ``k + margin`` best
+    candidates are kept, and they are re-ranked in float64 on the CPU, ties
+    broken by reference id.  ``MG_ECFM_KNN_BACKEND=cpu`` forces the sklearn
+    search (all cores, ``MG_ECFM_KNN_JOBS``).  The two backends return the same
+    neighbour distances; among exactly equidistant points (duplicate rows) they
+    may pick different, equally near, ids.
     """
+
+    MARGIN = 16
 
     def __init__(self, k: int) -> None:
         if k < 1:
@@ -366,20 +376,157 @@ class KNNNeighborIndex:
         self.k: int = int(k)
         self._nn = None
         self.n_ref: int = 0
+        self._gpu = None            # (R_gpu, r2_gpu, mean) on the CUDA backend
+        self._Z_ref = None          # reference rows (CPU) for float64 re-ranking
+        self._self_cache = None     # (k+1) neighbours of the reference rows
 
-    def fit(self, Z_ref: np.ndarray) -> "KNNNeighborIndex":
+    @staticmethod
+    def _backend() -> str:
+        default = "cpu" if os.environ.get("MG_ECFM_DEVICE", "").strip().lower() == "cpu" else "auto"
+        backend = os.environ.get("MG_ECFM_KNN_BACKEND", default).strip().lower()
+        if backend == "cpu":
+            return "cpu"
+        if not torch.cuda.is_available():
+            if backend in ("gpu", "cuda"):
+                print("[knn] GPU requested but CUDA unavailable; using CPU", flush=True)
+            return "cpu"
+        return "gpu" if backend in ("gpu", "cuda") else "auto"
+
+    def _fit_cpu(self, Z_ref: np.ndarray) -> None:
         from sklearn.neighbors import NearestNeighbors
 
+        # Exact search; queries run on all cores (MG_ECFM_KNN_JOBS=1 restores one thread).
+        # The neighbours do not depend on the number of threads.
+        jobs = int(os.environ.get("MG_ECFM_KNN_JOBS", "-1"))
+        self._nn = NearestNeighbors(n_neighbors=self.k + 1, algorithm="auto", n_jobs=jobs).fit(Z_ref)
+
+    def _fit_gpu(self, Z_ref: np.ndarray) -> None:
+        mean = Z_ref.mean(axis=0, dtype=np.float64)
+        R = torch.as_tensor(np.ascontiguousarray(Z_ref - mean, dtype=np.float32), device="cuda")
+        self._gpu = (R, (R * R).sum(dim=1), mean)
+
+    def fit(self, Z_ref: np.ndarray) -> "KNNNeighborIndex":
         self.n_ref = int(Z_ref.shape[0])
         if self.n_ref < 2:
             raise ValueError("a k-NN graph needs at least two reference nodes")
         self.k = min(self.k_requested, self.n_ref - 1)
-        self._nn = NearestNeighbors(n_neighbors=self.k + 1, algorithm="auto").fit(Z_ref)
+        self._self_cache, self._Z_ref, self._nn, self._gpu = None, Z_ref, None, None
+        backend = self._backend()
+        if backend == "cpu" or (backend == "auto" and self.n_ref < 200_000):
+            self._fit_cpu(Z_ref)
+            return self
+        try:
+            self._fit_gpu(Z_ref)
+            if backend == "auto":
+                # Both searches are exact; keep whichever is faster on this data.  The
+                # tree search is fast for some low-dimensional views and very slow for
+                # others (many near-equidistant points), the GPU cost is predictable.
+                self._fit_cpu(Z_ref)
+                probe = Z_ref[np.random.default_rng(0).choice(self.n_ref, 2048, replace=False)]
+                t = time.perf_counter(); self._nn.kneighbors(probe[:512], n_neighbors=self.k + 1, return_distance=False)
+                t_cpu = (time.perf_counter() - t) / 512
+                t = time.perf_counter(); self._gpu_kneighbors(probe, self.k + 1); torch.cuda.synchronize()
+                t_gpu = (time.perf_counter() - t) / 2048
+                if t_cpu <= t_gpu:
+                    self._gpu = None
+                    torch.cuda.empty_cache()
+                else:
+                    self._nn = None
+                print(f"[knn] n={self.n_ref} d={Z_ref.shape[1]}: cpu {t_cpu * 1e3:.2f} ms/row, "
+                      f"gpu {t_gpu * 1e3:.2f} ms/row -> {'gpu' if self._gpu is not None else 'cpu'}", flush=True)
+        except torch.OutOfMemoryError:
+            print("[knn] GPU out of memory during fit; using CPU", flush=True)
+            self._gpu = None
+            torch.cuda.empty_cache()
+            if self._nn is None:
+                self._fit_cpu(Z_ref)
         return self
+
+    # ------------------------------------------------------------------ search
+    @torch.no_grad()
+    def _gpu_kneighbors(self, Z: np.ndarray, n: int) -> np.ndarray:
+        R, r2, mean = self._gpu
+        n_ref = R.shape[0]
+        cand = min(n + self.MARGIN, n_ref)
+        bq = int(os.environ.get("MG_ECFM_KNN_QCHUNK", "2048"))
+        br = int(os.environ.get("MG_ECFM_KNN_RCHUNK", "65536"))
+        Zr = self._Z_ref
+        out = np.empty((Z.shape[0], n), dtype=np.int64)
+        for qs in range(0, Z.shape[0], bq):
+            Zq = np.asarray(Z[qs:qs + bq], dtype=np.float64)
+            q = torch.as_tensor(Zq - mean, dtype=torch.float32, device="cuda")
+            best_d = torch.full((q.shape[0], 0), float("inf"), device="cuda")
+            best_i = torch.empty((q.shape[0], 0), dtype=torch.long, device="cuda")
+            for rs in range(0, n_ref, br):
+                d = torch.addmm(r2[rs:rs + br].unsqueeze(0), q, R[rs:rs + br].T, alpha=-2.0)
+                dv, di = self._block_topk(d, cand)
+                best_d = torch.cat([best_d, dv], dim=1)
+                best_i = torch.cat([best_i, di + rs], dim=1)
+                if best_d.shape[1] > cand:
+                    best_d, sel = torch.topk(best_d, cand, dim=1, largest=False, sorted=False)
+                    best_i = torch.gather(best_i, 1, sel)
+            ids = best_i.cpu().numpy()
+            # exact float64 re-rank of the candidates, ties broken by reference id
+            exact = ((np.asarray(Zr[ids], dtype=np.float64) - Zq[:, None, :]) ** 2).sum(axis=2)
+            order = np.lexsort((ids, exact), axis=1)[:, :n]
+            out[qs:qs + bq] = np.take_along_axis(ids, order, axis=1)
+        return out
+
+    GROUP = 128
+
+    @classmethod
+    def _block_topk(cls, d: torch.Tensor, c: int) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Exact ``c`` smallest entries per row of ``d`` (unsorted).
+
+        The columns are cut into groups of ``GROUP``; the ``c`` groups with the
+        smallest minima must hold every one of the ``c`` smallest entries (any
+        other group's minimum is beaten by ``c`` entries from distinct groups),
+        so a full top-k over the row is replaced by a cheap group minimum, a
+        top-k over the group minima and a top-k over ``c * GROUP`` entries.
+        """
+        rows, cols = d.shape
+        g = cls.GROUP
+        if cols <= c * g * 2:
+            return torch.topk(d, min(c, cols), dim=1, largest=False, sorted=False)
+        pad = (-cols) % g
+        if pad:
+            d = torch.cat([d, d.new_full((rows, pad), float("inf"))], dim=1)
+        n_groups = d.shape[1] // g
+        gmin = d.view(rows, n_groups, g).amin(dim=2)
+        _, gsel = torch.topk(gmin, c, dim=1, largest=False, sorted=False)
+        cols_sel = (gsel.unsqueeze(2) * g + torch.arange(g, device=d.device)).reshape(rows, -1)
+        vals = torch.gather(d, 1, cols_sel)
+        dv, pos = torch.topk(vals, c, dim=1, largest=False, sorted=False)
+        return dv, torch.gather(cols_sel, 1, pos)
+
+    def _kneighbors(self, Z: np.ndarray, n: int) -> np.ndarray:
+        if self._gpu is not None:
+            try:
+                return self._gpu_kneighbors(Z, n)
+            except torch.OutOfMemoryError:
+                # same exact search on the CPU rather than failing a long run
+                print("[knn] GPU out of memory; switching this index to the CPU", flush=True)
+                self._gpu = None
+                torch.cuda.empty_cache()
+                if self._nn is None:
+                    self._fit_cpu(self._Z_ref)
+        return self._nn.kneighbors(Z, n_neighbors=n, return_distance=False)
+
+    def _is_reference(self, Z: np.ndarray) -> bool:
+        R = self._Z_ref
+        return R is not None and (Z is R or (Z.shape == R.shape and np.array_equal(Z, R)))
+
+    def _self_neighbors(self) -> np.ndarray:
+        if self._self_cache is None:
+            self._self_cache = np.asarray(self._kneighbors(self._Z_ref, self.k + 1))
+        return self._self_cache
 
     def train_neighbors(self, Z_ref: np.ndarray) -> np.ndarray:
         """``(n_ref, k)`` neighbour ids excluding each node itself."""
-        nbrs = self._nn.kneighbors(Z_ref, n_neighbors=self.k + 1, return_distance=False)
+        if self._is_reference(Z_ref):
+            nbrs = self._self_neighbors()
+        else:
+            nbrs = self._kneighbors(Z_ref, self.k + 1)
         own = nbrs == np.arange(nbrs.shape[0])[:, None]
         no_self = ~own.any(axis=1)
         own[no_self, -1] = True              # duplicates hid self: drop farthest
@@ -390,4 +537,6 @@ class KNNNeighborIndex:
 
     def query(self, Z: np.ndarray) -> np.ndarray:
         """``(M, k)`` reference-node ids nearest to each row of ``Z``."""
-        return self._nn.kneighbors(Z, n_neighbors=self.k, return_distance=False).astype(np.int64)
+        if self._is_reference(Z):            # same search as train_neighbors: reuse it
+            return self._self_neighbors()[:, :self.k].astype(np.int64)
+        return np.asarray(self._kneighbors(Z, self.k)).astype(np.int64)

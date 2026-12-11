@@ -55,6 +55,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import gc
 import json
 import math
 import sys
@@ -169,11 +170,25 @@ class AnalystAssistLayer:
 
     def fit(self, history: pd.DataFrame) -> "AnalystAssistLayer":
         """Standardiser on historical rows; index seeded with their verified labels."""
-        s = self._slog(history[self.feature_names].to_numpy(dtype=np.float64))
-        self.mean_ = s.mean(axis=0)
-        std = s.std(axis=0)
-        self.scale_ = np.where(std > 1e-9, std, 1.0)
-        self._vectors = np.zeros((0, len(self.feature_names)), dtype=np.float64)
+        n = len(history)
+        d = len(self.feature_names)
+        chunk = 65536
+        if n == 0:
+            self.mean_ = np.zeros(d, dtype=np.float64)
+            self.scale_ = np.ones(d, dtype=np.float64)
+        else:
+            acc = np.zeros(d, dtype=np.float64)
+            for start in range(0, n, chunk):
+                blk = self._slog(history[self.feature_names].iloc[start:start + chunk].to_numpy(dtype=np.float64))
+                acc += blk.sum(axis=0)
+            self.mean_ = acc / n
+            sq = np.zeros(d, dtype=np.float64)
+            for start in range(0, n, chunk):
+                blk = self._slog(history[self.feature_names].iloc[start:start + chunk].to_numpy(dtype=np.float64))
+                sq += ((blk - self.mean_) ** 2).sum(axis=0)
+            std = np.sqrt(sq / n)
+            self.scale_ = np.where(std > 1e-9, std, 1.0)
+        self._vectors = np.zeros((0, d), dtype=np.float64)
         self._labels = np.zeros(0, dtype=np.int64)
         self._ids = np.zeros(0, dtype=np.int64)
         self.ingest(history)
@@ -192,10 +207,14 @@ class AnalystAssistLayer:
         """Append verified cases (called only when labels are released)."""
         if frame.empty:
             return
-        ids = frame["tx_id"].to_numpy(dtype=np.int64) if "tx_id" in frame.columns else \
-            np.arange(len(frame), dtype=np.int64) + self._ids.size
-        self._vectors = np.vstack([self._vectors, self._embed(frame)])[-self.max_index_size:]
-        self._labels = np.concatenate([self._labels, frame["label"].to_numpy().astype(np.int64)])[
+        n_full = len(frame)
+        take = min(n_full, self.max_index_size)
+        offset = n_full - take
+        tail = frame.iloc[offset:] if offset > 0 else frame
+        ids = tail["tx_id"].to_numpy(dtype=np.int64) if "tx_id" in tail.columns else \
+            np.arange(offset, n_full, dtype=np.int64) + self._ids.size
+        self._vectors = np.vstack([self._vectors, self._embed(tail)])[-self.max_index_size:]
+        self._labels = np.concatenate([self._labels, tail["label"].to_numpy().astype(np.int64)])[
             -self.max_index_size:]
         self._ids = np.concatenate([self._ids, ids])[-self.max_index_size:]
 
@@ -431,6 +450,23 @@ class ArmRun:
     extra: Dict[str, Any] = field(default_factory=dict)
 
 
+def _release_graph_memory(system: Any) -> None:
+    """Release multi-GB temporal node memory buffers once an arm finishes scoring."""
+    core = system.core if isinstance(system, AssistedSystem) else system
+    clf = getattr(core, "classifier", None)
+    graph = getattr(clf, "graph", None) if clf is not None else None
+    if graph is None:
+        return
+    import torch
+
+    graph.reset_state()
+    mem = graph.memory
+    mem.memory = torch.empty(0, dtype=mem.memory.dtype)
+    mem.last_update = torch.empty(0, dtype=torch.float64)
+    mem.n_updates = torch.empty(0, dtype=torch.long)
+    gc.collect()
+
+
 def build_arm_system(arm: str, splits: StreamSplits, hp: Mapping[str, Any], pc: Mapping[str, Any],
                      rules: Sequence, label_delay_windows: int, seed: int) -> MGECFMSystem:
     f = ARM_FLAGS[arm]
@@ -466,41 +502,73 @@ def run_ablation_study(source: str = "auto", profile: str = "fast", n_windows: i
     rules = candidate_feed(pc, hp, splits.feature_names, poison_rate,
                            current_step=int(splits.train["step"].max()), seed=seed)
 
-    # ---- fit the three independent pipelines ---------------------------------
-    fitted: Dict[str, Tuple[MGECFMSystem, float]] = {}
-    for arm in ("B1_xgboost_only", "B2_graph_gate_off", "B4_full_mg_ecfm"):
+    # ---- fit & evaluate arms sequentially to keep peak RAM <= 2 graph models --
+    fit_s: Dict[str, float] = {}
+    sys_by_src: Dict[str, Any] = {}
+    metrics_parts: List[pd.DataFrame] = []
+    pred_parts: List[pd.DataFrame] = []
+    kb_by_src: Dict[str, Dict[str, float]] = {}
+
+    def _fit_arm(arm: str) -> Tuple[MGECFMSystem, float]:
         system = build_arm_system(arm, splits, hp, pc, rules, label_delay_windows, seed)
         t0 = time.perf_counter()
         system.fit(splits)
-        fitted[arm] = (system, time.perf_counter() - t0)
+        elapsed = time.perf_counter() - t0
         if verbose:
-            print(f"[fit] {arm:<18s} {fitted[arm][1]:7.1f}s  tau={system.threshold_:.4f} "
+            print(f"[fit] {arm:<18s} {elapsed:7.1f}s  tau={system.threshold_:.4f} "
                   f"active_rules={len(system.active_rules())}", flush=True)
+        return system, elapsed
 
-    # ---- branch the full pipeline into the B3 / B4 / B5 arms -----------------
-    full, full_fit = fitted["B4_full_mg_ecfm"]
+    def _eval_arm(src_key: str, system: Any) -> Tuple[pd.DataFrame, pd.DataFrame]:
+        ev = DriftEvaluator(splits, {src_key: system}, loss_fn, labels={src_key: ARM_DESCRIPTIONS[src_key]})
+        m, p = ev.evaluate(verbose=verbose)
+        core = system.core if isinstance(system, AssistedSystem) else system
+        kb_by_src[src_key] = kb_diagnostics(core, splits.test, p0)
+        return m, p
+
+    for arm in ("B1_xgboost_only", "B2_graph_gate_off"):
+        system, fit_s[arm] = _fit_arm(arm)
+        m, p = _eval_arm(arm, system)
+        sys_by_src[arm] = system
+        metrics_parts.append(m)
+        pred_parts.append(p)
+        _release_graph_memory(system)
+
+    full, full_fit = _fit_arm("B4_full_mg_ecfm")
     static = clone_system(full)
     static.name = "B3_static_crc"
     static.crc_mode = "static"
     static.router.controller.mode = "static"
-    assisted_core = clone_system(full)
-    assisted_core.name = "B5_assist_on"
-    assist = AnalystAssistLayer(splits.feature_names, k=assist_k).fit(
-        pd.concat([splits.train, splits.calibration, splits.operating], ignore_index=True))
-    assisted = AssistedSystem(assisted_core, assist)
+    m_st, p_st = _eval_arm("B3_static_crc", static)
+    sys_by_src["B3_static_crc"] = static
+    metrics_parts.append(m_st)
+    pred_parts.append(p_st)
+    _release_graph_memory(static)
 
-    systems = {"B1_xgboost_only": fitted["B1_xgboost_only"][0],
-               "B2_graph_gate_off": fitted["B2_graph_gate_off"][0],
-               "B3_static_crc": static,
-               "B4_full_mg_ecfm": full,
-               "B5_assist_on": assisted}
-    labels = {k: ARM_DESCRIPTIONS[k] for k in systems}
-    evaluator = DriftEvaluator(splits, systems, loss_fn, labels=labels)
-    metrics, predictions = evaluator.evaluate(verbose=verbose)
+    assist_cols = list(splits.feature_names) + ["label"]
+    if all("tx_id" in df.columns for df in (splits.train, splits.calibration, splits.operating)):
+        assist_cols.append("tx_id")
+    assist = AnalystAssistLayer(splits.feature_names, k=assist_k).fit(
+        pd.concat([splits.train[assist_cols], splits.calibration[assist_cols], splits.operating[assist_cols]],
+                  ignore_index=True))
+    # B5_assist_on delegates decisions untouched to ``full``, so one pass scores both B4 and B5.
+    assisted = AssistedSystem(full, assist)
+    m_b5, p_b5 = _eval_arm("B5_assist_on", assisted)
+    m_b4 = m_b5.copy()
+    m_b4["model"] = "B4_full_mg_ecfm"
+    m_b4["model_label"] = ARM_DESCRIPTIONS["B4_full_mg_ecfm"]
+    p_b4 = p_b5.copy()
+    p_b4["model"] = "B4_full_mg_ecfm"
+    kb_by_src["B4_full_mg_ecfm"] = dict(kb_by_src["B5_assist_on"])
+    sys_by_src["B4_full_mg_ecfm"] = full
+    sys_by_src["B5_assist_on"] = assisted
+    metrics_parts.extend([m_b4, m_b5])
+    pred_parts.extend([p_b4, p_b5])
+
+    metrics = pd.concat(metrics_parts, ignore_index=True)
+    predictions = pd.concat(pred_parts, ignore_index=True)
 
     runs: Dict[str, ArmRun] = {}
-    fit_s = {"B1_xgboost_only": fitted["B1_xgboost_only"][1],
-             "B2_graph_gate_off": fitted["B2_graph_gate_off"][1]}
     source_arm = {"B1_xgboost_only": "B1_xgboost_only", "B2_graph_gate_off": "B2_graph_gate_off",
                   "B3_static_crc": "B3_static_crc", "B3_adaptive_crc": "B4_full_mg_ecfm",
                   "B4_full_mg_ecfm": "B4_full_mg_ecfm", "B5_assist_off": "B4_full_mg_ecfm",
@@ -510,7 +578,7 @@ def run_ablation_study(source: str = "auto", profile: str = "fast", n_windows: i
         m = metrics[metrics["model"] == src].copy()
         m["model"] = arm
         m["model_label"] = ARM_DESCRIPTIONS[arm]
-        runs[arm] = ArmRun(arm, systems[src], m.reset_index(drop=True),
+        runs[arm] = ArmRun(arm, sys_by_src[src], m.reset_index(drop=True),
                            predictions[predictions["model"] == src].reset_index(drop=True),
                            fit_s.get(src, full_fit))
 
@@ -519,9 +587,10 @@ def run_ablation_study(source: str = "auto", profile: str = "fast", n_windows: i
     rows: List[Dict[str, Any]] = []
     for arm in ARM_ORDER:
         run = runs[arm]
+        src = source_arm[arm]
         flags = ARM_FLAGS[arm]
         row: Dict[str, Any] = {"arm": arm, "description": ARM_DESCRIPTIONS[arm],
-                               "evaluated_run": source_arm[arm], **flags}
+                               "evaluated_run": src, **flags}
         row.update(pooled_metrics(run.predictions, loss_fn))
         prw = run.metrics["pr_auc"].to_numpy(dtype=np.float64)
         row["pr_auc_window_mean"] = float(np.nanmean(prw))
@@ -554,8 +623,7 @@ def run_ablation_study(source: str = "auto", profile: str = "fast", n_windows: i
         row["n_untraceable_frauds"] = rec.get("n_untraceable", 0.0)
         row["prevented_loss_ratio_pct"] = rec["prevented_loss_ratio_pct"]
         row["net_monetary_loss"] = row["total_monetary_loss"] - rec["recovered_value"] + rec["recovery_cost"]
-        row.update(kb_diagnostics(run.system.core if isinstance(run.system, AssistedSystem) else run.system,
-                                  splits.test, p0))
+        row.update(kb_by_src[src])
         same = (run.predictions["tx_id"].to_numpy() == ref_pred["tx_id"].to_numpy()).all() \
             if len(run.predictions) == len(ref_pred) else False
         if arm == "B5_assist_on" and same:

@@ -38,7 +38,12 @@ def main(run_dir: Path) -> None:
     beta = loss_fn.costs.beta_bypass
     preds = pd.read_csv(run_dir / "drift_evaluation_predictions.csv")
     pr = preds[preds.model == "mg_ecfm"].reset_index(drop=True)
-    splits = prepare_splits("paysim", 50, pc, None, None, sample_rows=2_000_000, sample_seed=SEED)
+    sp = json.loads((run_dir / "drift_evaluation_manifest.json").read_text())["splits"]
+    rows = sp.get("sample_rows")            # None = the full log; the same sample as the run otherwise
+    splits = prepare_splits("paysim", 50, pc, None, None, sample_rows=rows,
+                            sample_seed=sp.get("sample_seed") or SEED)
+    if not np.array_equal(np.sort(splits.test["tx_id"].to_numpy()), np.sort(pr.tx_id.unique())):
+        raise SystemExit("recovery_diagnosis: data sample differs from the run's test stream")
     canon = splits.canonical
     tracker = TaintedFlowTracker.from_frame(canon, "canonical", schema=EdgeSchema.by_name("paysim"),
                                             **TaintedFlowTracker.config_kwargs(hp, pc))

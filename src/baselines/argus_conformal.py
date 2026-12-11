@@ -302,13 +302,14 @@ class ARGUSConformal(BaselineModel):
                 opt.step()
                 last = float(loss.item())
             if use_val:
-                self.net.eval()
-                with torch.no_grad():
-                    v = F.cross_entropy(self.net(X_v), y_v, weight=w)
-                if stopper.step(float(v), self.net, epoch):
+                v = self._val_cross_entropy(X_v, y_v, w)
+                if stopper.step(v, self.net, epoch):
                     break
         stopper.restore(self.net)
         self.net.eval()
+        del X_t, y_t, X_v, y_v
+        if self.device.type == "cuda":
+            torch.cuda.empty_cache()
 
         # static split-conformal risk control on the calibration tail
         mc = self._mc_dropout(Z[ca])
@@ -333,6 +334,19 @@ class ARGUSConformal(BaselineModel):
 
     # ------------------------------------------------------------- inference
     @torch.no_grad()
+    def _val_cross_entropy(self, X_v: torch.Tensor, y_v: torch.Tensor, w: torch.Tensor) -> float:
+        """Weighted validation cross-entropy evaluated in VRAM-safe chunks."""
+        self.net.eval()
+        chunk = max(1, int(self.config.inference_chunk))
+        loss_sum = 0.0
+        weight_sum = 0.0
+        for s in range(0, X_v.shape[0], chunk):
+            xb, yb = X_v[s:s + chunk], y_v[s:s + chunk]
+            loss_sum += float(F.cross_entropy(self.net(xb), yb, weight=w, reduction="sum"))
+            weight_sum += float(w[yb].sum())
+        return loss_sum / max(weight_sum, 1e-12)
+
+    @torch.no_grad()
     def _mc_dropout(self, Z: np.ndarray) -> Dict[str, np.ndarray]:
         """``T`` seeded stochastic passes -> mean, std, entropy, mutual information."""
         cfg = self.config
@@ -348,13 +362,13 @@ class ARGUSConformal(BaselineModel):
                 p = torch.softmax(self.net(rep), dim=1)[:, 1].view(T, -1).double()
                 p_bar = p.mean(0)
                 h_bar = _binary_entropy(p_bar)
-                means.append(p_bar)
-                stds.append(p.std(0, unbiased=False))
-                ent.append(h_bar)
-                mi.append((h_bar - _binary_entropy(p).mean(0)).clamp(min=0.0))
+                means.append(p_bar.cpu())
+                stds.append(p.std(0, unbiased=False).cpu())
+                ent.append(h_bar.cpu())
+                mi.append((h_bar - _binary_entropy(p).mean(0)).clamp(min=0.0).cpu())
             self.net.eval()
-        return {"mean": torch.cat(means).cpu().numpy(), "std": torch.cat(stds).cpu().numpy(),
-                "entropy": torch.cat(ent).cpu().numpy(), "mutual_information": torch.cat(mi).cpu().numpy()}
+        return {"mean": torch.cat(means).numpy(), "std": torch.cat(stds).numpy(),
+                "entropy": torch.cat(ent).numpy(), "mutual_information": torch.cat(mi).numpy()}
 
     def _predict_fraud_proba(self, X: np.ndarray) -> np.ndarray:
         return self._mc_dropout(self.scaler.transform(X))["mean"]

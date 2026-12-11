@@ -21,11 +21,9 @@ sys.path.insert(0, str(ROOT / "paper" / "experiments"))
 
 from analyze_run import hindsight_fixed_price  # noqa: E402
 
-V2 = ROOT / "reports/paper_runs/v2"
-RUNS = {"paysim": {0.01: V2 / "budget_sweep/paysim_rho0.01", 0.03: V2 / "paysim_parts/mg_ecfm",
-                   0.05: V2 / "budget_sweep/paysim_rho0.05"},
-        "ieee_cis": {0.01: V2 / "budget_sweep/ieee_cis_rho0.01", 0.03: V2 / "ieee_cis_parts/mg_ecfm",
-                     0.05: V2 / "budget_sweep/ieee_cis_rho0.05"}}
+from runs import budget_run, out as out_path  # noqa: E402
+
+RUNS = {ds: {r: budget_run(ds, r) for r in (0.01, 0.03, 0.05)} for ds in ("paysim", "ieee_cis")}
 
 
 def main() -> None:
@@ -45,7 +43,7 @@ def main() -> None:
                 "best_fixed_at_router_rate": best,
                 "router_gain_vs_hindsight_pct": 100 * (best["net_loss"] - h["router_net_loss"]) / best["net_loss"]}
             print(ds, rho, {k: v for k, v in out[ds][f"{rho:.2f}"].items() if k != "best_fixed_at_router_rate"})
-    dst = V2 / "budget_sweep/summary.json"
+    dst = out_path("budget_sweep_summary.json")
     dst.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print("wrote", dst)
 

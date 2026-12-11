@@ -215,9 +215,10 @@ class CAREGNN(BaselineModel):
         if level == 0:
             return self.X_ref[nodes]
         h_c = self._embed(nodes, level - 1, collect)
+        nodes_cpu = nodes.detach().cpu()
         h_nbs = []
         for table in self.tables:
-            nb = table[nodes]
+            nb = table[nodes_cpu].to(self.device)
             h_nb = self._embed(nb.reshape(-1), level - 1)
             h_nbs.append(h_nb.view(nb.shape[0], nb.shape[1], -1))
         h, logits_c, dist = self.net.layers[level - 1](h_c, h_nbs, self._p(level - 1))
@@ -236,13 +237,17 @@ class CAREGNN(BaselineModel):
         cfg = self.config
         self.scaler.fit(X)
         Z = self.scaler.transform(X)
-        self.X_ref = self._to_tensor(Z)
         self.views_ = self._resolve_views(X.shape[1])
         self.indices, self.tables = [], []
         for view in self.views_:
-            index = KNNNeighborIndex(cfg.k_neighbors).fit(Z[:, view])
+            Z_view = Z[:, view]
+            index = KNNNeighborIndex(cfg.k_neighbors).fit(Z_view)
             self.indices.append(index)
-            self.tables.append(torch.as_tensor(index.train_neighbors(Z[:, view]), dtype=torch.long, device=self.device))
+            # Keep full neighbour tables on CPU; active mini-batches are copied on demand.
+            self.tables.append(torch.as_tensor(index.train_neighbors(Z_view), dtype=torch.long))
+        if self.device.type == "cuda":
+            torch.cuda.empty_cache()
+        self.X_ref = self._to_tensor(Z)
         R = len(self.views_)
         self.net = CARENetwork(X.shape[1], cfg, R).to(self.device)
         self.thresholds = [[RelationThreshold(cfg.p_init, cfg.rl_step_tau, cfg.rl_window,
@@ -304,7 +309,7 @@ class CAREGNN(BaselineModel):
                 break
             out = []
             for s in range(0, prev.shape[0], chunk):
-                nbs = [t[s:s + chunk] for t in self.tables]
+                nbs = [t[s:s + chunk].to(self.device) for t in self.tables]
                 h_nbs = [prev[nb] for nb in nbs]
                 s_nbs = [scores[level][nb] for nb in nbs]
                 out.append(layer(prev[s:s + chunk], h_nbs, self._p(level), s_nbs)[0])

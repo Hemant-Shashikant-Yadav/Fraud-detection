@@ -46,8 +46,9 @@ from experiments.run_drift_eval import select_budget_step  # noqa: E402
 from src.conformal.budgeted_crc import build_controller  # noqa: E402
 from src.conformal.router import PreTransactionRouter  # noqa: E402
 
-RUNS = {"paysim": ROOT / "reports/paper_runs/v2/paysim_fast",
-        "ieee_cis": ROOT / "reports/paper_runs/v2/ieee_cis_full"}
+from runs import MERGED, out as out_path  # noqa: E402
+
+RUNS = dict(MERGED)
 MODELS = ["mg_ecfm", "bp1", "bp2", "bp3", "bp4"]
 BUDGETS = [0.01, 0.03, 0.05]
 DELAY = 1
@@ -92,12 +93,12 @@ def check_exact_replay(d: pd.DataFrame, manifest: dict, results: pd.DataFrame) -
             "n_different": int((act != logged).sum())}
 
 
-def replay(d: pd.DataFrame, rho: float) -> dict:
+def replay(d: pd.DataFrame, rho: float, grid=None) -> dict:
     y, p, a, w = d.y.to_numpy(int), np.clip(d.p.to_numpy(float), 0, 1), d.amount.to_numpy(float), d.window.to_numpy()
     wins = np.unique(w)
     burn = w == wins[0]
     ctrl, router = make_router(rho)
-    sel = select_budget_step(ctrl, p[burn], a[burn], GRID)       # label-free, window 1 only
+    sel = select_budget_step(ctrl, p[burn], a[burn], grid or GRID)   # label-free, window 1 only
     act = np.zeros(len(d), np.int64)
     act[burn] = ctrl.decide_batch(p[burn], a[burn])              # burn-in actions (for label bookkeeping)
     eta_burn = ctrl._eta
@@ -153,7 +154,7 @@ def main() -> None:
                       f"{q['own_policy']['net_loss']:,.0f}", flush=True)
         ds["seconds"] = time.time() - t0
         out["datasets"][name] = ds
-    dst = ROOT / "reports/paper_runs/v2/router_replay.json"
+    dst = out_path("router_replay.json")
     dst.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print("wrote", dst)
 

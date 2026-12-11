@@ -28,13 +28,10 @@ sys.path.insert(0, str(ROOT / "paper" / "experiments"))
 
 from analyze_run import hindsight_fixed_price  # noqa: E402
 from experiments.compare_with_prior_work import BUDGETS, cost_curve, pooled  # noqa: E402
+from runs import MERGED, MG_SEEDS, out as out_path, part  # noqa: E402
 
-V2 = ROOT / "reports/paper_runs/v2"
-SEEDS = [42, 1, 2, 3, 4]
-SETS = {
-    "paysim": {"seed42": V2 / "paysim_parts/mg_ecfm", "merged": V2 / "paysim_fast"},
-    "ieee_cis": {"seed42": V2 / "ieee_cis_parts/mg_ecfm", "merged": V2 / "ieee_cis_full"},
-}
+SEEDS = MG_SEEDS
+SETS = {ds: {"merged": MERGED[ds]} for ds in ("paysim", "ieee_cis")}
 BASELINES = ["bp1", "bp2", "bp3", "bp4"]
 
 
@@ -75,7 +72,7 @@ def main() -> None:
         for b in BASELINES:
             d = merged[merged.model == b].sort_values("tx_id").reset_index(drop=True)
             base[b] = {"pr_auc": pooled(d)["pr_auc"], "caps": caps(d)}
-        runs = {42: cfg["seed42"]} | {s: V2 / f"seeds/{name}_seed{s}" for s in SEEDS[1:]}
+        runs = {s: part(name, "mg_ecfm", s) for s in SEEDS}
         per = {}
         ref_ids = None
         for s, run in runs.items():
@@ -97,7 +94,7 @@ def main() -> None:
         summ["pr_auc_rank_of_5"] = [per[s]["pr_auc_rank_of_5"] for s in SEEDS]
         out["datasets"][name] = {"per_seed": {str(s): per[s] for s in SEEDS}, "summary": summ,
                                  "baselines_seed42": base}
-    dst = V2 / "seed_summary.json"
+    dst = out_path("seed_summary.json")
     dst.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print("wrote", dst)
 

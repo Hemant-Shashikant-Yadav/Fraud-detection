@@ -18,9 +18,11 @@ from __future__ import annotations
 
 import copy
 import math
+import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 import torch
@@ -503,6 +505,31 @@ class TestComponents(unittest.TestCase):
         for i in range(5):
             self.assertNotIn(i, nb[i].tolist())
         self.assertEqual(KNNNeighborIndex(k=10).fit(Z).k, 4)
+
+    def test_knn_block_topk_is_exact(self) -> None:
+        rng = np.random.default_rng(3)
+        d = torch.as_tensor(rng.standard_normal((7, 5000)), dtype=torch.float32)
+        d[0, :300] = -5.0                                   # many ties in one group range
+        vals, ids = KNNNeighborIndex._block_topk(d, 12)
+        ref = torch.topk(d, 12, dim=1, largest=False).values
+        np.testing.assert_allclose(np.sort(vals.numpy(), 1), np.sort(ref.numpy(), 1))
+        np.testing.assert_allclose(torch.gather(d, 1, ids).numpy(), vals.numpy())
+
+    @unittest.skipUnless(torch.cuda.is_available(), "needs a CUDA device")
+    def test_knn_gpu_matches_cpu_distances(self) -> None:
+        rng = np.random.default_rng(4)
+        Z = rng.standard_normal((3000, 6))
+        Z[:200] = Z[200:400]                                # exact duplicates
+        Q = rng.standard_normal((500, 6))
+        out = {}
+        for backend in ("cpu", "gpu"):
+            with mock.patch.dict(os.environ, {"MG_ECFM_KNN_BACKEND": backend}):
+                idx = KNNNeighborIndex(k=5).fit(Z)
+                out[backend] = (idx.train_neighbors(Z), idx.query(Q))
+        for i, A in ((0, Z), (1, Q)):
+            dist = {b: np.sort(np.linalg.norm(Z[out[b][i]] - A[:, None, :], axis=2), 1) for b in out}
+            np.testing.assert_allclose(dist["gpu"], dist["cpu"], atol=1e-9)
+        self.assertFalse((out["gpu"][0] == np.arange(len(Z))[:, None]).any())
 
     def test_shared_preprocessing_helpers(self) -> None:
         X = np.array([[1.0, -1e6], [10.0, 0.0], [1e5, 1e6]])

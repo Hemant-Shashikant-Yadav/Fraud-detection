@@ -114,18 +114,22 @@ class KnowledgeBaseTriggerEncoder:
         """``hits``: (n, R) bool -> (n, 5) feature block."""
         n = hits.shape[0]
         out = np.zeros((n, self.n_features), dtype=np.float64)
-        if hits.shape[1] == 0:
+        if hits.shape[1] == 0 or n == 0:
             return out
         w = self._weight_vector()
-        hf = hits.astype(np.float64)
-        count = hf.sum(axis=1)
-        weighted = hf @ w
-        max_w = np.where(hits, w[None, :], 0.0).max(axis=1)
-        out[:, 0] = count
-        out[:, 1] = (count > 0).astype(np.float64)
-        out[:, 2] = weighted
-        out[:, 3] = max_w
-        out[:, 4] = np.where(count > 0, weighted / np.maximum(count, 1.0), 0.0)
+        chunk = 65536
+        for s in range(0, n, chunk):
+            h = hits[s:s + chunk]
+            hf = h.astype(np.float64)
+            count = hf.sum(axis=1)
+            weighted = hf @ w
+            max_w = np.where(h, w[None, :], 0.0).max(axis=1)
+            blk = out[s:s + chunk]
+            blk[:, 0] = count
+            blk[:, 1] = (count > 0).astype(np.float64)
+            blk[:, 2] = weighted
+            blk[:, 3] = max_w
+            np.divide(weighted, count, out=blk[:, 4], where=count > 0)
         return out
 
     def rule_hit_matrix(self, frame: pd.DataFrame) -> np.ndarray:
@@ -134,7 +138,24 @@ class KnowledgeBaseTriggerEncoder:
         return np.column_stack([np.asarray(r.evaluate(frame), dtype=bool) for r in self.rules])
 
     def transform_frame(self, frame: pd.DataFrame) -> np.ndarray:
-        return self._summarise(self.rule_hit_matrix(frame))
+        """Evaluate rules streaming one at a time to avoid ``(n, R)`` float buffers."""
+        n = len(frame)
+        out = np.zeros((n, self.n_features), dtype=np.float64)
+        if not self.rules or n == 0:
+            return out
+        count = out[:, 0]
+        weighted = out[:, 2]
+        max_w = out[:, 3]
+        for rule in self.rules:
+            hit = np.asarray(rule.evaluate(frame), dtype=bool)
+            w_r = float(self.weights[str(rule.rule_id)])
+            count += hit
+            weighted[hit] += w_r
+            if w_r > 0.0:
+                np.maximum(max_w, w_r, out=max_w, where=hit)
+        out[:, 1] = (count > 0).astype(np.float64)
+        np.divide(weighted, count, out=out[:, 4], where=count > 0)
+        return out
 
     @staticmethod
     def _eval_condition(cond, event: Mapping[str, object]) -> bool:
